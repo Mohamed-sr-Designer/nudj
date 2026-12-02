@@ -5,10 +5,10 @@ window.NUDJ_TPL = (function () {
   var M = {};
 M["shell"] = (function () { var module = { exports: {} };
 /* =========================================================
-   نُضْج — الإطار المشترك لكل الصفحات
+   نُضْج، الإطار المشترك لكل الصفحات
    ترويسة الموقع + شريط التطبيق (iOS) + شريط التبويبات + الفوتر
    (يعمل في build.js وفي المتصفح لإعادة الرسم بعد تعديلات لوحة التحكم)
-   العربية في الجذر (rtl) والإنجليزية في /en/ (ltr) — نفس أسماء الملفات.
+   العربية في الجذر (rtl) والإنجليزية في /en/ (ltr)، نفس أسماء الملفات.
    ========================================================= */
 module.exports = function makeShell(ctx) {
   const { D, U, C, V } = ctx;
@@ -164,7 +164,7 @@ ${scripts.map(s => `<script src="${R}${s}?v=${V(s)}"></script>`).join("\n")}
 
 return module.exports; })();
 M["home"] = (function () { var module = { exports: {} };
-/* الرئيسية — كل النصوص من D.COPY.home، وترتيب الأقسام وإظهارها من D.HOME (لوحة التحكم) */
+/* الرئيسية، كل النصوص من D.COPY.home، وترتيب الأقسام وإظهارها من D.HOME (لوحة التحكم) */
 module.exports = function (ctx) {
   const { D, U, C, S } = ctx;
   const { icon, esc, tpl, h, L } = U;
@@ -357,7 +357,7 @@ module.exports = function (ctx) {
   const uses = Object.keys(D.USES);
   pages.push({
     name: "shop", file: "shop.html", tab: "shop", nav: "shop", mode: "root", appTitle: T.shop.title, scripts: ["shop", "scene"], trail: ["search"],
-    title: L("المتجر — قطعيات ضأن وماعز وحاشي وعجل وبقر وجاموس · نُضْج", "Shop — lamb, goat, camel, veal, beef and buffalo cuts · NUDJ"),
+    title: L("المتجر، قطعيات نعيمي وماعز وحاشي وعجل وبقر وجاموس · نُضْج", "Shop — lamb, goat, camel, veal, beef and buffalo cuts · NUDJ"),
     desc: L("كل قطعيات نُضْج بالكيلو مع التقطيع المجاني، والذبائح الكاملة، وعدّة الشواء والبهارات.", "Every NUDJ cut by the kilo with free cutting, plus whole carcasses, BBQ kit and spices."),
     main: `<div class="wrap">
   ${h.crumbs([[T.shop.title]])}
@@ -379,7 +379,7 @@ module.exports = function (ctx) {
   /* ================= خريطة القطيع ================= */
   pages.push({
     name: "herd", file: "cuts.html", tab: "shop", nav: "herd", mode: "push", back: ["shop.html", T.shop.title], appTitle: T.herd.title,
-    title: L("القطيع — خريطة قطعيات الضأن والماعز والحاشي والعجل والبقر والجاموس · نُضْج", "The Herd — cuts map for lamb, goat, camel, veal, beef and buffalo · NUDJ"),
+    title: L("القطيع، خريطة قطعيات النعيمي والماعز والحاشي والعجل والبقر والجاموس · نُضْج", "The Herd — cuts map for lamb, goat, camel, veal, beef and buffalo · NUDJ"),
     desc: L("خريطة القطعيات لكل ماشية: اضغط على أي رقم لتشوف القطعة وسعرها والتقطيع المتاح.", "A cuts map for every animal: tap any number to see the cut, its price and the cutting styles available."),
     main: `<div class="wrap">
   ${h.crumbs([[T.herd.title]])}
@@ -397,7 +397,7 @@ module.exports = function (ctx) {
     const from = kg.length ? Math.min.apply(null, kg.map(p => p.price)) : 0;
     pages.push({
       name: "animal", file: a.k + ".html", tab: "shop", nav: "herd", mode: "push", back: ["cuts.html", T.herd.title], appTitle: a.n, scripts: ["animal"], trail: ["share"],
-      title: L(`${a.n} — قطعيات ${a.n} وأسعارها بالكيلو · نُضْج`, `${a.n} — ${a.n.toLowerCase()} cuts and prices per kilo · NUDJ`),
+      title: L(`${a.n}، قطعيات ${a.n} وأسعارها بالكيلو · نُضْج`, `${a.n} — ${a.n.toLowerCase()} cuts and prices per kilo · NUDJ`),
       desc: L(`${a.note} ${kg.length} قطعيات ${a.n} من ${from} ر.س للكيلو، والتقطيع مجاني.`, `${a.note} ${kg.length} ${a.n.toLowerCase()} cuts from ${from} SAR per kilo, with free cutting.`),
       ogImage: kg[0] && kg[0].img,
       main: `<div class="wrap">
@@ -507,8 +507,8 @@ module.exports = function (ctx) {
   return [
     {
       name: "advisor", file: "advisor.html", tab: "advisor", nav: "advisor", mode: "root", appTitle: L("مستشار نُضْج", "NUDJ Advisor"), scripts: ["advisor-page"], footer: false,
-      title: L("مستشار نُضْج — احسب لحم مناسبتك بالجرام", "NUDJ Advisor — work out the meat for your occasion, to the gram"),
-      desc: L("مستشار تفاعلي يسألك عن مناسبتك وعددكم ويحسب لك القطعيات بالجرام، التقطيع، التتبيلة، الفحم والبهارات — ثم تطلب الخطة كاملة.", "An interactive advisor that asks about your occasion and headcount, then works out the cuts to the gram, plus cutting, marinade, charcoal and spices — and you order the whole plan."),
+      title: L("مستشار نُضْج، احسب لحم مناسبتك بالجرام", "NUDJ Advisor — work out the meat for your occasion, to the gram"),
+      desc: L("مستشار تفاعلي يسألك عن مناسبتك وعددكم ويحسب لك القطعيات بالجرام، التقطيع، التتبيلة، الفحم والبهارات، ثم تطلب الخطة كاملة.", "An interactive advisor that asks about your occasion and headcount, then works out the cuts to the gram, plus cutting, marinade, charcoal and spices — and you order the whole plan."),
       main: `<div class="adv-page">
   <aside class="adv-side">
     <div class="adv-side__b">
@@ -527,7 +527,7 @@ module.exports = function (ctx) {
       <div id="advPlans"></div>
     </div>
   </aside>
-  <div class="adv-main adv-main--cmp"><p class="adv-main__note">${L("الجزار والشيف معك في ركن الشاشة 👇 — اختر مناسبتك أو اكتبها بكلامك.", "The butcher and the chef are with you in the corner of the screen 👇 — pick your occasion or type it in your own words.")}</p></div>
+  <div class="adv-main adv-main--cmp"><p class="adv-main__note">${L("الجزار والشيف معك في ركن الشاشة 👇، اختر مناسبتك أو اكتبها بكلامك.", "The butcher and the chef are with you in the corner of the screen 👇 — pick your occasion or type it in your own words.")}</p></div>
 </div>${noscript}`
     },
     {
@@ -599,12 +599,12 @@ module.exports = function (ctx) {
 
 return module.exports; })();
 M["info"] = (function () { var module = { exports: {} };
-/* المساعدة + من نحن + تواصل + الشروط + الخصوصية — كل المحتوى من D.COPY و D.HELP (لوحة التحكم) */
+/* المساعدة + من نحن + تواصل + الشروط + الخصوصية، كل المحتوى من D.COPY و D.HELP (لوحة التحكم) */
 module.exports = function (ctx) {
   const { D, U, C } = ctx;
   const { icon, esc, tpl, h, L } = U;
   const T = D.COPY, K = C.contact;
-  const draft = C.demo ? `<p class="demo-banner">${icon("info")}${L("نموذج مبدئي — راجع النص مع مستشار قانوني وعدّل ما بين [الأقواس] قبل الإطلاق.", "Draft template — review this text with a legal adviser and replace everything in [brackets] before launch.")}</p>` : "";
+  const draft = C.demo ? `<p class="demo-banner">${icon("info")}${L("نموذج مبدئي، راجع النص مع مستشار قانوني وعدّل ما بين [الأقواس] قبل الإطلاق.", "Draft template — review this text with a legal adviser and replace everything in [brackets] before launch.")}</p>` : "";
   const push = (name, file, title, appTitle, desc, main, extra) => Object.assign({
     name, file, tab: "account", mode: "push", back: ["account.html", L("حسابي", "My account")], appTitle, title: title + L(" · نُضْج", " · NUDJ"), desc, main, tone: "light"
   }, extra || {});

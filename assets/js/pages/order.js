@@ -37,7 +37,7 @@
       save: cancelled ? "" : U.saveNote(o.items),
       code: o.id,
       stamp: cancelled ? L("ملغي", "Void") : cod ? L("الدفع عند الاستلام", "Cash on delivery") : L("مدفوع", "Paid"),
-      foot: L("شكراً لك — نقطّعها لك على طبختك.", "Thank you — we cut it for your dish.")
+      foot: L("شكراً لك، نقطّعها لك على طبختك.", "Thank you — we cut it for your dish.")
     });
     const cur = cancelled ? -1 : Math.max(0, STEPS.findIndex(s => s.k === o.status));
     const when = k => { const e = (o.log || []).filter(x => x.s === k).pop(); return e ? U.fmtTime(e.t) : k === "placed" ? U.fmtTime(o.date) : ""; };

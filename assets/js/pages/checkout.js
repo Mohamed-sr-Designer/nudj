@@ -11,11 +11,11 @@
   const here = "checkout.html";
   let coupon = null, slot = null, pay = null, addrId = null, askedTips = false;
   const ADV = window.NUDJ_ADVISOR;
-  /* ما تخطّاه العميل (بهارات، فحم، أسياخ، تتبيل) يرجع هنا مرة ثانية — اقتراح لا يمنع الطلب */
+  /* ما تخطّاه العميل (بهارات، فحم، أسياخ، تتبيل) يرجع هنا مرة ثانية، اقتراح لا يمنع الطلب */
   const tips = () => (ADV && ADV.cartTips ? ADV.cartTips(S.cart.get()) : []);
   function tipsBox() {
     const list = tips(); if (!list.length) return "";
-    return `<section class="co-tips"><div class="co-tips__h"><img src="${D.R || ""}assets/img/site/chef.webp" alt=""><div><b>${L("الشيف يذكّرك قبل ما تأكد", "The chef's reminder before you confirm")}</b><small>${L("تخطّيتها قبل — تبغى نضيفها؟", "You skipped these earlier — add them?")}</small></div></div>
+    return `<section class="co-tips"><div class="co-tips__h"><img src="${D.R || ""}assets/img/site/chef.webp" alt=""><div><b>${L("الشيف يذكّرك قبل ما تأكد", "The chef's reminder before you confirm")}</b><small>${L("تخطّيتها قبل، تبغى نضيفها؟", "You skipped these earlier — add them?")}</small></div></div>
       ${list.map((t, i) => `<div class="co-tip"><span>${t.t}</span><button type="button" class="btn btn--line btn--sm" data-co-tip="${i}">${U.icon("plus")}${L("أضف", "Add")}</button></div>`).join("")}</section>`;
   }
   function applyTip(t) {

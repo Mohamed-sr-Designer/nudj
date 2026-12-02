@@ -1,5 +1,5 @@
 /* =========================================================
-   نُضْج — سلوك الواجهة المشترك
+   نُضْج، سلوك الواجهة المشترك
    شريط التنقل بنمط iOS، الأوراق السفلية، الميزان ونموذج الشراء،
    الإضافة السريعة، الشارات، المفضلة، وزر المستشار العائم.
    ========================================================= */
@@ -45,7 +45,7 @@
   }
 
   /* =========================================================
-     الورقة السفلية (Sheet) — على الجوال من الأسفل، وعلى الشاشة الكبيرة نافذة وسطية
+     الورقة السفلية (Sheet)، على الجوال من الأسفل، وعلى الشاشة الكبيرة نافذة وسطية
      ========================================================= */
   const stack = [];
   function openSheet(o) {
@@ -121,13 +121,13 @@
   }
 
   /* =========================================================
-     شريط التنقل (App bar) — العنوان الكبير ينكمش عند التمرير
+     شريط التنقل (App bar)، العنوان الكبير ينكمش عند التمرير
      ========================================================= */
   function initAppBar() {
     const bar = $(".app-bar"); if (!bar) return;
     const onScroll = () => bar.classList.toggle("is-scrolled", window.scrollY > 4);
     onScroll(); window.addEventListener("scroll", onScroll, { passive: true });
-    /* العنوان الصغير يظهر في الشريط فقط بعد أن يختفي عنوان الصفحة الكبير — مثل iOS */
+    /* العنوان الصغير يظهر في الشريط فقط بعد أن يختفي عنوان الصفحة الكبير، مثل iOS */
     const watch = $(".large-title") || $("main h1");
     if (watch && "IntersectionObserver" in window) {
       const io = new IntersectionObserver(([e]) => bar.classList.toggle("show-title", !e.isIntersecting && e.boundingClientRect.top < 60), { rootMargin: "-56px 0px 0px 0px" });
@@ -142,7 +142,7 @@
     let same = false;
     try {
       const r = new URL(document.referrer);
-      /* لا نرجع إلى خطوة انتهت (الدفع، الدخول، الاشتراك، الحجز) — نذهب للصفحة الأم بدلاً منها */
+      /* لا نرجع إلى خطوة انتهت (الدفع، الدخول، الاشتراك، الحجز)، نذهب للصفحة الأم بدلاً منها */
       const flow = /\/(checkout|login|subscribe|consult)\.html$/.test(r.pathname);
       same = r.origin === location.origin && r.href !== location.href && !flow;
     } catch (x) { }
@@ -353,7 +353,7 @@
     sh.body.addEventListener("click", ev => { const c = ev.target.closest("[data-pick-city]"); if (!c) return; S.city.set(c.dataset.pickCity); sh.close(); toast(L("التوصيل إلى ", "Delivering to ") + c.dataset.pickCity, { icon: "pin" }); });
   });
 
-  /* تبديل اللغة: نفس الصفحة بنفس البحث — العربية في الجذر والإنجليزية في /en/ */
+  /* تبديل اللغة: نفس الصفحة بنفس البحث، العربية في الجذر والإنجليزية في /en/ */
   document.addEventListener("click", e => {
     const th = e.target.closest("[data-theme-toggle]");
     if (th) {
@@ -437,7 +437,7 @@
     return { get };
   }
 
-  /* طرق الدفع + حقول البطاقة (واجهة فقط — لا تُحفظ بيانات البطاقة أبداً) */
+  /* طرق الدفع + حقول البطاقة (واجهة فقط، لا تُحفظ بيانات البطاقة أبداً) */
   function payMethods(box, o) {
     o = o || {};
     const list = U.payments().filter(p => o.cod || !p.cod);
@@ -472,7 +472,7 @@
     };
   }
 
-  /* ورقة العنوان (إضافة/تعديل) — مشتركة بين الدفع والحساب */
+  /* ورقة العنوان (إضافة/تعديل)، مشتركة بين الدفع والحساب */
   function addressSheet(a, onSaved) {
     a = a || {};
     /* نوع العنوان يُحفظ بالعربي (ثابت) ويُعرض بلغة الصفحة */
@@ -524,7 +524,7 @@
     /* شريط «أنت تشاهد المسودة» للمدير فقط */
     if (window.NUDJ_CMS && window.NUDJ_CMS.preview && document.body.dataset.file !== "admin.html") {
       const b = document.createElement("div"); b.className = "preview-bar";
-      b.innerHTML = `<span>${U.icon("edit")}${L("تشاهد مسودة لوحة التحكم — غير منشورة", "You're viewing the dashboard draft — not published")}</span><a href="${D.R || ""}admin.html">${L("لوحة التحكم", "Dashboard")}</a><button type="button" data-stop-preview>${L("إيقاف المعاينة", "Stop preview")}</button>`;
+      b.innerHTML = `<span>${U.icon("edit")}${L("تشاهد مسودة لوحة التحكم، غير منشورة", "You're viewing the dashboard draft — not published")}</span><a href="${D.R || ""}admin.html">${L("لوحة التحكم", "Dashboard")}</a><button type="button" data-stop-preview>${L("إيقاف المعاينة", "Stop preview")}</button>`;
       document.body.appendChild(b);
       b.querySelector("[data-stop-preview]").addEventListener("click", () => { try { localStorage.removeItem("nudj_cms_preview"); } catch (e) { } location.reload(); });
     }

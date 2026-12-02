@@ -11,23 +11,23 @@
 ## المستشار
 - [مستشار نُضْج](https://mohamed-sr-designer.github.io/nudj/advisor.html)
 
-## ضأن
-- [قطعيات ضأن](https://mohamed-sr-designer.github.io/nudj/lamb.html): لحم وردي بدهن أبيض متوازن — الأساس في الكبسة والمندي والمشاوي.
-- [ذبيحة ضأن كاملة](https://mohamed-sr-designer.github.io/nudj/lamb-whole.html): تُقطّع مجاناً على طبختك — صغيرة ≈12 كجم 1,150 ر.س، وسط ≈15 كجم 1,390 ر.س، كبيرة ≈19 كجم 1,690 ر.س
-- [نصف ذبيحة ضأن](https://mohamed-sr-designer.github.io/nudj/lamb-half.html): فخذ وكتف وريش ورقبة — صغيرة ≈6 كجم 620 ر.س، وسط ≈7.5 كجم 750 ر.س، كبيرة ≈9.5 كجم 910 ر.س
-- [ربع ذبيحة ضأن](https://mohamed-sr-designer.github.io/nudj/lamb-quarter.html): أمامي أو خلفي — صغيرة ≈3 كجم 330 ر.س، وسط ≈3.8 كجم 400 ر.س، كبيرة ≈4.7 كجم 485 ر.س
-- [رقبة ضأن](https://mohamed-sr-designer.github.io/nudj/lamb-neck.html): أغنى قطعة للمرق — 55 ر.س للكيلو
-- [كتف ضأن](https://mohamed-sr-designer.github.io/nudj/lamb-shoulder.html): دهن داخلي ونكهة غنية — 72 ر.س للكيلو
-- [ريش ضأن](https://mohamed-sr-designer.github.io/nudj/lamb-rack.html): طرية بدهن خارجي — 98 ر.س للكيلو
-- [خاصرة ضأن](https://mohamed-sr-designer.github.io/nudj/lamb-loin.html): أطرى قطعة في الذبيحة — 88 ر.س للكيلو
-- [فخذ ضأن](https://mohamed-sr-designer.github.io/nudj/lamb-leg.html): لحم كثير ودهن أقل — 76 ر.س للكيلو
-- [موزة ضأن](https://mohamed-sr-designer.github.io/nudj/lamb-shank.html): تنفصل عن العظم بالطبخ البطيء — 70 ر.س للكيلو
-- [صدر وضلوع ضأن](https://mohamed-sr-designer.github.io/nudj/lamb-breast.html): طبقات لحم ودهن — 52 ر.س للكيلو
-- [مفروم ضأن](https://mohamed-sr-designer.github.io/nudj/lamb-mince.html): للكباب والكفتة — 65 ر.س للكيلو
-- [كبدة ضأن](https://mohamed-sr-designer.github.io/nudj/lamb-liver.html): للفطور والمشاوي — 45 ر.س للكيلو
+## نعيمي
+- [قطعيات نعيمي](https://mohamed-sr-designer.github.io/nudj/lamb.html): لحم وردي بدهن أبيض متوازن، الأساس في الكبسة والمندي والمشاوي.
+- [ذبيحة نعيمي كاملة](https://mohamed-sr-designer.github.io/nudj/lamb-whole.html): تُقطّع مجاناً على طبختك — صغيرة ≈12 كجم 1,150 ر.س، وسط ≈15 كجم 1,390 ر.س، كبيرة ≈19 كجم 1,690 ر.س
+- [نصف ذبيحة نعيمي](https://mohamed-sr-designer.github.io/nudj/lamb-half.html): فخذ وكتف وريش ورقبة — صغيرة ≈6 كجم 620 ر.س، وسط ≈7.5 كجم 750 ر.س، كبيرة ≈9.5 كجم 910 ر.س
+- [ربع ذبيحة نعيمي](https://mohamed-sr-designer.github.io/nudj/lamb-quarter.html): أمامي أو خلفي — صغيرة ≈3 كجم 330 ر.س، وسط ≈3.8 كجم 400 ر.س، كبيرة ≈4.7 كجم 485 ر.س
+- [رقبة نعيمي](https://mohamed-sr-designer.github.io/nudj/lamb-neck.html): أغنى قطعة للمرق — 55 ر.س للكيلو
+- [كتف نعيمي](https://mohamed-sr-designer.github.io/nudj/lamb-shoulder.html): دهن داخلي ونكهة غنية — 72 ر.س للكيلو
+- [ريش نعيمي](https://mohamed-sr-designer.github.io/nudj/lamb-rack.html): طرية بدهن خارجي — 98 ر.س للكيلو
+- [خاصرة نعيمي](https://mohamed-sr-designer.github.io/nudj/lamb-loin.html): أطرى قطعة في الذبيحة — 88 ر.س للكيلو
+- [فخذ نعيمي](https://mohamed-sr-designer.github.io/nudj/lamb-leg.html): لحم كثير ودهن أقل — 76 ر.س للكيلو
+- [موزة نعيمي](https://mohamed-sr-designer.github.io/nudj/lamb-shank.html): تنفصل عن العظم بالطبخ البطيء — 70 ر.س للكيلو
+- [صدر وضلوع نعيمي](https://mohamed-sr-designer.github.io/nudj/lamb-breast.html): طبقات لحم ودهن — 52 ر.س للكيلو
+- [مفروم نعيمي](https://mohamed-sr-designer.github.io/nudj/lamb-mince.html): للكباب والكفتة — 65 ر.س للكيلو
+- [كبدة نعيمي](https://mohamed-sr-designer.github.io/nudj/lamb-liver.html): للفطور والمشاوي — 45 ر.س للكيلو
 
 ## بقر
-- [قطعيات بقر](https://mohamed-sr-designer.github.io/nudj/beef.html): دهن متداخل ونكهة عميقة — منطقة الستيك والبريسكت والمكعبات.
+- [قطعيات بقر](https://mohamed-sr-designer.github.io/nudj/beef.html): دهن متداخل ونكهة عميقة، منطقة الستيك والبريسكت والمكعبات.
 - [كتف بقر مكعبات](https://mohamed-sr-designer.github.io/nudj/beef-chuck.html): أساس اليخنات — 58 ر.س للكيلو
 - [ريب آي](https://mohamed-sr-designer.github.io/nudj/beef-ribeye.html): أغنى ستيك بالدهن المتداخل — 175 ر.س للكيلو
 - [ستربلوين](https://mohamed-sr-designer.github.io/nudj/beef-striploin.html): ستيك متماسك بحافة دهن — 160 ر.س للكيلو
@@ -38,7 +38,7 @@
 - [مفروم بقر](https://mohamed-sr-designer.github.io/nudj/beef-mince.html): للبرجر والكفتة — 49 ر.س للكيلو
 
 ## ماعز
-- [قطعيات ماعز](https://mohamed-sr-designer.github.io/nudj/goat.html): أحمر داكن وقليل الدهن ونكهته أوضح — يحبّه أهل المندي والمظبي.
+- [قطعيات ماعز](https://mohamed-sr-designer.github.io/nudj/goat.html): أحمر داكن وقليل الدهن ونكهته أوضح، يحبّه أهل المندي والمظبي.
 - [ذبيحة ماعز كاملة](https://mohamed-sr-designer.github.io/nudj/goat-whole.html): تُقطّع مجاناً على طبختك — صغيرة ≈9 كجم 850 ر.س، وسط ≈12 كجم 1,050 ر.س، كبيرة ≈15 كجم 1,250 ر.س
 - [نصف ذبيحة ماعز](https://mohamed-sr-designer.github.io/nudj/goat-half.html): فخذ وكتف وريش — صغيرة ≈4.5 كجم 460 ر.س، وسط ≈6 كجم 570 ر.س، كبيرة ≈7.5 كجم 680 ر.س
 - [كتف ماعز](https://mohamed-sr-designer.github.io/nudj/goat-shoulder.html): للمندي والمظبي — 68 ر.س للكيلو
@@ -48,7 +48,7 @@
 - [مفروم ماعز](https://mohamed-sr-designer.github.io/nudj/goat-mince.html): مفروم قليل الدهن — 62 ر.س للكيلو
 
 ## حاشي
-- [قطعيات حاشي](https://mohamed-sr-designer.github.io/nudj/camel.html): ألياف خشنة ونكهة خاصة وسنام دهني — للكبسة والطبخ الطويل.
+- [قطعيات حاشي](https://mohamed-sr-designer.github.io/nudj/camel.html): ألياف خشنة ونكهة خاصة وسنام دهني، للكبسة والطبخ الطويل.
 - [حاشي بالعظم](https://mohamed-sr-designer.github.io/nudj/camel-bone.html): للكبسة والمندي — 58 ر.س للكيلو
 - [فخذ حاشي](https://mohamed-sr-designer.github.io/nudj/camel-leg.html): لحم أحمر بلا عظم — 64 ر.س للكيلو
 - [ضلوع حاشي](https://mohamed-sr-designer.github.io/nudj/camel-ribs.html): ضلوع بطبقة دهن — 60 ر.س للكيلو
@@ -57,7 +57,7 @@
 - [كبدة حاشي](https://mohamed-sr-designer.github.io/nudj/camel-liver.html): للمشاوي والفطور — 52 ر.س للكيلو
 
 ## عجل
-- [قطعيات عجل](https://mohamed-sr-designer.github.io/nudj/veal.html): لحم فاتح ناعم الألياف قليل الدهن — إسكالوب وستيك خفيف ومفروم.
+- [قطعيات عجل](https://mohamed-sr-designer.github.io/nudj/veal.html): لحم فاتح ناعم الألياف قليل الدهن، إسكالوب وستيك خفيف ومفروم.
 - [مكعبات كتف عجل](https://mohamed-sr-designer.github.io/nudj/veal-cubes.html): للقدر والأوصال — 62 ر.س للكيلو
 - [انتركوت عجل](https://mohamed-sr-designer.github.io/nudj/veal-entrecote.html): ستيك خفيف طري — 110 ر.س للكيلو
 - [فيليه عجل](https://mohamed-sr-designer.github.io/nudj/veal-fillet.html): أنعم قطعة في العجل — 140 ر.س للكيلو
@@ -67,7 +67,7 @@
 - [كبدة عجل](https://mohamed-sr-designer.github.io/nudj/veal-liver.html): ناعمة وطعمها هادئ — 48 ر.س للكيلو
 
 ## جاموس
-- [قطعيات جاموس](https://mohamed-sr-designer.github.io/nudj/buffalo.html): أحمر قاتم وكثيف وقليل الدهن — يعطي أفضل ما عنده في الطبخ الطويل.
+- [قطعيات جاموس](https://mohamed-sr-designer.github.io/nudj/buffalo.html): أحمر قاتم وكثيف وقليل الدهن، يعطي أفضل ما عنده في الطبخ الطويل.
 - [كتف جاموس مكعبات](https://mohamed-sr-designer.github.io/nudj/buffalo-cubes.html): للطواجن والقدر — 52 ر.س للكيلو
 - [ضلوع جاموس](https://mohamed-sr-designer.github.io/nudj/buffalo-ribs.html): ضلوع للطبخ الطويل — 44 ر.س للكيلو
 - [فخذ جاموس](https://mohamed-sr-designer.github.io/nudj/buffalo-leg.html): لحم أحمر قاتم بلا عظم — 58 ر.س للكيلو

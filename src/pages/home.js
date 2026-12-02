@@ -1,4 +1,4 @@
-/* الرئيسية — كل النصوص من D.COPY.home، وترتيب الأقسام وإظهارها من D.HOME (لوحة التحكم) */
+/* الرئيسية، كل النصوص من D.COPY.home، وترتيب الأقسام وإظهارها من D.HOME (لوحة التحكم) */
 module.exports = function (ctx) {
   const { D, U, C, S } = ctx;
   const { icon, esc, tpl, h, L } = U;

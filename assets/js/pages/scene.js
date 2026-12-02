@@ -29,14 +29,14 @@
     ],
     jokes: [
       L("خذ راحتك، اللحم ما راح يطير. بس الريش عليها طلب اليوم.", "No rush, the meat isn't going anywhere. The rack is popular today though."),
-      L("لو محتار بين قطعتين، خذ الاثنتين. نمزح… أو لا.", "Torn between two cuts? Take both. Kidding… mostly."),
-      L("الشيف يقول إنه جاهز. أنا أقول لا تستعجل، الطبخة الحلوة تبدأ باختيار حلو.", "The chef says he's ready. I say take your time, a good meal starts with a good pick."),
-      L("افتح الثلاجة وقلّب براحتك، اسحب يمين ويسار. ما أحد يحاسبك على الفرجة.", "Open the case and browse, swipe left and right. Looking is free."),
+      L("محتار بين قطعتين؟ خذ الثنتين. أمزح… يمكن.", "Torn between two cuts? Take both. Kidding… mostly."),
+      L("الشيف يقول إنه جاهز، وأنا أقول لا تستعجل. الطبخة الزينة تبدأ من اختيار زين.", "The chef says he's ready. I say take your time, a good meal starts with a good pick."),
+      L("افتح الثلاجة وقلّب براحتك، اسحب يمين ويسار. محد يحاسبك على الفرجة.", "Open the case and browse, swipe left and right. Looking is free."),
       L("اللي يطبخ الموزة على عجل، يأكلها على مهل.", "Rush a shank and you'll be chewing all night."),
       L("الستيك يرتاح خمس دقايق قبل التقطيع. مثلك الحين وأنت تختار.", "A steak rests five minutes before slicing. Just like you, browsing right now."),
-      L("سؤال الملايين: كم كيلو للشخص؟ تقريباً ثلث كيلو في المشاوي. والباقي على شهيتكم.", "The big question: how much per person? About a third of a kilo for a BBQ. The rest depends on appetite."),
+      L("السؤال اللي يحيّر الكل: كم كيلو للشخص؟ تقريباً ثلث كيلو في المشاوي، والباقي على حسب الشهية.", "The big question: how much per person? About a third of a kilo for a BBQ. The rest depends on appetite."),
       L("التندرلوين أطرى قطعة في الذبيحة… وأغلاها. الطراوة لها ثمن.", "Tenderloin: the most tender cut… and the priciest. Tenderness has a price."),
-      L("الرقبة أرخص قطعة وأغنى مرق. سرّ يعرفه أهل الطبخ، ولا تقول لأحد.", "Neck is the cheapest cut and makes the richest broth. Kitchen secret, keep it between us.")
+      L("الرقبة أرخص قطعة وأغنى مرق. سرّ يعرفه أهل الطبخ، لا تعلّم أحد.", "Neck is the cheapest cut and makes the richest broth. Kitchen secret, keep it between us.")
     ],
     sugg: [
       L("جرّب {name}: {short}.", "Try the {name}: {short}."),
@@ -48,12 +48,12 @@
       L("{name}… {short}. تنفع لـ {uses}.", "{name}… {short}. Good for {uses}.")
     ],
     pickChef: [
-      L("اختيار موفّق! الشيف يكمّل معك التقطيع والتتبيل.", "Great pick! The chef will sort out the cut and marinade with you."),
-      L("ذوق! روح للشيف، يجهّزها لك على طبختك.", "Good taste! Head to the chef, he'll prep it for your dish.")
+      L("كفو! الشيف يكمّل معك التقطيع والتتبيل.", "Great pick! The chef will sort out the cut and marinade with you."),
+      L("ذوقك حلو! تعال للشيف، يجهّزها لك على كيف طبختك.", "Good taste! Head to the chef, he'll prep it for your dish.")
     ],
     butcherHi: [
       L("{name}؟ اختيار موفّق. كيف تبي أجهّزها لك؟", "{name}? Great choice. How should I prep it?"),
-      L("هات أشوف… {name}! قل لي التقطيع والوزن وأنا أبشر.", "Let me see… {name}! Tell me the cut and weight and it's done.")
+      L("وريني… {name}! علّمني وش التقطيع والوزن، وأبشر.", "Let me see… {name}! Tell me the cut and weight and it's done.")
     ],
     prep: [
       L("{prep}، تمام. {d}.", "{prep}, got it. {d}."),
@@ -67,7 +67,7 @@
       L("تتبيلة {n}؟ ذوقك عالي.", "{n} marinade? You know what you're doing."),
       L("{n}… هذي التتبيلة اللي أحبها شخصياً.", "{n}… my personal favourite.")
     ],
-    marNone: [L("خام؟ تحب تتحكم بنفسك. أحترم.", "Plain? You like to be in control. Respect.")],
+    marNone: [L("بدون تتبيل؟ تبي تتبّلها على كيفك. أحترم ذوقك.", "Plain? You like to be in control. Respect.")],
     skew: [L("أسيّخها لك وتجيك جاهزة على الجمر.", "I'll skewer it so it goes straight on the coals.")],
     size: [L("{l}، حوالي {kg} كجم بعد التجهيز.", "{l}, about {kg} kg after prep.")],
     style: [L("{n}: {d}.", "{n}: {d}.")],
@@ -82,8 +82,8 @@
       L("تفضّل! صارت في السلة. تبي قطعة ثانية؟", "Here you go! It's in your cart. Fancy another cut?")
     ],
     back: [
-      L("رجعت؟ الحيطة بانتظارك. وش نختار المرة هذي؟", "Back again? The wall's waiting. What's next?"),
-      L("ممتاز. نكمّل؟ عندي اقتراح لو تبي.", "Nice. Shall we keep going? I've got ideas.")
+      L("هلا بك مرة ثانية. وش نختار هالمرة؟", "Back again? The wall's waiting. What's next?"),
+      L("زين، نكمّل؟ عندي لك اقتراح لو تبي.", "Nice. Shall we keep going? I've got ideas.")
     ]
   };
 
@@ -261,12 +261,16 @@
   function idle() {
     st.idleN++;
     if (st.room === "block") { say(rnd(LINES.butcherIdle)); poke(); return; }
-    const items = $$(".sc-hang, .sc-tray");
+    /* الاقتراح من اللي ظاهر بس: السلايدر ما يتحرك لحاله أبداً */
+    const all = $$(".sc-hang, .sc-tray"), rowR = $("[data-case]").getBoundingClientRect();
+    const items = all.filter(x => {
+      if (!x.classList.contains("sc-tray")) return true;
+      if (!isOpen()) return false;
+      const b = x.getBoundingClientRect(); return b.left >= rowR.left - 4 && b.right <= rowR.right + 4;
+    });
     if (st.idleN % 2 === 0 && items.length) {
       const b = rnd(items), p = D.byId(b.dataset.id);
-      if (b.classList.contains("sc-tray")) fridge(true);
-      items.forEach(x => x.classList.remove("is-sugg")); b.classList.add("is-sugg");
-      if (b.parentNode.scrollWidth > b.parentNode.clientWidth) b.scrollIntoView({ inline: "center", block: "nearest", behavior: reduce ? "auto" : "smooth" });
+      all.forEach(x => x.classList.remove("is-sugg")); b.classList.add("is-sugg");
       setTimeout(() => b.classList.remove("is-sugg"), 4500);
       say(fill(rnd(LINES.sugg), vars(p)));
     } else {

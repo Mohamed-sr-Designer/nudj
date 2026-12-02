@@ -1,4 +1,4 @@
-/* حسابي — قائمة بنمط الإعدادات في iOS، وكل قسم شاشة فرعية (account.html?s=...) */
+/* حسابي، قائمة بنمط الإعدادات في iOS، وكل قسم شاشة فرعية (account.html?s=...) */
 (function () {
   "use strict";
   const D = window.NUDJ, S = window.NUDJ_STORE, A = window.NUDJ_APP, U = window.NUDJ_UI;
@@ -23,7 +23,7 @@
   }
 
   const initial = u => (u && u.name ? u.name.trim()[0] : L("ن", "N"));
-  const loginCard = msg => `<div class="login-card">${U.icon("user", "big", 1.5)}<h2>${L("سجّل دخولك", "Sign in")}</h2><p>${msg || L("تابع طلباتك وفواتيرك وخطط المستشار — برقم جوالك فقط.", "Track your orders, receipts and advisor plans — with just your mobile number.")}</p>
+  const loginCard = msg => `<div class="login-card">${U.icon("user", "big", 1.5)}<h2>${L("سجّل دخولك", "Sign in")}</h2><p>${msg || L("تابع طلباتك وفواتيرك وخطط المستشار، برقم جوالك فقط.", "Track your orders, receipts and advisor plans — with just your mobile number.")}</p>
     <a class="btn btn--ember btn--lg" href="login.html?next=${encodeURIComponent("account.html" + location.search)}">${L("تسجيل الدخول", "Sign in")}</a></div>`;
   const infoGroup = () => U.group([
     U.cell({ href: "help.html", icon: "help", title: L("المساعدة والأسئلة الشائعة", "Help & FAQ") }),

@@ -1,9 +1,9 @@
-/* المساعدة + من نحن + تواصل + الشروط + الخصوصية — كل المحتوى من D.COPY و D.HELP (لوحة التحكم) */
+/* المساعدة + من نحن + تواصل + الشروط + الخصوصية، كل المحتوى من D.COPY و D.HELP (لوحة التحكم) */
 module.exports = function (ctx) {
   const { D, U, C } = ctx;
   const { icon, esc, tpl, h, L } = U;
   const T = D.COPY, K = C.contact;
-  const draft = C.demo ? `<p class="demo-banner">${icon("info")}${L("نموذج مبدئي — راجع النص مع مستشار قانوني وعدّل ما بين [الأقواس] قبل الإطلاق.", "Draft template — review this text with a legal adviser and replace everything in [brackets] before launch.")}</p>` : "";
+  const draft = C.demo ? `<p class="demo-banner">${icon("info")}${L("نموذج مبدئي، راجع النص مع مستشار قانوني وعدّل ما بين [الأقواس] قبل الإطلاق.", "Draft template — review this text with a legal adviser and replace everything in [brackets] before launch.")}</p>` : "";
   const push = (name, file, title, appTitle, desc, main, extra) => Object.assign({
     name, file, tab: "account", mode: "push", back: ["account.html", L("حسابي", "My account")], appTitle, title: title + L(" · نُضْج", " · NUDJ"), desc, main, tone: "light"
   }, extra || {});

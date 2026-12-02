@@ -1,6 +1,6 @@
 /* =========================================================
-   نُضْج — دوال العرض المشتركة
-   دوال نقية تُرجع HTML — تُستخدم في المتصفح وفي build.js معاً،
+   نُضْج، دوال العرض المشتركة
+   دوال نقية تُرجع HTML، تُستخدم في المتصفح وفي build.js معاً،
    لهذا لا تلمس الـ DOM عند التحميل.
    ========================================================= */
 (function (root) {
@@ -91,7 +91,7 @@
   };
   const logo = cls => `<svg class="logo${cls ? " " + cls : ""}" viewBox="${LOGO.vb}" aria-hidden="true"><path fill="currentColor" d="${LOGO.body}"/><path class="logo__dot" d="${LOGO.dot}"/></svg>`;
   const brand = cls => `<span class="brand${cls ? " " + cls : ""}">${logo()}<span class="brand__en">NUDJ<small>BUTCHER · ADVISOR</small></span></span>`;
-  /* رمز «ن» — أيقونة التطبيق ووجه المستشار */
+  /* رمز «ن»، أيقونة التطبيق ووجه المستشار */
   const mark = cls => `<svg class="mark${cls ? " " + cls : ""}" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M20 36h17v46H20zM20 65h60v17H20zM63 28h17v54H63z"/><rect class="mark__dot" x="41.5" y="16" width="17" height="17"/></svg>`;
 
   /* ---------------- الروابط ---------------- */
@@ -184,7 +184,7 @@
 
   /* ---------------- الفاتورة الحرارية ----------------
      o = { kicker, title, meta:[[k,v]], lines:[{name, sub, calc, amount, adds:[{n, calc, v}]}], totals:[[k, v, cls]], code, stamp, foot, empty } */
-  /* كم وفّر العميل مقارنة بسعر السوق المرجعي (اللحم فقط — التقطيع عندنا مجاني) */
+  /* كم وفّر العميل مقارنة بسعر السوق المرجعي (اللحم فقط، التقطيع عندنا مجاني) */
   function savings(lines) {
     const M = C.market || {}; if (M.on === false) return null;
     const S = root.NUDJ_STORE; let ours = 0, market = 0;
@@ -311,7 +311,7 @@
     return `<form class="buy-form" data-product="${p.id}" novalidate>
   ${parts.join("")}
   <div class="buy-sum" data-sum></div>
-  ${D.soldOut && D.soldOut(p) ? `<p class="buy-out">${icon("info")}${L("نفدت الكمية حالياً — تتوفر قريباً.", "Sold out for now — back soon.")}</p>` : ""}<div class="buy-row">${stepper}<button class="btn btn--ember btn--lg buy-submit" type="submit"${D.soldOut && D.soldOut(p) ? " disabled" : ""}>${icon("cart")}<span>${D.soldOut && D.soldOut(p) ? L("نفدت الكمية", "Sold out") : L("أضف للسلة", "Add to cart")}</span><b class="num" data-total></b></button></div>
+  ${D.soldOut && D.soldOut(p) ? `<p class="buy-out">${icon("info")}${L("نفدت الكمية حالياً، تتوفر قريباً.", "Sold out for now — back soon.")}</p>` : ""}<div class="buy-row">${stepper}<button class="btn btn--ember btn--lg buy-submit" type="submit"${D.soldOut && D.soldOut(p) ? " disabled" : ""}>${icon("cart")}<span>${D.soldOut && D.soldOut(p) ? L("نفدت الكمية", "Sold out") : L("أضف للسلة", "Add to cart")}</span><b class="num" data-total></b></button></div>
 </form>`;
   }
 

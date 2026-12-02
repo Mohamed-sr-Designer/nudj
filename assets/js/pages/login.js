@@ -14,7 +14,7 @@
 
   if (S.user.get()) { location.replace(next); return; }
 
-  /* زر الرجوع يسمّي الشاشة التي جئت منها — مثل iOS */
+  /* زر الرجوع يسمّي الشاشة التي جئت منها، مثل iOS */
   const TITLES = { "checkout.html": L("إتمام الطلب", "Checkout"), "advisor.html": L("المستشار", "Advisor"), "account.html": L("حسابي", "My account"), "cart.html": L("السلة", "Cart") };
   const back = $(".ab-back");
   if (back) { const f = next.split("?")[0]; back.setAttribute("href", next); const sp = $("span", back); if (sp) sp.textContent = TITLES[f] || L("رجوع", "Back"); }

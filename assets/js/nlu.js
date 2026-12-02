@@ -1,5 +1,5 @@
 /* =========================================================
-   نُضْج — فهم كلام العميل للمستشار
+   نُضْج، فهم كلام العميل للمستشار
    عربي فصيح وعامي (سعودي ومصري وخليجي) وإنجليزي، مع الأخطاء الإملائية
    (مسافة تحرير 1–2)، الأرقام بالكلام («عشرة»، «خمسة وعشرين»)، وعدة معلومات
    في جملة واحدة: «عزومة 15 نفر كبسة جمل بالعظم».
@@ -213,7 +213,7 @@ window.NUDJ_NLU = (function () {
       if (n && n === words.length) hits.push({ p, score: n * 2 + (words.length === 1 ? 0 : 1) });
     });
     hits.sort((a, b) => b.score - a.score);
-    /* «كتف ضان» يطابق «كتف ضأن» فقط، لا «مفروم ضأن» — نحتفظ بالأعلى تطابقاً ومن يساويه */
+    /* «كتف ضان» يطابق «كتف ضأن» فقط، لا «مفروم ضأن»، نحتفظ بالأعلى تطابقاً ومن يساويه */
     return hits.map(h => h.p);
   }
 
@@ -228,7 +228,7 @@ window.NUDJ_NLU = (function () {
       const fs = forms(tok); let hit = false;
       for (const f of fs) { if (WORDS[f]) { WORDS[f].forEach(e => add(e.c, used.has(tok) ? e.w * .3 : e.w)); hit = true; break; } }
       if (hit || tok.length < 4 || /^\d/.test(tok)) return;
-      /* تقريبي: أقرب كلمة بفارق حرف (أو حرفين للكلمات الطويلة) — والتعادل يُهمل */
+      /* تقريبي: أقرب كلمة بفارق حرف (أو حرفين للكلمات الطويلة)، والتعادل يُهمل */
       const max = tok.length >= 7 ? 2 : 1; let bd = max + 1, bests = [];
       for (const f of fs) for (const k of KEYS) {
         if (k.length < 4 || Math.abs(k.length - f.length) > max) continue;
