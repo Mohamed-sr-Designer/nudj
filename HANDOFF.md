@@ -4,7 +4,7 @@ Read this first to continue the project from another account or session. Last up
 
 ## Where things are
 
-- **Local folder:** `C:\Users\tarek\OneDrive\Desktop\New folder (7)\00 Clients\QISMA\Websites\Store (ex-Nodj)`
+- **Local folder:** `D:\Work\Claude Ai\00 Clients\QISMA\Websites\Store (ex-Nodj)`
 - **GitHub repo:** https://github.com/Mohamed-sr-Designer/nudj (branch `main`)
 - **Live site (GitHub Pages):** https://mohamed-sr-designer.github.io/nudj/ (English: `/nudj/en/`)
 - **Deploy:** `git push origin main`. GitHub Pages publishes within a minute or two.
