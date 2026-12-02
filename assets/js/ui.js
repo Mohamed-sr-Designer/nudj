@@ -89,8 +89,9 @@
     body: "M358 84L380 84L380 132L358 132ZM101 112.4L299.6 112.4L308.7 134.4L101 134.4ZM307 110L380 110L380 132L316.1 132ZM251 52.4L274.9 52.4L284 74.4L251 74.4ZM282.3 50L340 50L340 72L291.4 72ZM318 50L340 50L340 132L318 132ZM251 52.4L273 52.4L273 134.4L251 134.4ZM284 12L306 12L306 34L284 34ZM207 86.4L229 86.4L229 134.4L207 134.4ZM101 112.4L123 112.4L123 202.4L101 202.4ZM101 180.4L191 180.4L191 202.4L101 202.4ZM169 162.4L191 162.4L191 202.4L169 202.4ZM141 140.4L163 140.4L163 162.4L141 162.4ZM255.9 0L259.1 0L347.2 214L344 214Z",
     dot: "M358 50L380 50L380 72L358 72Z"
   };
-  const logo = cls => `<svg class="logo${cls ? " " + cls : ""}" viewBox="${LOGO.vb}" aria-hidden="true"><path fill="currentColor" d="${LOGO.body}"/><path class="logo__dot" d="${LOGO.dot}"/></svg>`;
-  const brand = cls => `<span class="brand${cls ? " " + cls : ""}">${logo()}<span class="brand__en">NUDJ<small>BUTCHER · ADVISOR</small></span></span>`;
+  /* شعار توّه: نسختان، للخلفية الفاتحة (الحروف خارج الدائرة داكنة) وللداكنة (كريمي) */
+  const logo = cls => `<span class="logo${cls ? " " + cls : ""}" aria-hidden="true"><img class="logo__l" src="${R}assets/brand/tawwah-on-light.png" alt="" decoding="async"><img class="logo__d" src="${R}assets/brand/tawwah-on-dark.png" alt="" decoding="async"></span>`;
+  const brand = cls => `<span class="brand${cls ? " " + cls : ""}">${logo()}</span>`;
   /* رمز «ن» — أيقونة التطبيق ووجه المستشار */
   const mark = cls => `<svg class="mark${cls ? " " + cls : ""}" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M20 36h17v46H20zM20 65h60v17H20zM63 28h17v54H63z"/><rect class="mark__dot" x="41.5" y="16" width="17" height="17"/></svg>`;
 

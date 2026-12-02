@@ -16,10 +16,8 @@ module.exports = function makeShell(ctx) {
   const alt = f => C.base + (EN ? "" : "en/") + (f === "index.html" ? "" : f);
 
   const NAV = () => [
-    ["shop", "shop.html", T().nav.shop],
-    ["herd", "cuts.html", T().nav.herd],
-    ["carcass", "shop.html?a=carcass", T().nav.carcass],
-    ["extras", "shop.html?a=extra", T().nav.extras]
+    ["home", "index.html", L("الرئيسية", "Home")],
+    ["shop", "shop.html", T().nav.shop]
   ];
   const TABS = [
     ["home", "index.html", "home", L("الرئيسية", "Home")],
@@ -78,7 +76,7 @@ ${(m.jsonld || []).map(j => `<script type="application/ld+json">${JSON.stringify
   const ticker = () => (T().ticker || []).length ? `<div class="util" role="note"><div class="util__track"><span>${T().ticker.map(t => `<i>${esc(tpl(t))}</i>`).join("")}</span></div></div>` : "";
 
   const siteHeader = m => `<header class="site-header"><div class="wrap hdr">
-  <a class="hdr__logo" href="index.html" aria-label="${L("نُضْج — الرئيسية", "NUDJ — Home")}">${U.brand()}</a>
+  <a class="hdr__logo" href="index.html" aria-label="${L("توّه، الرئيسية", "Tawwah, Home")}">${U.brand()}</a>
   <nav class="nav" aria-label="${L("التنقل الرئيسي", "Main navigation")}">${NAV().map(([k, h, t]) => `<a href="${h}"${m.nav === k ? ' class="is-on" aria-current="page"' : ""}>${esc(t)}</a>`).join("")}
     <a href="advisor.html" class="nav__adv${m.nav === "advisor" ? " is-on" : ""}"${m.nav === "advisor" ? ' aria-current="page"' : ""}><i class="live"></i>${esc(T().nav.advisor)}</a></nav>
   <form class="hdr-search" role="search" data-search-form>${icon("search")}<input type="search" name="q" placeholder="${esc(T().nav.search)}" aria-label="${L("ابحث في المتجر", "Search the shop")}" autocomplete="off"></form>
@@ -102,7 +100,7 @@ ${(m.jsonld || []).map(j => `<script type="application/ld+json">${JSON.stringify
   const appBar = m => `<header class="app-bar">
   <div class="ab-lead">${m.mode === "push"
       ? `<a class="ab-back" href="${m.back ? m.back[0] : "index.html"}" data-back aria-label="${L("رجوع إلى", "Back to")} ${esc(m.back ? m.back[1] : L("الرئيسية", "Home"))}">${icon("chevR", "", 2.4)}<span>${esc(m.back ? m.back[1] : L("رجوع", "Back"))}</span></a>`
-      : `<a class="ab-brand" href="index.html" aria-label="${L("نُضْج — الرئيسية", "NUDJ — Home")}">${U.logo()}</a>`}</div>
+      : `<a class="ab-brand" href="index.html" aria-label="${L("توّه، الرئيسية", "Tawwah, Home")}">${U.logo()}</a>`}</div>
   <div class="ab-title" aria-hidden="true">${esc(m.appTitle || "")}</div>
   <div class="ab-trail">${m.mode === "push" || m.chrome === false ? "" : `<button type="button" class="ab-btn tool--theme" data-theme-toggle aria-label="${L("الوضع الداكن / الفاتح", "Dark / light mode")}">${icon("moon", "ic-moon")}${icon("sun", "ic-sun")}</button>` + langBtn(m, "ab-btn ab-lang")}${(m.trail || []).map(trailBtn).join("")}</div>
 </header>`;
@@ -113,7 +111,7 @@ ${(m.jsonld || []).map(j => `<script type="application/ld+json">${JSON.stringify
 
   const footer = m => `<footer class="site-footer"><div class="wrap">
   <div class="ftr">
-    <div class="ftr__brand"><a href="index.html" class="ftr__logo" aria-label="${L("نُضْج — الرئيسية", "NUDJ — Home")}">${U.brand()}</a><p>${tpl(T().footer.about)}</p>
+    <div class="ftr__brand"><a href="index.html" class="ftr__logo" aria-label="${L("توّه، الرئيسية", "Tawwah, Home")}">${U.brand()}</a><p>${tpl(T().footer.about)}</p>
       <div class="ftr__meta"><span>${L("السجل التجاري", "CR no.")} <b>${esc(C.contact.cr)}</b></span><span>${L("الرقم الضريبي", "VAT no.")} <b>${esc(C.contact.vatNo)}</b></span><span>${L("للطلبات", "Orders")} <b>${esc(C.contact.phone)}</b></span></div></div>
     <div><h3>${esc(T().nav.herd)}</h3><ul>${D.ANIMALS.map(a => a.soon ? `<li><span class="ftr-soon">${esc(a.n)} <small>${L("قريباً", "soon")}</small></span></li>` : `<li><a href="${a.k}.html">${esc(a.n)}</a></li>`).join("")}</ul></div>
     <div><h3>${L("تسوّق", "Shop")}</h3><ul><li><a href="shop.html">${L("كل القطعيات", "All cuts")}</a></li><li><a href="shop.html?a=carcass">${esc(T().nav.carcass)}</a></li><li><a href="shop.html?a=extra">${esc(T().nav.extras)}</a></li><li><a href="advisor.html">${L("مستشار نُضْج", "NUDJ Advisor")}</a></li><li><a href="cuts.html">${L("خريطة القطعيات", "Cuts map")}</a></li></ul></div>

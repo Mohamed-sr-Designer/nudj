@@ -151,7 +151,7 @@ module.exports = function (ctx) {
   }).join("\n");
 
   return [{
-    name: "home", file: "index.html", tab: "home", nav: "", mode: "root", appTitle: "", scripts: ["home"],
+    name: "home", file: "index.html", tab: "home", nav: "home", mode: "root", appTitle: "", scripts: ["home"],
     preload: D.IMAGES["home-hero"] || "",
     title: T.seoTitle, desc: T.seoDesc,
     jsonld: [{ "@context": "https://schema.org", "@type": "Store", name: L("نُضْج", "NUDJ"), url: C.base + (EN ? "en/" : ""), inLanguage: EN ? "en" : "ar", image: C.base + String(D.IMAGES["og-share"] || "").replace(/^(\.\.\/)+/, ""), priceRange: "SAR", currenciesAccepted: "SAR", description: T.seoDesc }],

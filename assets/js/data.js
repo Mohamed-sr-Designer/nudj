@@ -376,7 +376,7 @@ window.NUDJ = (function () {
   const HOME = [
     { k: "hero", n: "البطل والمستشار", on: true, tone: "dark" }, { k: "marquee", n: "شريط أسماء المواشي", on: true, tone: "dark" }, { k: "herd", n: "القطيع", on: true, tone: "light" },
     { k: "occasions", n: "المناسبات", on: true, tone: "dark" }, { k: "how", n: "كيف تشتغل + فاتورة مثال", on: true, tone: "light" }, { k: "uses", n: "وش بتطبخ؟", on: true, tone: "light" },
-    { k: "services", n: "خدمات بالطلب", on: true, tone: "dark" }, { k: "cutband", n: "التقطيع مجاني (السكين)", on: true, tone: "dark" }, { k: "carcass", n: "الذبائح", on: true, tone: "light" }, { k: "faq", n: "أسئلة", on: true, tone: "light" }
+    { k: "services", n: "خدمات بالطلب", on: false, tone: "dark" }, { k: "cutband", n: "التقطيع مجاني (السكين)", on: true, tone: "dark" }, { k: "carcass", n: "الذبائح", on: false, tone: "light" }, { k: "faq", n: "أسئلة", on: true, tone: "light" }
   ];
 
   /* صفحة المساعدة: مجموعات الأسئلة */

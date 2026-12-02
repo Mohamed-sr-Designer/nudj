@@ -10,13 +10,14 @@ module.exports = function (ctx) {
   const filters = [["all", L("الكل", "All")]].concat(D.activeAnimals().map(a => [a.k, a.n]), [["carcass", T.nav.carcass], ["extra", T.nav.extras]]);
   const uses = Object.keys(D.USES);
   pages.push({
-    name: "shop", file: "shop.html", tab: "shop", nav: "shop", mode: "root", appTitle: T.shop.title, scripts: ["shop"], trail: ["search", "herd"],
+    name: "shop", file: "shop.html", tab: "shop", nav: "shop", mode: "root", appTitle: T.shop.title, scripts: ["shop", "scene"], trail: ["search"],
     title: L("المتجر — قطعيات ضأن وماعز وحاشي وعجل وبقر وجاموس · نُضْج", "Shop — lamb, goat, camel, veal, beef and buffalo cuts · NUDJ"),
     desc: L("كل قطعيات نُضْج بالكيلو مع التقطيع المجاني، والذبائح الكاملة، وعدّة الشواء والبهارات.", "Every NUDJ cut by the kilo with free cutting, plus whole carcasses, BBQ kit and spices."),
     main: `<div class="wrap">
   ${h.crumbs([[T.shop.title]])}
   <div class="page-head page-head--row"><div><h1 class="large-title">${esc(T.shop.title)}</h1><p><b class="num" id="shopCount">${D.live().length}</b> ${esc(T.shop.sub)}</p></div>
     <button type="button" class="btn btn--line" data-advisor="open">${U.mark("btn__mark")}${esc(T.shop.ask)}</button></div>
+  <section class="scene" id="scene" aria-label="${L("جولة في الملحمة", "Inside the butcher shop")}"></section>
   <div class="filters" id="filters">
     <div class="chips-row" role="radiogroup" aria-label="${L("الماشية", "Animal")}">${filters.map(([k, n], i) => `<button type="button" role="radio" aria-checked="${i === 0}" data-f-a="${k}">${k !== "all" && k !== "carcass" && k !== "extra" ? `<img src="${esc((D.animal(k) || {}).art || R + "assets/img/herd/" + k + ".png")}" alt="" aria-hidden="true">` : ""}${esc(n)}</button>`).join("")}</div>
     <div class="filters__row">

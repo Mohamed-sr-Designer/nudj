@@ -22,10 +22,8 @@ module.exports = function makeShell(ctx) {
   const alt = f => C.base + (EN ? "" : "en/") + (f === "index.html" ? "" : f);
 
   const NAV = () => [
-    ["shop", "shop.html", T().nav.shop],
-    ["herd", "cuts.html", T().nav.herd],
-    ["carcass", "shop.html?a=carcass", T().nav.carcass],
-    ["extras", "shop.html?a=extra", T().nav.extras]
+    ["home", "index.html", L("الرئيسية", "Home")],
+    ["shop", "shop.html", T().nav.shop]
   ];
   const TABS = [
     ["home", "index.html", "home", L("الرئيسية", "Home")],
@@ -84,7 +82,7 @@ ${(m.jsonld || []).map(j => `<script type="application/ld+json">${JSON.stringify
   const ticker = () => (T().ticker || []).length ? `<div class="util" role="note"><div class="util__track"><span>${T().ticker.map(t => `<i>${esc(tpl(t))}</i>`).join("")}</span></div></div>` : "";
 
   const siteHeader = m => `<header class="site-header"><div class="wrap hdr">
-  <a class="hdr__logo" href="index.html" aria-label="${L("نُضْج — الرئيسية", "NUDJ — Home")}">${U.brand()}</a>
+  <a class="hdr__logo" href="index.html" aria-label="${L("توّه، الرئيسية", "Tawwah, Home")}">${U.brand()}</a>
   <nav class="nav" aria-label="${L("التنقل الرئيسي", "Main navigation")}">${NAV().map(([k, h, t]) => `<a href="${h}"${m.nav === k ? ' class="is-on" aria-current="page"' : ""}>${esc(t)}</a>`).join("")}
     <a href="advisor.html" class="nav__adv${m.nav === "advisor" ? " is-on" : ""}"${m.nav === "advisor" ? ' aria-current="page"' : ""}><i class="live"></i>${esc(T().nav.advisor)}</a></nav>
   <form class="hdr-search" role="search" data-search-form>${icon("search")}<input type="search" name="q" placeholder="${esc(T().nav.search)}" aria-label="${L("ابحث في المتجر", "Search the shop")}" autocomplete="off"></form>
@@ -108,7 +106,7 @@ ${(m.jsonld || []).map(j => `<script type="application/ld+json">${JSON.stringify
   const appBar = m => `<header class="app-bar">
   <div class="ab-lead">${m.mode === "push"
       ? `<a class="ab-back" href="${m.back ? m.back[0] : "index.html"}" data-back aria-label="${L("رجوع إلى", "Back to")} ${esc(m.back ? m.back[1] : L("الرئيسية", "Home"))}">${icon("chevR", "", 2.4)}<span>${esc(m.back ? m.back[1] : L("رجوع", "Back"))}</span></a>`
-      : `<a class="ab-brand" href="index.html" aria-label="${L("نُضْج — الرئيسية", "NUDJ — Home")}">${U.logo()}</a>`}</div>
+      : `<a class="ab-brand" href="index.html" aria-label="${L("توّه، الرئيسية", "Tawwah, Home")}">${U.logo()}</a>`}</div>
   <div class="ab-title" aria-hidden="true">${esc(m.appTitle || "")}</div>
   <div class="ab-trail">${m.mode === "push" || m.chrome === false ? "" : `<button type="button" class="ab-btn tool--theme" data-theme-toggle aria-label="${L("الوضع الداكن / الفاتح", "Dark / light mode")}">${icon("moon", "ic-moon")}${icon("sun", "ic-sun")}</button>` + langBtn(m, "ab-btn ab-lang")}${(m.trail || []).map(trailBtn).join("")}</div>
 </header>`;
@@ -119,7 +117,7 @@ ${(m.jsonld || []).map(j => `<script type="application/ld+json">${JSON.stringify
 
   const footer = m => `<footer class="site-footer"><div class="wrap">
   <div class="ftr">
-    <div class="ftr__brand"><a href="index.html" class="ftr__logo" aria-label="${L("نُضْج — الرئيسية", "NUDJ — Home")}">${U.brand()}</a><p>${tpl(T().footer.about)}</p>
+    <div class="ftr__brand"><a href="index.html" class="ftr__logo" aria-label="${L("توّه، الرئيسية", "Tawwah, Home")}">${U.brand()}</a><p>${tpl(T().footer.about)}</p>
       <div class="ftr__meta"><span>${L("السجل التجاري", "CR no.")} <b>${esc(C.contact.cr)}</b></span><span>${L("الرقم الضريبي", "VAT no.")} <b>${esc(C.contact.vatNo)}</b></span><span>${L("للطلبات", "Orders")} <b>${esc(C.contact.phone)}</b></span></div></div>
     <div><h3>${esc(T().nav.herd)}</h3><ul>${D.ANIMALS.map(a => a.soon ? `<li><span class="ftr-soon">${esc(a.n)} <small>${L("قريباً", "soon")}</small></span></li>` : `<li><a href="${a.k}.html">${esc(a.n)}</a></li>`).join("")}</ul></div>
     <div><h3>${L("تسوّق", "Shop")}</h3><ul><li><a href="shop.html">${L("كل القطعيات", "All cuts")}</a></li><li><a href="shop.html?a=carcass">${esc(T().nav.carcass)}</a></li><li><a href="shop.html?a=extra">${esc(T().nav.extras)}</a></li><li><a href="advisor.html">${L("مستشار نُضْج", "NUDJ Advisor")}</a></li><li><a href="cuts.html">${L("خريطة القطعيات", "Cuts map")}</a></li></ul></div>
@@ -319,7 +317,7 @@ module.exports = function (ctx) {
   }).join("\n");
 
   return [{
-    name: "home", file: "index.html", tab: "home", nav: "", mode: "root", appTitle: "", scripts: ["home"],
+    name: "home", file: "index.html", tab: "home", nav: "home", mode: "root", appTitle: "", scripts: ["home"],
     preload: D.IMAGES["home-hero"] || "",
     title: T.seoTitle, desc: T.seoDesc,
     jsonld: [{ "@context": "https://schema.org", "@type": "Store", name: L("نُضْج", "NUDJ"), url: C.base + (EN ? "en/" : ""), inLanguage: EN ? "en" : "ar", image: C.base + String(D.IMAGES["og-share"] || "").replace(/^(\.\.\/)+/, ""), priceRange: "SAR", currenciesAccepted: "SAR", description: T.seoDesc }],
@@ -341,13 +339,14 @@ module.exports = function (ctx) {
   const filters = [["all", L("الكل", "All")]].concat(D.activeAnimals().map(a => [a.k, a.n]), [["carcass", T.nav.carcass], ["extra", T.nav.extras]]);
   const uses = Object.keys(D.USES);
   pages.push({
-    name: "shop", file: "shop.html", tab: "shop", nav: "shop", mode: "root", appTitle: T.shop.title, scripts: ["shop"], trail: ["search", "herd"],
+    name: "shop", file: "shop.html", tab: "shop", nav: "shop", mode: "root", appTitle: T.shop.title, scripts: ["shop", "scene"], trail: ["search"],
     title: L("المتجر — قطعيات ضأن وماعز وحاشي وعجل وبقر وجاموس · نُضْج", "Shop — lamb, goat, camel, veal, beef and buffalo cuts · NUDJ"),
     desc: L("كل قطعيات نُضْج بالكيلو مع التقطيع المجاني، والذبائح الكاملة، وعدّة الشواء والبهارات.", "Every NUDJ cut by the kilo with free cutting, plus whole carcasses, BBQ kit and spices."),
     main: `<div class="wrap">
   ${h.crumbs([[T.shop.title]])}
   <div class="page-head page-head--row"><div><h1 class="large-title">${esc(T.shop.title)}</h1><p><b class="num" id="shopCount">${D.live().length}</b> ${esc(T.shop.sub)}</p></div>
     <button type="button" class="btn btn--line" data-advisor="open">${U.mark("btn__mark")}${esc(T.shop.ask)}</button></div>
+  <section class="scene" id="scene" aria-label="${L("جولة في الملحمة", "Inside the butcher shop")}"></section>
   <div class="filters" id="filters">
     <div class="chips-row" role="radiogroup" aria-label="${L("الماشية", "Animal")}">${filters.map(([k, n], i) => `<button type="button" role="radio" aria-checked="${i === 0}" data-f-a="${k}">${k !== "all" && k !== "carcass" && k !== "extra" ? `<img src="${esc((D.animal(k) || {}).art || R + "assets/img/herd/" + k + ".png")}" alt="" aria-hidden="true">` : ""}${esc(n)}</button>`).join("")}</div>
     <div class="filters__row">
