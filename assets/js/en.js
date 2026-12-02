@@ -235,11 +235,16 @@
       nav: { shop: "Shop", herd: "The Herd", carcass: "Carcasses", extras: "BBQ kit", advisor: "Advisor", search: "Ribs, kabsa, camel…" },
       footer: { about: "An online butcher and cooking advisor: tell us the occasion and we'll cut the meat for your dish, to the gram.", copyright: "© 2026 NUDJ · Kingdom of Saudi Arabia" },
       home: {
-        seoTitle: "NUDJ — Butcher & cooking advisor: meat cut for your occasion, to the gram",
-        seoDesc: "Tell the NUDJ advisor the occasion — BBQ, kabsa, a whole carcass, steak — and it works out the quantity to the gram, plus the cut, marinade and charcoal. Lamb, goat, camel, veal, beef and buffalo, with free cutting.",
-        hero: { eyebrow: "Butcher · Cooking advisor", title: "Tell us the occasion.", em: "We'll cut it to the gram.", sub: "The advisor asks how many of you there are and what you're cooking, then works out how many grams of each cut, the cutting style, the marinade and how many bags of charcoal — and you order the whole plan in one tap.", cta1: "Start with the advisor", cta2: "Shop the cuts", s1: "Animals", s2: "Cuts", s3: "SAR for cutting" },
+        seoTitle: "NUDJ · Meat advisor & butcher: meat cut for your occasion, to the gram",
+        seoDesc: "Tell the NUDJ advisor the occasion (BBQ, kabsa, a whole carcass, steak) and it works out the quantity to the gram, plus the cut, marinade and charcoal. Lamb, goat, camel, veal, beef and buffalo, with free cutting.",
+        hero: { eyebrow: "A meat advisor, not just a shop", title: "More than an online butcher.", em: "Your meat advisor.", sub: "Tell us the occasion and headcount. The advisor works out every cut to the gram, with the cutting, marinade and charcoal, and our butcher and chef prepare it for you.", cta1: "Start with the advisor", cta2: "Enter the butcher shop", s1: "animals", s2: "cuts", s3: "SAR for cutting" },
+        features: { kicker: "What sets us apart", title: "An advisor first, a shop second.", sub: "Everything you need to order right the first time.", items: [
+          { t: "The advisor", d: "Asks about the occasion and headcount, then gives you a plan to the gram you can order in one tap.", go: "Start now" },
+          { t: "The butcher shop", d: "Pick from the case with the butcher, and the chef cuts and marinates it for you.", go: "Step inside" },
+          { t: "Cuts map", d: "Tap any number on the drawing to see the cut, its price and how it can be cut.", go: "Open the map" },
+          { t: "Free cutting", d: "Kabsa pieces, cubes, slices, steaks, mince, kebab. No extra charge.", go: "Shop cuts" }] },
         herd: { kicker: "The Herd", title: "Lamb and beef now — more coming soon.", sub: "Pick an animal and see its cuts on the drawing — every dot is a cut you can order, cut the way you want.", link: "Cuts map" },
-        occasions: { kicker: "The Advisor", title: "Your occasion first. The cut second.", sub: "Pick the occasion and the advisor takes it from there: cubes, slices or whole cuts? Marinated? Skewered? — then hands you a receipt to the gram.", go: "Start" },
+        occasions: { kicker: "The Advisor", title: "Your occasion first. The cut second.", sub: "Pick the occasion and the advisor takes it from there: cubes, slices or whole cuts? Marinated? Skewered? Then it hands you a receipt to the gram.", go: "Start" },
         how: { kicker: "How it works", title: "From “we have guests” to a ready receipt.", cta: "Try it with a BBQ party",
           steps: [{ t: "Name the occasion and headcount", d: "BBQ for ten? Camel kabsa for twenty? Pick one, or type it in your own words." }, { t: "Answer the butcher's questions", d: "Cubes or slices? Bone-in? Marinade? Skewers? Every option is clear, with its price." }, { t: "Adjust and order", d: "Change any weight with − and +, add a second dish, and order the whole plan in one tap." }] },
         uses: { kicker: "Start from the dish", title: "What are you cooking?", link: "All cuts" },
@@ -286,7 +291,7 @@
       advisor: { t: "The advisor", items: [
         ["What is the NUDJ advisor?", "A chat that asks about your occasion (BBQ, gathering, whole carcass, steak, weekly cooking), how many of you there are and what you prefer, then works out the cuts to the gram — with the cutting, marinade, kit and the price of everything. It's free to use."],
         ["How does the advisor calculate quantities?", "In grams per person depending on the occasion, rounded to the nearest half kilo. The rules are listed on the advisor page, and you can change any number before you order."],
-        ["Can I change the advisor's plan?", "Yes — tap any earlier answer in the chat to change it, or adjust the weights in the receipt or in your cart. You can also save the plan to your account."],
+        ["Can I change the advisor's plan?", "Yes. Tap any earlier answer in the chat to change it, or adjust the weights in the receipt or in your cart. You can also save the plan to your account."],
         ["Is the advisor AI?", "No — it works from clear quantity rules and understands simple phrases like “camel kabsa for 12”. Quantities are estimates and you can adjust them before ordering."]] },
       account: { t: "Account", items: [
         ["How do I sign up?", "With your mobile number only: enter it and we'll send you a verification code."],
@@ -295,9 +300,9 @@
   };
 
   const FAQ = [
-    ["Is cutting free?", "Yes. Whatever cutting style you choose (kabsa pieces, cubes, slices, steaks, mince…) costs nothing. The only paid extras are marinating, skewering and vacuum packing — and their prices are shown before you add them."],
-    ["How does the advisor calculate quantities?", "In grams per person depending on the occasion: 350 g for boneless BBQ, 450 g for bone-in kabsa and mandi, 300 g for steak and 250 g for broth — rounded to the nearest half kilo. You can change any number before you order."],
-    ["Can I change the advisor's plan?", "Yes — tap any earlier answer in the chat to change it, or adjust the weights in your cart. The plan stays saved in your account."],
+    ["Is cutting free?", "Yes. Whatever cutting style you choose (kabsa pieces, cubes, slices, steaks, mince…) costs nothing. The only paid extras are marinating, skewering and vacuum packing, and their prices are shown before you add them."],
+    ["How does the advisor calculate quantities?", "In grams per person depending on the occasion: 350 g for boneless BBQ, 450 g for bone-in kabsa and mandi, 300 g for steak and 250 g for broth, rounded to the nearest half kilo. You can change any number before you order."],
+    ["Can I change the advisor's plan?", "Yes. Tap any earlier answer in the chat to change it, or adjust the weights in your cart. The plan stays saved in your account."],
     ["How does the meat arrive?", "[Add a description of the actual chilling and delivery process]. Delivery is 25 SAR, and free on orders from 300 SAR."],
     ["Do prices include VAT?", "Yes, all prices include 15% VAT, and the VAT amount is shown separately on the receipt."],
     ["Can I cancel my order?", "You can cancel from the order page before preparation starts. [Add the actual returns policy]."]

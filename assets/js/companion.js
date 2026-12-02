@@ -16,7 +16,7 @@ window.NUDJ_CMP = (function () {
   const img = (p, talk) => R + "assets/img/site/" + p + "-pose" + (talk ? "-talk" : "") + ".webp";
   const ch = p => `<figure class="cmp__ch cmp__ch--${p}${p === who ? " is-on" : ""}" data-ch="${p}" aria-hidden="true"><img src="${img(p)}" alt="" decoding="async"><img class="o" src="${img(p, 1)}" alt="" decoding="async"></figure>`;
   const HINT = {
-    butcher: [L("محتار وش تطلب؟", "Not sure what to order?"), L("قل لي المناسبة وكم شخص — أحسبها لك بالجرام.", "Tell me the occasion and headcount — I'll work it out to the gram.")],
+    butcher: [L("محتار وش تطلب؟", "Not sure what to order?"), L("قل لي المناسبة وكم شخص، وأحسبها لك بالجرام.", "Tell me the occasion and headcount. I'll work it out to the gram.")],
     chef: [L("نكمّل التقطيع والإضافات؟", "Shall we finish the cutting and extras?"), L("الشيف بانتظارك.", "The chef is waiting for you.")]
   };
 

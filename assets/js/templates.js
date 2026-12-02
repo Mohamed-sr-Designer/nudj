@@ -82,7 +82,7 @@ ${(m.jsonld || []).map(j => `<script type="application/ld+json">${JSON.stringify
   const ticker = () => (T().ticker || []).length ? `<div class="util" role="note"><div class="util__track"><span>${T().ticker.map(t => `<i>${esc(tpl(t))}</i>`).join("")}</span></div></div>` : "";
 
   const siteHeader = m => `<header class="site-header"><div class="wrap hdr">
-  <a class="hdr__logo" href="index.html" aria-label="${L("توّه، الرئيسية", "Tawwah, Home")}">${U.brand()}</a>
+  <a class="hdr__logo" href="index.html" aria-label="${L("نُضْج، الرئيسية", "NUDJ, Home")}">${U.brand()}</a>
   <nav class="nav" aria-label="${L("التنقل الرئيسي", "Main navigation")}">${NAV().map(([k, h, t]) => `<a href="${h}"${m.nav === k ? ' class="is-on" aria-current="page"' : ""}>${esc(t)}</a>`).join("")}
     <a href="advisor.html" class="nav__adv${m.nav === "advisor" ? " is-on" : ""}"${m.nav === "advisor" ? ' aria-current="page"' : ""}><i class="live"></i>${esc(T().nav.advisor)}</a></nav>
   <form class="hdr-search" role="search" data-search-form>${icon("search")}<input type="search" name="q" placeholder="${esc(T().nav.search)}" aria-label="${L("ابحث في المتجر", "Search the shop")}" autocomplete="off"></form>
@@ -106,7 +106,7 @@ ${(m.jsonld || []).map(j => `<script type="application/ld+json">${JSON.stringify
   const appBar = m => `<header class="app-bar">
   <div class="ab-lead">${m.mode === "push"
       ? `<a class="ab-back" href="${m.back ? m.back[0] : "index.html"}" data-back aria-label="${L("رجوع إلى", "Back to")} ${esc(m.back ? m.back[1] : L("الرئيسية", "Home"))}">${icon("chevR", "", 2.4)}<span>${esc(m.back ? m.back[1] : L("رجوع", "Back"))}</span></a>`
-      : `<a class="ab-brand" href="index.html" aria-label="${L("توّه، الرئيسية", "Tawwah, Home")}">${U.logo()}</a>`}</div>
+      : `<a class="ab-brand" href="index.html" aria-label="${L("نُضْج، الرئيسية", "NUDJ, Home")}">${U.logo()}</a>`}</div>
   <div class="ab-title" aria-hidden="true">${esc(m.appTitle || "")}</div>
   <div class="ab-trail">${m.mode === "push" || m.chrome === false ? "" : `<button type="button" class="ab-btn tool--theme" data-theme-toggle aria-label="${L("الوضع الداكن / الفاتح", "Dark / light mode")}">${icon("moon", "ic-moon")}${icon("sun", "ic-sun")}</button>` + langBtn(m, "ab-btn ab-lang")}${(m.trail || []).map(trailBtn).join("")}</div>
 </header>`;
@@ -117,7 +117,7 @@ ${(m.jsonld || []).map(j => `<script type="application/ld+json">${JSON.stringify
 
   const footer = m => `<footer class="site-footer"><div class="wrap">
   <div class="ftr">
-    <div class="ftr__brand"><a href="index.html" class="ftr__logo" aria-label="${L("توّه، الرئيسية", "Tawwah, Home")}">${U.brand()}</a><p>${tpl(T().footer.about)}</p>
+    <div class="ftr__brand"><a href="index.html" class="ftr__logo" aria-label="${L("نُضْج، الرئيسية", "NUDJ, Home")}">${U.brand()}</a><p>${tpl(T().footer.about)}</p>
       <div class="ftr__meta"><span>${L("السجل التجاري", "CR no.")} <b>${esc(C.contact.cr)}</b></span><span>${L("الرقم الضريبي", "VAT no.")} <b>${esc(C.contact.vatNo)}</b></span><span>${L("للطلبات", "Orders")} <b>${esc(C.contact.phone)}</b></span></div></div>
     <div><h3>${esc(T().nav.herd)}</h3><ul>${D.ANIMALS.map(a => a.soon ? `<li><span class="ftr-soon">${esc(a.n)} <small>${L("قريباً", "soon")}</small></span></li>` : `<li><a href="${a.k}.html">${esc(a.n)}</a></li>`).join("")}</ul></div>
     <div><h3>${L("تسوّق", "Shop")}</h3><ul><li><a href="shop.html">${L("كل القطعيات", "All cuts")}</a></li><li><a href="shop.html?a=carcass">${esc(T().nav.carcass)}</a></li><li><a href="shop.html?a=extra">${esc(T().nav.extras)}</a></li><li><a href="advisor.html">${L("مستشار نُضْج", "NUDJ Advisor")}</a></li><li><a href="cuts.html">${L("خريطة القطعيات", "Cuts map")}</a></li></ul></div>
@@ -247,11 +247,28 @@ module.exports = function (ctx) {
       <span class="eyebrow"><i class="live"></i>${esc(T.hero.eyebrow)}</span>
       <h1 class="hero__t" id="heroT">${esc(T.hero.title)}<em>${esc(T.hero.em)}</em></h1>
       <p class="hero__s">${tpl(T.hero.sub)}</p>
-      <div class="hero__cta"><a class="btn btn--ember btn--lg" href="advisor.html" data-advisor="open">${U.mark("btn__mark")}${esc(T.hero.cta1)}</a><a class="btn btn--line btn--lg" href="shop.html">${esc(T.hero.cta2)}</a></div>
+      <div class="hero__cta"><a class="btn btn--ember btn--lg" href="advisor.html" data-advisor="open">${U.mark("btn__mark")}${esc(T.hero.cta1)}</a><a class="btn btn--line btn--lg" href="shop.html#scene">${esc(T.hero.cta2)}</a></div>
       <dl class="hero__stats"><div><dt class="num">${D.activeAnimals().length}</dt><dd>${esc(T.hero.s1)}</dd></div><div><dt class="num">${cutsCount}</dt><dd>${esc(T.hero.s2)}</dd></div><div><dt class="num">0</dt><dd>${esc(T.hero.s3)}</dd></div></dl>
     </div>
   </div>
 </section>`,
+    /* المميزات: المستشار، الملحمة التفاعلية، خريطة القطعيات، التقطيع المجاني */
+    features: n => {
+      const F = T.features, it = F.items || [], R = D.R;
+      const media = [
+        `<span class="feat__mark">${U.mark()}</span><span class="feat__bub"><i class="live"></i>${L("كم شخص عندك؟", "How many guests?")}</span>`,
+        `<img class="feat__ch" src="${R}assets/img/site/butcher-pose.webp" alt="" decoding="async" loading="lazy"><img class="feat__ch" src="${R}assets/img/site/chef-pose.webp" alt="" decoding="async" loading="lazy">`,
+        `<img class="feat__herd" src="${R}assets/img/herd/lamb.png" alt="" decoding="async" loading="lazy"><span class="feat__pin" style="--x:30%;--y:38%">1</span><span class="feat__pin" style="--x:56%;--y:30%">2</span><span class="feat__pin" style="--x:72%;--y:52%">3</span>`,
+        `<span class="feat__cuts">${["kabsa", "cubes", "slices", "steaks", "mince", "kebab"].filter(k => D.PREPS[k]).map((k, j) => `<i style="--j:${j}">${esc(D.PREPS[k].n)}</i>`).join("")}</span><span class="feat__free">${L("0 ر.س", "SAR 0")}</span>`
+      ];
+      const href = ["advisor.html", "shop.html#scene", "cuts.html", "shop.html"];
+      return `<section class="section wrap feat" aria-labelledby="featH">
+  <div class="sec-head">${U.kicker(num(n), esc(F.kicker))}<h2 id="featH">${esc(F.title)}</h2><p>${tpl(F.sub)}</p></div>
+  <div class="feat__grid">${it.map((x, i) => `<a class="feat__i feat__i--${i + 1}" href="${href[i]}"${i === 0 ? ' data-advisor="open"' : ""}>
+    <span class="feat__m" aria-hidden="true">${media[i] || ""}</span>
+    <span class="feat__b"><b class="num">${num(i + 1)}</b><strong>${esc(x.t)}</strong><small>${esc(x.d)}</small><span class="feat__go">${esc(x.go)} ${icon("chevL", "", 2.2)}</span></span></a>`).join("")}</div>
+</section>`;
+    },
     marquee: () => `<div class="marquee" aria-hidden="true"><div class="marquee__track">${Array(2).fill(D.ANIMALS.map(a => `<span>${esc(a.n)}</span><i>${esc(U.altName(a))}</i>`).join("")).join("")}</div></div>`,
     herd: n => `<section class="section wrap" aria-labelledby="herdH">
   <div class="sec-head">${U.kicker(num(n), esc(T.herd.kicker))}<h2 id="herdH">${esc(T.herd.title)}</h2><p>${tpl(T.herd.sub)}</p><a class="seeall" href="cuts.html">${esc(T.herd.link)} ${icon("chevL")}</a></div>
@@ -308,7 +325,7 @@ module.exports = function (ctx) {
 </section>`
   };
   /* ترقيم الأقسام (01، 02…) حسب الظاهر منها فقط */
-  const numbered = ["herd", "occasions", "how", "uses", "services", "carcass", "faq"];
+  const numbered = ["features", "herd", "occasions", "how", "uses", "services", "carcass", "faq"];
   let counter = 0;
   /* الأقسام الفاتحة تُلف بشريط «ورق» بعرض الصفحة */
   const main = D.HOME.filter(s => s.on !== false && SECTIONS[s.k]).map(s => {

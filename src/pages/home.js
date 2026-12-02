@@ -81,11 +81,28 @@ module.exports = function (ctx) {
       <span class="eyebrow"><i class="live"></i>${esc(T.hero.eyebrow)}</span>
       <h1 class="hero__t" id="heroT">${esc(T.hero.title)}<em>${esc(T.hero.em)}</em></h1>
       <p class="hero__s">${tpl(T.hero.sub)}</p>
-      <div class="hero__cta"><a class="btn btn--ember btn--lg" href="advisor.html" data-advisor="open">${U.mark("btn__mark")}${esc(T.hero.cta1)}</a><a class="btn btn--line btn--lg" href="shop.html">${esc(T.hero.cta2)}</a></div>
+      <div class="hero__cta"><a class="btn btn--ember btn--lg" href="advisor.html" data-advisor="open">${U.mark("btn__mark")}${esc(T.hero.cta1)}</a><a class="btn btn--line btn--lg" href="shop.html#scene">${esc(T.hero.cta2)}</a></div>
       <dl class="hero__stats"><div><dt class="num">${D.activeAnimals().length}</dt><dd>${esc(T.hero.s1)}</dd></div><div><dt class="num">${cutsCount}</dt><dd>${esc(T.hero.s2)}</dd></div><div><dt class="num">0</dt><dd>${esc(T.hero.s3)}</dd></div></dl>
     </div>
   </div>
 </section>`,
+    /* المميزات: المستشار، الملحمة التفاعلية، خريطة القطعيات، التقطيع المجاني */
+    features: n => {
+      const F = T.features, it = F.items || [], R = D.R;
+      const media = [
+        `<span class="feat__mark">${U.mark()}</span><span class="feat__bub"><i class="live"></i>${L("كم شخص عندك؟", "How many guests?")}</span>`,
+        `<img class="feat__ch" src="${R}assets/img/site/butcher-pose.webp" alt="" decoding="async" loading="lazy"><img class="feat__ch" src="${R}assets/img/site/chef-pose.webp" alt="" decoding="async" loading="lazy">`,
+        `<img class="feat__herd" src="${R}assets/img/herd/lamb.png" alt="" decoding="async" loading="lazy"><span class="feat__pin" style="--x:30%;--y:38%">1</span><span class="feat__pin" style="--x:56%;--y:30%">2</span><span class="feat__pin" style="--x:72%;--y:52%">3</span>`,
+        `<span class="feat__cuts">${["kabsa", "cubes", "slices", "steaks", "mince", "kebab"].filter(k => D.PREPS[k]).map((k, j) => `<i style="--j:${j}">${esc(D.PREPS[k].n)}</i>`).join("")}</span><span class="feat__free">${L("0 ر.س", "SAR 0")}</span>`
+      ];
+      const href = ["advisor.html", "shop.html#scene", "cuts.html", "shop.html"];
+      return `<section class="section wrap feat" aria-labelledby="featH">
+  <div class="sec-head">${U.kicker(num(n), esc(F.kicker))}<h2 id="featH">${esc(F.title)}</h2><p>${tpl(F.sub)}</p></div>
+  <div class="feat__grid">${it.map((x, i) => `<a class="feat__i feat__i--${i + 1}" href="${href[i]}"${i === 0 ? ' data-advisor="open"' : ""}>
+    <span class="feat__m" aria-hidden="true">${media[i] || ""}</span>
+    <span class="feat__b"><b class="num">${num(i + 1)}</b><strong>${esc(x.t)}</strong><small>${esc(x.d)}</small><span class="feat__go">${esc(x.go)} ${icon("chevL", "", 2.2)}</span></span></a>`).join("")}</div>
+</section>`;
+    },
     marquee: () => `<div class="marquee" aria-hidden="true"><div class="marquee__track">${Array(2).fill(D.ANIMALS.map(a => `<span>${esc(a.n)}</span><i>${esc(U.altName(a))}</i>`).join("")).join("")}</div></div>`,
     herd: n => `<section class="section wrap" aria-labelledby="herdH">
   <div class="sec-head">${U.kicker(num(n), esc(T.herd.kicker))}<h2 id="herdH">${esc(T.herd.title)}</h2><p>${tpl(T.herd.sub)}</p><a class="seeall" href="cuts.html">${esc(T.herd.link)} ${icon("chevL")}</a></div>
@@ -142,7 +159,7 @@ module.exports = function (ctx) {
 </section>`
   };
   /* ترقيم الأقسام (01، 02…) حسب الظاهر منها فقط */
-  const numbered = ["herd", "occasions", "how", "uses", "services", "carcass", "faq"];
+  const numbered = ["features", "herd", "occasions", "how", "uses", "services", "carcass", "faq"];
   let counter = 0;
   /* الأقسام الفاتحة تُلف بشريط «ورق» بعرض الصفحة */
   const main = D.HOME.filter(s => s.on !== false && SECTIONS[s.k]).map(s => {
