@@ -107,7 +107,7 @@
   host.innerHTML = `
   <div class="sc-head">
     <div><span class="kicker"><b>●</b> ${L("جولة في الملحمة", "Inside the butcher shop")}</span>
-      <h2>${L("اختر من الحيطة والثلاجة، والشيف يجهّزها لك", "Pick from the wall or the case, the chef preps it for you")}</h2></div>
+      <h2>${L("اختر من الثلاجة، والشيف يجهّزها لك", "Pick from the case, the chef preps it for you")}</h2></div>
     <div class="sc-head__r">
       <div class="chips-row chips-row--sm sc-animals" role="radiogroup" aria-label="${L("الماشية", "Animal")}">${animals.map((a, i) => `<button type="button" role="radio" aria-checked="${i === 0}" data-sc-a="${a.k}">${esc(a.n)}</button>`).join("")}</div>
       <a class="seeall" href="#grid">${L("أو تصفّح القائمة", "Or browse the list")}</a>
