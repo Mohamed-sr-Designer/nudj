@@ -229,7 +229,7 @@
         <div class="sc-total"><span>${L("الإجمالي", "Total")}</span><b class="num" data-total></b></div>
         <div class="sc-btns">
           <button type="button" class="btn btn--ember" data-chop>${L("قطّعها وأضفها للسلة", "Cut it & add to cart")}</button>
-          <button type="button" class="btn btn--line" data-back>${L("رجوع للحيطة", "Back to the wall")}</button>
+          <button type="button" class="btn btn--line" data-sc-back>${L("رجوع للحيطة", "Back to the wall")}</button>
         </div>
       </div>`;
     total(); if (st.room === "block") fit();
@@ -317,7 +317,7 @@
       if (!key) { st.busy = false; A && A.toast(L("نفدت كمية ", "Sold out: ") + p.name, { icon: "info" }); return; }
       A && A.bump && A.bump();
       A && A.toast(L("أُضيف ", "Added ") + p.name + (p.sold === "kg" ? " · " + U.kgTxt(l.kg) : ""), { icon: "cart", action: { label: L("السلة", "Cart"), href: R + "cart.html" } });
-      say(rnd(LINES.done), `<button type="button" class="sc-mini" data-back>${L("أختار قطعة ثانية", "Pick another cut")}</button><a class="sc-mini sc-mini--line" href="${R}cart.html">${L("روح للسلة", "Go to cart")}</a>`);
+      say(rnd(LINES.done), `<button type="button" class="sc-mini" data-sc-back>${L("أختار قطعة ثانية", "Pick another cut")}</button><a class="sc-mini sc-mini--line" href="${R}cart.html">${L("روح للسلة", "Go to cart")}</a>`);
       const btn = $("[data-chop]"); if (btn) { btn.disabled = true; btn.textContent = L("أُضيفت للسلة ✓", "Added to cart ✓"); }
       st.busy = false;
     }, reduce ? 200 : 1700);
@@ -345,7 +345,7 @@
     if (t.closest("[data-fridge]")) { const o = !isOpen(); fridge(o); if (o) say(L("تفضّل، الثلاجة مفتوحة. اسحب أو استخدم الأسهم.", "There you go, the case is open. Drag or use the arrows.")); st.idleN = 0; poke(); return; }
     const sl = t.closest("[data-slide]"); if (sl) { slide(+sl.dataset.slide); st.idleN = 0; poke(); return; }
     const it = t.closest(".sc-hang, .sc-tray"); if (it) { if (it.classList.contains("sc-tray") && !isOpen()) { fridge(true); return; } pick(it.dataset.id, it); return; }
-    if (t.closest("[data-back]")) { back(); return; }
+    if (t.closest("[data-sc-back]")) { back(); return; }
     if (t.closest("[data-chop]")) { chop(); return; }
     const c = t.closest("[data-set]");
     if (c && st.p) {
