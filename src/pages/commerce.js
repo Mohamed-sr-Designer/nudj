@@ -3,15 +3,15 @@ module.exports = function (ctx) {
   const { D, U, C } = ctx;
   const { icon, esc, tpl, h, L } = U;
   const T = D.COPY.advisorPage;
-  const SITE = L(" · نُضْج", " · NUDJ"), KG = L("كجم", "kg"), GP = L("جم للشخص، ", "g per person, ");
+  const SITE = L(" · توّه", " · Tawwah"), KG = L("كجم", "kg"), GP = L("جم للشخص، ", "g per person, ");
   const loading = `<div class="loading" aria-hidden="true"><i></i><i></i><i></i></div>`;
   const noscript = `<noscript><p class="card" style="margin:20px 0">${L("هذه الصفحة تحتاج تفعيل JavaScript في المتصفح.", "This page needs JavaScript enabled in your browser.")}</p></noscript>`;
   const G = D.ADVISOR.grams;
 
   return [
     {
-      name: "advisor", file: "advisor.html", tab: "advisor", nav: "advisor", mode: "root", appTitle: L("مستشار نُضْج", "NUDJ Advisor"), scripts: ["advisor-page"], footer: false,
-      title: L("مستشار نُضْج، احسب لحم مناسبتك بالجرام", "NUDJ Advisor · work out the meat for your occasion, to the gram"),
+      name: "advisor", file: "advisor.html", tab: "advisor", nav: "advisor", mode: "root", appTitle: L("مستشار توّه", "Tawwah Advisor"), scripts: ["advisor-page"], footer: false,
+      title: L("مستشار توّه، احسب لحم مناسبتك بالجرام", "Tawwah Advisor · work out the meat for your occasion, to the gram"),
       desc: L("مستشار تفاعلي يسألك عن مناسبتك وعددكم ويحسب لك القطعيات بالجرام، التقطيع، التتبيلة، الفحم والبهارات، ثم تطلب الخطة كاملة.", "An interactive advisor that asks about your occasion and headcount, then works out the cuts to the gram, plus cutting, marinade, charcoal and spices, and you order the whole plan."),
       main: `<div class="adv-page">
   <aside class="adv-side">
@@ -37,7 +37,7 @@ module.exports = function (ctx) {
     {
       name: "cart", file: "cart.html", tab: "cart", mode: "root", appTitle: L("السلة", "Cart"), scripts: ["cart"], noindex: true,
       actionbar: `<div class="action-bar__p"><small>${L("الإجمالي", "Total")}</small><b id="abTotal" class="num"></b></div><a class="btn btn--ember" href="checkout.html" id="abGo">${L("إتمام الطلب", "Checkout")}</a>`,
-      title: L("السلة", "Cart") + SITE, desc: L("سلة مشترياتك في نُضْج.", "Your NUDJ shopping cart."),
+      title: L("السلة", "Cart") + SITE, desc: L("سلة مشترياتك في توّه.", "Your Tawwah shopping cart."),
       main: `<div class="wrap">
   ${h.crumbs([[L("السلة", "Cart")]])}
   <div class="page-head"><h1 class="large-title">${L("السلة", "Cart")}</h1><p id="cartSub"></p></div>
@@ -64,7 +64,7 @@ module.exports = function (ctx) {
     },
     {
       name: "wishlist", file: "wishlist.html", tab: "account", mode: "push", back: ["account.html", L("حسابي", "My account")], appTitle: L("المفضلة", "Wishlist"), scripts: ["wishlist"], noindex: true,
-      title: L("المفضلة", "Wishlist") + SITE, desc: L("المنتجات التي حفظتها في نُضْج.", "The products you've saved at NUDJ."),
+      title: L("المفضلة", "Wishlist") + SITE, desc: L("المنتجات التي حفظتها في توّه.", "The products you've saved at NUDJ."),
       main: `<div class="wrap">
   ${h.crumbs([[L("حسابي", "My account"), "account.html"], [L("المفضلة", "Wishlist")]])}
   <div class="page-head"><h1 class="large-title">${L("المفضلة", "Wishlist")}</h1><p id="wishSub"></p></div>
@@ -73,7 +73,7 @@ module.exports = function (ctx) {
     },
     {
       name: "search", file: "search.html", tab: "shop", mode: "push", back: ["shop.html", D.COPY.shop.title], appTitle: L("البحث", "Search"), scripts: ["search"], noindex: true,
-      title: L("البحث", "Search") + SITE, desc: L("ابحث في قطعيات نُضْج.", "Search NUDJ cuts."),
+      title: L("البحث", "Search") + SITE, desc: L("ابحث في قطعيات توّه.", "Search Tawwah cuts."),
       main: `<div class="wrap">
   ${h.crumbs([[L("البحث", "Search")]])}
   <h1 class="large-title" style="margin-bottom:12px">${L("البحث", "Search")}</h1>
@@ -83,7 +83,7 @@ module.exports = function (ctx) {
     },
     {
       name: "account", file: "account.html", tab: "account", mode: "root", appTitle: L("حسابي", "My account"), scripts: ["account"], noindex: true,
-      title: L("حسابي", "My account") + SITE, desc: L("حسابك في نُضْج: الطلبات، خطط المستشار، العناوين والإعدادات.", "Your NUDJ account: orders, advisor plans, addresses and settings."),
+      title: L("حسابي", "My account") + SITE, desc: L("حسابك في توّه: الطلبات، خطط المستشار، العناوين والإعدادات.", "Your Tawwah account: orders, advisor plans, addresses and settings."),
       main: `<div class="wrap">
   ${h.crumbs([[L("حسابي", "My account")]])}
   <div class="page-head" id="accHead"><h1 class="large-title">${L("حسابي", "My account")}</h1></div>
@@ -95,7 +95,7 @@ module.exports = function (ctx) {
     },
     {
       name: "login", file: "login.html", tab: "account", mode: "push", back: ["account.html", L("حسابي", "My account")], appTitle: L("تسجيل الدخول", "Sign in"), tabbar: false, scripts: ["login"], noindex: true,
-      title: L("تسجيل الدخول", "Sign in") + SITE, desc: L("سجّل دخولك في نُضْج برقم جوالك.", "Sign in to NUDJ with your mobile number."),
+      title: L("تسجيل الدخول", "Sign in") + SITE, desc: L("سجّل دخولك في توّه برقم جوالك.", "Sign in to Tawwah with your mobile number."),
       main: `<div class="wrap"><div class="auth" id="authRoot">${loading}</div>${noscript}</div>`
     }
   ];

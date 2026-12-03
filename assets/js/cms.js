@@ -1,5 +1,5 @@
 /* =========================================================
-   نُضْج، تطبيق تعديلات لوحة التحكم
+   توّه، تطبيق تعديلات لوحة التحكم
    المصدر: مسودة المعاينة (في متصفح المدير فقط) أو المحتوى المنشور (content.js).
    إن كانت الصفحة الثابتة مبنية بمحتوى أقدم، تُحمَّل القوالب وتُعاد رسمها قبل سكربتات الصفحة.
    يعمل أيضاً داخل build.js (بدون document) لتطبيق المحتوى المنشور وقت البناء.
@@ -33,7 +33,7 @@
   CMS.active = !!ov; CMS.preview = !!(preview && draft); CMS.published = pub;
   if (ov) {
     apply(ov);
-    try { if (D.THEME && D.THEME.accent) document.documentElement.style.setProperty("--ember", D.THEME.accent); } catch (e) { }
+    try { if (D.THEME && D.THEME.accent) document.documentElement.style.setProperty("--accent", D.THEME.accent); } catch (e) { }
   }
   localize();
   const meta = document.querySelector('meta[name="nudj-content"]');

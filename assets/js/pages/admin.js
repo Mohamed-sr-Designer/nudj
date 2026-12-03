@@ -1,5 +1,5 @@
 /* =========================================================
-   نُضْج، لوحة التحكم
+   توّه، لوحة التحكم
    تعدّل كل بيانات الموقع ونصوصه في «مسودة» محفوظة في هذا المتصفح،
    تعاينها على الموقع الحقيقي، ثم تنشرها (GitHub) أو تنزّلها كملف.
    ========================================================= */
@@ -89,7 +89,7 @@
       const v = get(path) || [];
       return `<fieldset class="af"><legend class="af__l">${label}</legend><div class="af__checks" data-checks="${P(path)}">${opts.map(o => `<label class="af-c"><input type="checkbox" value="${esc(o[0])}"${v.indexOf(o[0]) > -1 ? " checked" : ""}><span>${esc(o[1])}</span></label>`).join("")}</div></fieldset>`;
     },
-    color(path, label) { const v = get(path) || "#FF5A36"; return `<label class="af af--color"><span class="af__l">${label}</span><span><input type="color" data-p="${P(path)}" value="${esc(v)}"><code class="num">${esc(v)}</code></span></label>`; },
+    color(path, label) { const v = get(path) || "#A3282B"; return `<label class="af af--color"><span class="af__l">${label}</span><span><input type="color" data-p="${P(path)}" value="${esc(v)}"><code class="num">${esc(v)}</code></span></label>`; },
     img(path, label, o) {
       o = o || {}; const v = get(path) || "";
       return `<div class="af af-img"><span class="af__l">${label}${o.hint ? `<small>${o.hint}</small>` : ""}</span><div class="af-img__b"><span class="af-img__ph${o.logo ? " is-logo" : ""}">${v ? `<img src="${esc(v)}" alt="">` : icon("grid")}</span>
@@ -218,7 +218,7 @@
   /* ---------------- الرئيسية: اليوم ومهامك ---------------- */
   function vHome() {
     const p = PR(), h = new Date().getHours();
-    const head = pageHead(h < 12 ? "صباح الخير" : "مساء الخير", "ملخص متجر نُضْج · " + dayF(Date.now(), { weekday: "long", day: "numeric", month: "long" }), rangeSeg());
+    const head = pageHead(h < 12 ? "صباح الخير" : "مساء الخير", "ملخص متجر توّه · " + dayF(Date.now(), { weekday: "long", day: "numeric", month: "long" }), rangeSeg());
     const quick = card("اختصارات", `<div class="qlinks"><a href="#products">${icon("tag")}المنتجات والأسعار</a><a href="#inventory">${icon("box")}المخزون</a><a href="#sections">${icon("grid")}أقسام الرئيسية</a><a href="#copy">${icon("doc")}نصوص الصفحات</a><a href="#advisor">${icon("chat")}المستشار</a><a href="#publish">${icon("share")}النشر</a></div>`);
     if (!anyData()) return head + noData() + quick;
     const k = ST.kpis(p), c = k.cur, s = ST.series(p, "sales", true), ses = ST.series(p, "sessions"), oc = ST.series(p, "orders"), cv = ST.series(p, "conv"), sc = ST.statusCounts();
@@ -627,7 +627,7 @@
       card("بيانات التواصل والمنشأة", grid2(...[["phone", "الهاتف", 1], ["whatsapp", "واتساب", 1], ["email", "البريد", 1], ["city", "المدينة"], ["address", "العنوان"], ["hours", "ساعات العمل"], ["cr", "السجل التجاري", 1], ["vatNo", "الرقم الضريبي", 1]].map(x => F.text(`${C}.contact.${x[0]}`, x[1], { raw: !!x[2] })))) +
       card("إعدادات", grid2(F.bool(`${C}.demo`, "نسخة عرض", { hint: "تظهر تنبيهات «الدفع محاكاة»" }), F.text(`${C}.adminPin`, "رمز دخول لوحة التحكم", { dir: "ltr" })));
   }
-  const vTheme = () => card("الألوان", `${F.color("THEME.accent", "لون الفعل الأساسي (الجمرة)")}<p class="muted small">يُطبّق على الأزرار والمستشار والأسعار المميزة وكل العناصر البرتقالية.</p>
+  const vTheme = () => card("الألوان", `${F.color("THEME.accent", "لون العلامة (أحمر الجزار)")}<p class="muted small">يُطبّق على الأزرار والمستشار والأسعار المميزة وكل العناصر الحمراء. في الوضع الداكن يُفتَّح تلقائياً عشان يبان.</p>
     <div class="row-btns"><button type="button" class="btn btn--ghost btn--sm" data-act="accent-reset">اللون الأصلي</button></div>`);
 
   function vPublish() {
@@ -662,7 +662,7 @@
     root.innerHTML = `<div class="adm-app">
       <header class="adm-top">
         <button type="button" class="adm-burger" data-act="nav" aria-label="القائمة">${icon("grid")}</button>
-        <a class="adm-top__brand" href="#home">${U.logo()}<span>نُضْج<small>لوحة التحكم</small></span></a>
+        <a class="adm-top__brand" href="#home">${U.logo()}<span>توّه<small>لوحة التحكم</small></span></a>
         <div class="adm-search">${icon("search")}<input type="search" placeholder="ابحث في الطلبات والمنتجات والعملاء" data-gsearch autocomplete="off" aria-label="بحث"><div class="adm-search__res" hidden></div></div>
         <span class="adm-top__sp"></span>
         <span class="adm-status"></span><span class="adm-save" aria-hidden="true">${icon("check", "", 2.4)}حُفظ</span>
@@ -689,7 +689,7 @@
     const tip = TR() && !{ home: 1, analytics: 1, reports: 1, customers: 1, orders: 1 }[view] ? `<p class="adm-tip adm-tip--en">${icon("info")}تعدّل الآن <b>النسخة الإنجليزية</b> (الموقع في /en/). النص العربي يظهر كتلميح داخل كل حقل، والحقل الفارغ يعرض العربي في الموقع الإنجليزي. الأسعار والصور والإعدادات مشتركة بين اللغتين.</p>` : "";
     const html = view === "orders" && sub ? vOrder(sub) : view === "reports" && sub ? vReport(sub) : (VIEWFN[view] || vHome)();
     body.innerHTML = COMMERCE[view] ? tip + html : pageHead(title) + tip + html;
-    document.title = title + " · لوحة تحكم نُضْج";
+    document.title = title + " · لوحة تحكم توّه";
     CH.mount(body);
     paintStatus();
   }
@@ -742,7 +742,7 @@
       if (el.matches("[data-p]") && el.type !== "checkbox" && el.type !== "file") {
         let v = el.value; if (el.dataset.t === "num") v = el.value === "" ? "" : +el.value;
         set(el.dataset.p, v);
-        if (el.type === "color") { const c = el.parentNode.querySelector("code"); if (c) c.textContent = v; document.documentElement.style.setProperty("--ember", v); }
+        if (el.type === "color") { const c = el.parentNode.querySelector("code"); if (c) c.textContent = v; document.documentElement.style.setProperty("--accent", v); }
       }
     });
     scope.addEventListener("change", async e => {
@@ -806,7 +806,7 @@
   function download(name, text, type) {
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: (type || "text/javascript") + ";charset=utf-8" })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   }
-  const contentFile = obj => `/* نُضْج، المحتوى المنشور من لوحة التحكم (${new Date().toISOString().slice(0, 16).replace("T", " ")}) */\nwindow.NUDJ_CONTENT = ${JSON.stringify(obj)};\n`;
+  const contentFile = obj => `/* توّه، المحتوى المنشور من لوحة التحكم (${new Date().toISOString().slice(0, 16).replace("T", " ")}) */\nwindow.NUDJ_CONTENT = ${JSON.stringify(obj)};\n`;
 
   /* النشر عبر GitHub: الصور المرفوعة كملفات، ثم content.js */
   async function publish() {
@@ -898,7 +898,7 @@
       else if (k === "demo-seed") { const n = ST.seed(); A.toast(`أُنشئ ${n} طلباً تجريبياً للعرض`, { icon: "spark" }); render(); }
       else if (k === "demo-clear") { if (await A.confirmSheet({ title: "حذف البيانات التجريبية؟", text: "تُحذف الطلبات التجريبية فقط، طلبات المتجر الحقيقية تبقى.", ok: "حذف", danger: true })) { ST.clearDemo(); A.toast("حُذفت البيانات التجريبية", { icon: "trash" }); if (sub) location.hash = "orders"; else render(); } }
       else if (k === "coupon-add") { draft.CONFIG.coupons = draft.CONFIG.coupons || {}; draft.CONFIG.coupons["CODE" + (Object.keys(draft.CONFIG.coupons).length + 1)] = { pct: 10, label: "خصم 10٪" }; save(); render(); }
-      else if (k === "accent-reset") { set("THEME.accent", (CMS.original.THEME || {}).accent || "#FF5A36"); document.documentElement.style.setProperty("--ember", draft.THEME.accent); render(); }
+      else if (k === "accent-reset") { set("THEME.accent", (CMS.original.THEME || {}).accent || "#A3282B"); document.documentElement.style.setProperty("--accent", draft.THEME.accent); render(); }
       else if (k === "preview-on") { lsSet(LS.draft, JSON.stringify(draft)); lsSet(LS.preview, "1"); window.open(TR() ? "en/index.html" : "index.html", "_blank"); if (view === "publish") render(); }
       else if (k === "preview-off") { try { localStorage.removeItem(LS.preview); } catch (x) { } render(); }
       else if (k === "export") download("content.js", contentFile(draft));
@@ -960,7 +960,7 @@
     const pin = String((draft.CONFIG && draft.CONFIG.adminPin) || D.CONFIG.adminPin || "");
     const start = () => { bindShell(); route(); };
     if (!pin || sessionStorage.getItem(LS.ok) === "1") { start(); return; }
-    root.innerHTML = `<div class="adm-gate-wrap"><form class="adm-gate" id="gate"><span class="adm-gate__logo">${U.logo()}</span><h1>تسجيل الدخول</h1><p class="muted">لوحة تحكم متجر نُضْج</p>
+    root.innerHTML = `<div class="adm-gate-wrap"><form class="adm-gate" id="gate"><span class="adm-gate__logo">${U.logo()}</span><h1>تسجيل الدخول</h1><p class="muted">لوحة تحكم متجر توّه</p>
       <label class="af"><span class="af__l">رمز الدخول</span><input class="input num" type="password" inputmode="numeric" autocomplete="off" dir="ltr" name="pin" autofocus></label><button class="btn btn--ember btn--lg btn--block" type="submit">دخول</button>
       <p class="muted small">${D.CONFIG.demo ? "نسخة العرض: الرمز الافتراضي 2026، غيّره من «الإعدادات»." : ""}</p></form></div>`;
     $("#gate").addEventListener("submit", e => {

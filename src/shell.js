@@ -1,5 +1,5 @@
 /* =========================================================
-   نُضْج، الإطار المشترك لكل الصفحات
+   توّه، الإطار المشترك لكل الصفحات
    ترويسة الموقع + شريط التطبيق (iOS) + شريط التبويبات + الفوتر
    (يعمل في build.js وفي المتصفح لإعادة الرسم بعد تعديلات لوحة التحكم)
    العربية في الجذر (rtl) والإنجليزية في /en/ (ltr)، نفس أسماء الملفات.
@@ -11,7 +11,7 @@ module.exports = function makeShell(ctx) {
   const EN = D.lang === "en";
   /* بادئة ملفات الموقع (css/js/الأيقونات): ../ في /en/، ومطلقة في 404 */
   const R = ctx.R != null ? ctx.R : (D.R || "");
-  const SITE = L("نُضْج", "NUDJ");
+  const SITE = L("توّه", "Tawwah");
   const url = f => C.base + (EN ? "en/" : "") + (f === "index.html" ? "" : f);
   const alt = f => C.base + (EN ? "" : "en/") + (f === "index.html" ? "" : f);
 
@@ -66,9 +66,9 @@ ${(m.ogImage || D.IMAGES["og-share"]) ? `<meta property="og:image" content="${C.
 <meta name="twitter:card" content="summary_large_image">` : ""}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;500;700;800;900&family=Handjet:wght@500;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Tajawal:wght@400;500;700;800&family=Handjet:wght@500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${R}assets/css/style.css?v=${V("assets/css/style.css")}">
-<style id="theme">:root{--ember:${esc(D.THEME.accent || "#FF5A36")}}</style>
+<style id="theme">:root{--accent:${esc(D.THEME.accent || "#A3282B")}}</style>
 ${m.preload ? `<link rel="preload" as="image" href="${m.preload}">` : ""}
 ${(m.jsonld || []).map(j => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join("\n")}
 </head>`;
@@ -76,7 +76,7 @@ ${(m.jsonld || []).map(j => `<script type="application/ld+json">${JSON.stringify
   const ticker = () => (T().ticker || []).length ? `<div class="util" role="note"><div class="util__track"><span>${T().ticker.map(t => `<i>${esc(tpl(t))}</i>`).join("")}</span></div></div>` : "";
 
   const siteHeader = m => `<header class="site-header"><div class="wrap hdr">
-  <a class="hdr__logo" href="index.html" aria-label="${L("نُضْج، الرئيسية", "NUDJ, Home")}">${U.brand()}</a>
+  <a class="hdr__logo" href="index.html" aria-label="${L("توّه، الرئيسية", "Tawwah, Home")}">${U.brand()}</a>
   <nav class="nav" aria-label="${L("التنقل الرئيسي", "Main navigation")}">${NAV().map(([k, h, t]) => `<a href="${h}"${m.nav === k ? ' class="is-on" aria-current="page"' : ""}>${esc(t)}</a>`).join("")}
     <a href="advisor.html" class="nav__adv${m.nav === "advisor" ? " is-on" : ""}"${m.nav === "advisor" ? ' aria-current="page"' : ""}><i class="live"></i>${esc(T().nav.advisor)}</a></nav>
   <form class="hdr-search" role="search" data-search-form>${icon("search")}<input type="search" name="q" placeholder="${esc(T().nav.search)}" aria-label="${L("ابحث في المتجر", "Search the shop")}" autocomplete="off"></form>
@@ -100,7 +100,7 @@ ${(m.jsonld || []).map(j => `<script type="application/ld+json">${JSON.stringify
   const appBar = m => `<header class="app-bar">
   <div class="ab-lead">${m.mode === "push"
       ? `<a class="ab-back" href="${m.back ? m.back[0] : "index.html"}" data-back aria-label="${L("رجوع إلى", "Back to")} ${esc(m.back ? m.back[1] : L("الرئيسية", "Home"))}">${icon("chevR", "", 2.4)}<span>${esc(m.back ? m.back[1] : L("رجوع", "Back"))}</span></a>`
-      : `<a class="ab-brand" href="index.html" aria-label="${L("نُضْج، الرئيسية", "NUDJ, Home")}">${U.logo()}</a>`}</div>
+      : `<a class="ab-brand" href="index.html" aria-label="${L("توّه، الرئيسية", "Tawwah, Home")}">${U.logo()}</a>`}</div>
   <div class="ab-title" aria-hidden="true">${esc(m.appTitle || "")}</div>
   <div class="ab-trail">${m.mode === "push" || m.chrome === false ? "" : `<button type="button" class="ab-btn tool--theme" data-theme-toggle aria-label="${L("الوضع الداكن / الفاتح", "Dark / light mode")}">${icon("moon", "ic-moon")}${icon("sun", "ic-sun")}</button>` + langBtn(m, "ab-btn ab-lang")}${(m.trail || []).map(trailBtn).join("")}</div>
 </header>`;
@@ -111,10 +111,10 @@ ${(m.jsonld || []).map(j => `<script type="application/ld+json">${JSON.stringify
 
   const footer = m => `<footer class="site-footer"><div class="wrap">
   <div class="ftr">
-    <div class="ftr__brand"><a href="index.html" class="ftr__logo" aria-label="${L("نُضْج، الرئيسية", "NUDJ, Home")}">${U.brand()}</a><p>${tpl(T().footer.about)}</p>
+    <div class="ftr__brand"><a href="index.html" class="ftr__logo" aria-label="${L("توّه، الرئيسية", "Tawwah, Home")}">${U.brand()}</a><p>${tpl(T().footer.about)}</p>
       <div class="ftr__meta"><span>${L("السجل التجاري", "CR no.")} <b>${esc(C.contact.cr)}</b></span><span>${L("الرقم الضريبي", "VAT no.")} <b>${esc(C.contact.vatNo)}</b></span><span>${L("للطلبات", "Orders")} <b>${esc(C.contact.phone)}</b></span></div></div>
     <div><h3>${esc(T().nav.herd)}</h3><ul>${D.ANIMALS.map(a => a.soon ? `<li><span class="ftr-soon">${esc(a.n)} <small>${L("قريباً", "soon")}</small></span></li>` : `<li><a href="${a.k}.html">${esc(a.n)}</a></li>`).join("")}</ul></div>
-    <div><h3>${L("تسوّق", "Shop")}</h3><ul><li><a href="shop.html">${L("كل القطعيات", "All cuts")}</a></li><li><a href="shop.html?a=carcass">${esc(T().nav.carcass)}</a></li><li><a href="shop.html?a=extra">${esc(T().nav.extras)}</a></li><li><a href="advisor.html">${L("مستشار نُضْج", "NUDJ Advisor")}</a></li><li><a href="cuts.html">${L("خريطة القطعيات", "Cuts map")}</a></li></ul></div>
+    <div><h3>${L("تسوّق", "Shop")}</h3><ul><li><a href="shop.html">${L("كل القطعيات", "All cuts")}</a></li><li><a href="shop.html?a=carcass">${esc(T().nav.carcass)}</a></li><li><a href="shop.html?a=extra">${esc(T().nav.extras)}</a></li><li><a href="advisor.html">${L("مستشار توّه", "Tawwah Advisor")}</a></li><li><a href="cuts.html">${L("خريطة القطعيات", "Cuts map")}</a></li></ul></div>
     <div><h3>${L("المساعدة", "Help")}</h3><ul><li><a href="help.html">${L("الأسئلة الشائعة", "FAQ")}</a></li><li><a href="help.html#delivery">${L("التوصيل", "Delivery")}</a></li><li><a href="account.html?s=orders">${L("تتبّع طلبك", "Track your order")}</a></li><li><a href="contact.html">${L("تواصل معنا", "Contact us")}</a></li><li><a href="about.html">${L("من نحن", "About us")}</a></li>
       <li><a href="${langHref(m)}" data-lang-switch hreflang="${EN ? "ar" : "en"}">${EN ? "العربية" : "English"}</a></li>
       <li><a href="${R}admin.html" class="ftr__admin" rel="nofollow">${icon("grid")}${L("لوحة التحكم", "Dashboard")}</a></li></ul></div>

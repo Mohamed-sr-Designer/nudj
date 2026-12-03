@@ -1,14 +1,14 @@
 {
-  "name": "NUDJ — Butcher & cooking advisor",
-  "short_name": "NUDJ",
+  "name": "Tawwah — Butcher & cooking advisor",
+  "short_name": "Tawwah",
   "lang": "en",
   "dir": "ltr",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#161A1F",
-  "theme_color": "#161A1F",
+  "background_color": "#241614",
+  "theme_color": "#241614",
   "icons": [
     {
       "src": "../assets/icons/icon-192.png",

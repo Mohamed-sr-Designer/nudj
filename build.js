@@ -1,5 +1,5 @@
 /* =========================================================
-   نُضْج — المولّد الوحيد للموقع
+   توّه — المولّد الوحيد للموقع
    node build.js
    يبني كل الصفحات من src/ ومن assets/js/data.js بلغتين:
    العربية في الجذر، والإنجليزية في en/ (نصوصها من assets/js/en.js)، ويولّد:
@@ -96,7 +96,7 @@ ${MODULES.map(n => wrap(n, "src/pages/" + n + ".js")).join(String.fromCharCode(1
     if (!page && is404) {
       var L = D.L;
       page = { name: "notfound", file: "404.html", tab: "", mode: "push", back: ["index.html", L("الرئيسية", "Home")], appTitle: L("غير موجودة", "Not found"), noindex: true,
-        title: L("الصفحة غير موجودة · نُضْج", "Page not found · NUDJ"), desc: "",
+        title: L("الصفحة غير موجودة · توّه", "Page not found · Tawwah"), desc: "",
         main: '<div class="wrap"><div class="nf"><div class="nf__code num">404</div><h1>' + L("الصفحة غير موجودة", "Page not found") + '</h1><p class="muted">' + L("يمكن الرابط قديم أو فيه خطأ. جرّب واحدة من هذي:", "The link may be old or mistyped. Try one of these:") +
           '</p><div class="row-btns" style="justify-content:center"><a class="btn btn--ember" href="shop.html">' + L("المتجر", "Shop") + '</a><a class="btn btn--line" href="advisor.html">' + L("المستشار", "Advisor") + '</a><a class="btn btn--line" href="index.html">' + L("الرئيسية", "Home") + '</a></div></div></div>' };
     }
@@ -139,7 +139,7 @@ pagesEn.forEach(p => { write("en/" + p.file, renderEn(p, p.main)); produced.push
   const OLD = { "lamb-leg-boneless": "lamb-leg", "beef-round": "beef-topside", "box-family": "shop.html", "box-grill": "shop.html?a=extra", "box-steak": "beef-ribeye" };
   const DISH = { kabsa: "feast", mandi: "feast", slow: "feast", mashawi: "grill", burger: "grill", steak: "steak" };
   const p = { name: "notfound", file: "404.html", tab: "", mode: "push", back: ["index.html", "الرئيسية"], appTitle: "غير موجودة", noindex: true,
-    title: "الصفحة غير موجودة · نُضْج", desc: "الصفحة المطلوبة غير موجودة." };
+    title: "الصفحة غير موجودة · توّه", desc: "الصفحة المطلوبة غير موجودة." };
   const render404 = require("./src/shell.js")(Object.assign({}, ctx, { R: C.base }));
   let html = render404(p, `<div class="wrap"><div class="nf">
   <div class="nf__code num">404</div><h1>الصفحة غير موجودة <small lang="en" dir="ltr">Page not found</small></h1>
@@ -159,9 +159,9 @@ if(t)location.replace(t);})();</script>`;
 }
 const stub = (file, js, fallback) => {
   write(file, `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex, follow">
-<title>انتقال · نُضْج</title><meta http-equiv="refresh" content="1;url=${fallback}"><link rel="canonical" href="${C.base}${fallback}">
+<title>انتقال · توّه</title><meta http-equiv="refresh" content="1;url=${fallback}"><link rel="canonical" href="${C.base}${fallback}">
 <script>(function(){var q=new URLSearchParams(location.search);${js}location.replace(t||"${fallback}");})();</script></head>
-<body style="font-family:system-ui;padding:40px;text-align:center;background:#161A1F;color:#EDE8E1">جارٍ نقلك… <a style="color:#FF5A36" href="${fallback}">اضغط هنا إن لم يحدث تلقائياً</a></body></html>`);
+<body style="font-family:system-ui;padding:40px;text-align:center;background:#241614;color:#F4ECDF">جارٍ نقلك… <a style="color:#E0524A" href="${fallback}">اضغط هنا إن لم يحدث تلقائياً</a></body></html>`);
   produced.push(file);
 };
 const idsJ = JSON.stringify(D.PRODUCTS.map(p => p.id));
@@ -199,7 +199,7 @@ Sitemap: ${C.base}sitemap.xml
 `);
 const money = U.money;
 const priceTxt = p => p.sold === "carcass" ? p.sizes.map(s => `${s.l} ≈${s.kg} كجم ${money(s.p)} ر.س`).join("، ") : money(p.price) + " ر.س " + (p.sold === "kg" ? "للكيلو" : "لل" + (p.unitName || "حبة"));
-write("llms.txt", `# نُضْج — NUDJ
+write("llms.txt", `# توّه — Tawwah
 
 > English version: ${C.base}en/
 > ملحمة إلكترونية سعودية ومستشار طبخ تفاعلي. ست مواشي (ضأن، ماعز، حاشي، عجل، بقر، جاموس)، قطعيات بالكيلو تُقطّع مجاناً بأي شكل، وذبائح كاملة ونصف وربع. المستشار يسأل عن المناسبة وعدد الأشخاص ويحسب الكميات بالجرام مع التتبيلة والفحم والبهارات، ثم يضيف الخطة للسلة.
@@ -210,7 +210,7 @@ write("llms.txt", `# نُضْج — NUDJ
 - قواعد المستشار: ${D.ADVISOR.grams.grill} جم للشخص مشاوي بدون عظم، ${D.ADVISOR.grams.kabsa} جم كبسة ومندي بالعظم، ${D.ADVISOR.grams.steak} جم ستيك، ${D.ADVISOR.grams.stew} جم مرق.
 
 ## المستشار
-- [مستشار نُضْج](${C.base}advisor.html)
+- [مستشار توّه](${C.base}advisor.html)
 
 ${D.ANIMALS.map(a => `## ${a.n}
 - [قطعيات ${a.n}](${C.base}${a.k}.html): ${a.note}
@@ -225,9 +225,9 @@ ${D.extras().map(p => `- [${p.name}](${C.base}${p.id}.html): ${p.short} — ${pr
 
 /* ---------- تطبيق الويب (PWA) — الأيقونات ملفات ثابتة في assets/icons ---------- */
 write("manifest.webmanifest", JSON.stringify({
-  name: "نُضْج — ملحمة ومستشار طبخ", short_name: "نُضْج", lang: "ar", dir: "rtl",
+  name: "توّه — ملحمة ومستشار طبخ", short_name: "توّه", lang: "ar", dir: "rtl",
   start_url: "./index.html", scope: "./", display: "standalone", orientation: "portrait",
-  background_color: "#161A1F", theme_color: "#161A1F",
+  background_color: "#241614", theme_color: "#241614",
   icons: [
     { src: "assets/icons/icon-192.png", sizes: "192x192", type: "image/png" },
     { src: "assets/icons/icon-512.png", sizes: "512x512", type: "image/png" },
@@ -236,9 +236,9 @@ write("manifest.webmanifest", JSON.stringify({
 }, null, 2));
 
 write("en/manifest.webmanifest", JSON.stringify({
-  name: "NUDJ — Butcher & cooking advisor", short_name: "NUDJ", lang: "en", dir: "ltr",
+  name: "Tawwah — Butcher & cooking advisor", short_name: "Tawwah", lang: "en", dir: "ltr",
   start_url: "./index.html", scope: "./", display: "standalone", orientation: "portrait",
-  background_color: "#161A1F", theme_color: "#161A1F",
+  background_color: "#241614", theme_color: "#241614",
   icons: [
     { src: "../assets/icons/icon-192.png", sizes: "192x192", type: "image/png" },
     { src: "../assets/icons/icon-512.png", sizes: "512x512", type: "image/png" },

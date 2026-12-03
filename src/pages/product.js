@@ -35,10 +35,10 @@ module.exports = function (ctx) {
       name: "product", file: p.id + ".html", tab: "shop", nav: isExtra ? "extras" : p.sold === "carcass" ? "carcass" : "herd", mode: "push", back, appTitle: p.name,
       scripts: ["product"], trail: ["wish:" + p.id, "share"], data: { product: p.id },
       ogImage: p.img, ogType: "product",
-      title: `${p.name} · ${p.sold === "carcass" ? L("من ", "from ") + U.money(price) + " " + CUR : U.money(price) + " " + CUR + " " + unit}${L(" · نُضْج", " · NUDJ")}`,
+      title: `${p.name} · ${p.sold === "carcass" ? L("من ", "from ") + U.money(price) + " " + CUR : U.money(price) + " " + CUR + " " + unit}${L(" · توّه", " · Tawwah")}`,
       desc: `${p.name}: ${p.short}. ${p.info}`.slice(0, 300),
       actionbar: `<div class="action-bar__p"><small>${p.sold === "kg" ? `<span id="abKg">1</span> ${KG}` : L("الإجمالي", "Total")}</small><b id="abTotal" class="num"></b></div><button class="btn btn--ember" type="button" id="abAdd">${icon("cart")}${L("أضف للسلة", "Add to cart")}</button>`,
-      jsonld: [{ "@context": "https://schema.org", "@type": "Product", name: p.name, sku: p.code, description: p.info, image: imgs.map(i => C.base + String(i).replace(/^(\.\.\/)+/, "")), brand: { "@type": "Brand", name: L("نُضْج", "NUDJ") }, offers: offer }],
+      jsonld: [{ "@context": "https://schema.org", "@type": "Product", name: p.name, sku: p.code, description: p.info, image: imgs.map(i => C.base + String(i).replace(/^(\.\.\/)+/, "")), brand: { "@type": "Brand", name: L("توّه", "Tawwah") }, offers: offer }],
       main: `<div class="wrap">
   ${h.crumbs(isExtra ? [[D.COPY.shop.title, "shop.html"], [D.COPY.nav.extras, "shop.html?a=extra"], [p.name]] : [[D.COPY.herd.title, "cuts.html"], [a.n, a.k + ".html"], [p.name]])}
   <div class="pd">

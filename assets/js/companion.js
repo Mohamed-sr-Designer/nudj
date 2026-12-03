@@ -1,5 +1,5 @@
 /* =========================================================
-   نُضْج، الجزار والشيف: الشخصية الكاملة في أسفل الشاشة
+   توّه، الجزار والشيف: الشخصية الكاملة في أسفل الشاشة
    الشخصية تقف في الركن (يسار في العربية، يمين في الإنجليزية)، وأسئلة المستشار
    في فقاعة كلام بجانبها. واحدة فقط على المسرح: الجزار ثم يسلّم للشيف.
    الحالات: peek (واقف ينتظر) · open (يكلّمك) · mini (منسحب، يطل برأسه)
@@ -67,7 +67,7 @@ window.NUDJ_CMP = (function () {
     if (el || CF.on === false || OFF[file] || OFF[page] || /cart|checkout/.test(document.body.className) || document.querySelector("[data-no-fab]")) return;
     el = document.createElement("div");
     el.className = "cmp"; el.dataset.who = who;
-    el.innerHTML = `<div class="cmp__panel" role="dialog" aria-label="${L("مستشار نُضْج: الجزار والشيف", "NUDJ advisor: the butcher and the chef")}"></div>
+    el.innerHTML = `<div class="cmp__panel" role="dialog" aria-label="${L("مستشار توّه: الجزار والشيف", "Tawwah advisor: the butcher and the chef")}"></div>
   <button type="button" class="cmp__hint" data-cmp-open></button>
   <button type="button" class="cmp__cast" data-cmp-open aria-label="${L("اسأل الجزار والشيف", "Ask the butcher and the chef")}"><span class="cmp__disc" aria-hidden="true"></span><span class="cmp__mask">${ch("butcher")}${ch("chef")}</span></button>
   <button type="button" class="cmp__min" data-cmp-min aria-label="${L("إخفاء", "Hide")}">${U.icon("chevD", "", 2.4)}</button>`;

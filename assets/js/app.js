@@ -1,5 +1,5 @@
 /* =========================================================
-   نُضْج، سلوك الواجهة المشترك
+   توّه، سلوك الواجهة المشترك
    شريط التنقل بنمط iOS، الأوراق السفلية، الميزان ونموذج الشراء،
    الإضافة السريعة، الشارات، المفضلة، وزر المستشار العائم.
    ========================================================= */
@@ -313,7 +313,7 @@
     const inline = $("[data-advisor-inline]");
     if (inline && !("IntersectionObserver" in window)) return;
     const f = document.createElement("button");
-    f.type = "button"; f.className = "fab"; f.setAttribute("data-advisor", "open"); f.setAttribute("data-sheet", ""); f.setAttribute("aria-label", L("اسأل مستشار نُضْج", "Ask the NUDJ advisor"));
+    f.type = "button"; f.className = "fab"; f.setAttribute("data-advisor", "open"); f.setAttribute("data-sheet", ""); f.setAttribute("aria-label", L("اسأل مستشار توّه", "Ask the Tawwah advisor"));
     f.innerHTML = `<span class="fab__av">${U.mark("fab__mark")}</span><span class="fab__t">${L("اسأل المستشار", "Ask the advisor")}</span>`;
     document.body.appendChild(f);
     if (inline) {

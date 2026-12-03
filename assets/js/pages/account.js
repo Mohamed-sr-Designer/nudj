@@ -18,7 +18,7 @@
     $(".ab-lead", bar).innerHTML = `<a class="ab-back" href="account.html" data-back>${U.icon("chevR", "", 2.4)}<span>${L("حسابي", "My account")}</span></a>`;
     $(".ab-title", bar).textContent = SEC[s].t;
     $("#accHead .large-title").textContent = SEC[s].t;
-    document.title = SEC[s].t + L(" · نُضْج", " · NUDJ");
+    document.title = SEC[s].t + L(" · توّه", " · Tawwah");
     document.body.classList.add("is-sub");
   }
 
@@ -32,7 +32,7 @@
     U.cell({ href: "terms.html", icon: "doc", title: L("الشروط والأحكام", "Terms & conditions") }),
     U.cell({ href: "privacy.html", icon: "doc", title: L("سياسة الخصوصية", "Privacy policy") }),
     U.cell({ attrs: "data-lang-switch", href: L("en/account.html", "../account.html"), icon: "chat", title: L("English", "العربية"), sub: L("تصفّح الموقع بالإنجليزي", "Browse the site in Arabic") })
-  ], L("نُضْج", "NUDJ"));
+  ], L("توّه", "Tawwah"));
   const ordRow = o => { const st = STATUS[o.status] || STATUS.placed; const n = o.items.length;
     return `<a class="ord" href="order.html?id=${encodeURIComponent(o.id)}"><span class="ord__ic">${U.icon("receipt")}</span><span class="ord__b"><b class="num">${o.id}</b><small>${U.fmtDate(o.date)} · ${n} ${n === 1 ? L("سطر", "line") : L("أسطر", "lines")}</small></span><span class="ord__s is-${st[1]}">${st[0]}</span><span class="ord__p num">${cur(o.totals.total)}</span>${U.icon("chevL", "cell__chev")}</a>`; };
 

@@ -5,12 +5,12 @@ module.exports = function (ctx) {
   const T = D.COPY, K = C.contact;
   const draft = C.demo ? `<p class="demo-banner">${icon("info")}${L("نموذج مبدئي، راجع النص مع مستشار قانوني وعدّل ما بين [الأقواس] قبل الإطلاق.", "Draft template، review this text with a legal adviser and replace everything in [brackets] before launch.")}</p>` : "";
   const push = (name, file, title, appTitle, desc, main, extra) => Object.assign({
-    name, file, tab: "account", mode: "push", back: ["account.html", L("حسابي", "My account")], appTitle, title: title + L(" · نُضْج", " · NUDJ"), desc, main, tone: "light"
+    name, file, tab: "account", mode: "push", back: ["account.html", L("حسابي", "My account")], appTitle, title: title + L(" · توّه", " · Tawwah"), desc, main, tone: "light"
   }, extra || {});
   const strip = s => String(s || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 
   const help = push("help", "help.html", L("الأسئلة الشائعة والمساعدة", "Help & FAQ"), L("المساعدة", "Help"),
-    L("إجابات عن الطلب والتوصيل والتقطيع والتتبيل والدفع والاسترجاع ومستشار نُضْج.", "Answers about ordering, delivery, cutting, marinating, payment, returns and the NUDJ advisor."),
+    L("إجابات عن الطلب والتوصيل والتقطيع والتتبيل والدفع والاسترجاع ومستشار توّه.", "Answers about ordering, delivery, cutting, marinating, payment, returns and the Tawwah advisor."),
     `<div class="wrap">
   ${h.crumbs([[L("المساعدة", "Help")]])}
   <div class="page-head"><h1 class="large-title">${esc(T.help.title)}</h1><p>${tpl(T.help.sub)}</p></div>
@@ -23,11 +23,11 @@ module.exports = function (ctx) {
     `<div class="wrap">
   ${h.crumbs([[L("من نحن", "About us")]])}
   <div class="page-head"><h1 class="large-title">${esc(T.about.title)}</h1></div>
-  ${U.slot("about", "about-img", L("نُضْج", "NUDJ"))}
+  ${U.slot("about", "about-img", L("توّه", "Tawwah"))}
   <div class="prose" style="margin-top:28px">${tpl(T.about.body)}</div>
 </div>`);
 
-  const contact = push("contact", "contact.html", L("تواصل معنا", "Contact us"), L("تواصل معنا", "Contact us"), L("تواصل مع نُضْج بخصوص طلبك أو التقطيع أو التتبيل.", "Contact NUDJ about your order, cutting or marinating."),
+  const contact = push("contact", "contact.html", L("تواصل معنا", "Contact us"), L("تواصل معنا", "Contact us"), L("تواصل مع توّه بخصوص طلبك أو التقطيع أو التتبيل.", "Contact Tawwah about your order, cutting or marinating."),
     `<div class="wrap">
   ${h.crumbs([[L("تواصل معنا", "Contact us")]])}
   <div class="page-head"><h1 class="large-title">${esc(T.contact.title)}</h1><p>${tpl(T.contact.sub)}</p></div>
@@ -60,8 +60,8 @@ module.exports = function (ctx) {
   ${draft}
   <div class="prose">${tpl(x.body)}</div>
 </div>`);
-  const terms = legal("terms", "terms.html", L("الشروط والأحكام", "Terms & conditions"), L("الشروط والأحكام", "Terms"), L("الشروط والأحكام لاستخدام متجر نُضْج والمستشار والخدمات الإضافية.", "The terms and conditions for using the NUDJ store, the advisor and extra services."), T.terms);
-  const privacy = legal("privacy", "privacy.html", L("سياسة الخصوصية", "Privacy policy"), L("الخصوصية", "Privacy"), L("كيف يجمع نُضْج بياناتك ويستخدمها ويحميها.", "How NUDJ collects, uses and protects your data."), T.privacy);
+  const terms = legal("terms", "terms.html", L("الشروط والأحكام", "Terms & conditions"), L("الشروط والأحكام", "Terms"), L("الشروط والأحكام لاستخدام متجر توّه والمستشار والخدمات الإضافية.", "The terms and conditions for using the Tawwah store, the advisor and extra services."), T.terms);
+  const privacy = legal("privacy", "privacy.html", L("سياسة الخصوصية", "Privacy policy"), L("الخصوصية", "Privacy"), L("كيف يجمع توّه بياناتك ويستخدمها ويحميها.", "How Tawwah collects, uses and protects your data."), T.privacy);
 
   return [help, about, contact, terms, privacy];
 };

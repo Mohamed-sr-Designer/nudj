@@ -75,7 +75,7 @@
   }
 
   function stepName() {
-    root.innerHTML = `<h1>${L("أهلاً بك في نُضْج", "Welcome to NUDJ")}</h1><p class="lead">${L("وش نسمّيك؟ نستخدم الاسم في الطلبات والتوصيل.", "What should we call you? We use your name for orders and delivery.")}</p>
+    root.innerHTML = `<h1>${L("أهلاً بك في توّه", "Welcome to Tawwah")}</h1><p class="lead">${L("وش نسمّيك؟ نستخدم الاسم في الطلبات والتوصيل.", "What should we call you? We use your name for orders and delivery.")}</p>
       <form id="fName" novalidate>
         <label class="field"><span class="field__l">${L("الاسم", "Name")}</span><input class="input" id="nm" autocomplete="name" placeholder="${L("اسمك", "Your name")}" autofocus></label>
         <button class="btn btn--ember btn--lg btn--block" type="submit">${L("متابعة", "Continue")}</button>

@@ -1,5 +1,5 @@
 /* =========================================================
-   نُضْج، رسوم لوحة التحكم (SVG بدون مكتبات)
+   توّه، رسوم لوحة التحكم (SVG بدون مكتبات)
    خط ناعم بمساحة متدرّجة + خط الفترة السابقة متقطع + مؤشر يتبع الماوس،
    خط مصغّر (sparkline)، ودائرة (donut). تتحرك عند الظهور وتعيد الرسم عند تغيّر العرض.
    الاستخدام: C.slot("area", cfg) يرجع عنصراً فارغاً، ثم C.mount(scope) يرسمه.
@@ -9,7 +9,7 @@ window.NUDJ_CHARTS = (function () {
   const NS = "http://www.w3.org/2000/svg";
   const rtl = () => document.documentElement.dir === "rtl";
   const reg = {}; let seq = 0;
-  const PALETTE = ["#FF5A36", "#1F8A70", "#3E6FD8", "#E7A33E", "#8C6FD1", "#9AA3AB", "#D24C7B"];
+  const PALETTE = ["#A3282B", "#006C35", "#3E6FD8", "#E7A33E", "#8C6FD1", "#9AA3AB", "#D24C7B"];
 
   function slot(type, cfg, cls) { const id = "ch" + (++seq); reg[id] = { type, cfg }; return `<div class="ch ch--${type}${cls ? " " + cls : ""}" data-ch="${id}"></div>`; }
 
