@@ -785,6 +785,9 @@ b,strong{color:var(--bone);font-weight:700}
 .filters>*,.filters__row>*{min-width:0;max-width:100%}
 .chips-row::-webkit-scrollbar{display:none}
 .chips-row img{width:30px;height:22px;object-fit:contain;opacity:.85}
+/* الشريط يسحب أفقياً: الأزرار ما تنضغط، والرسمة ما تصغر وتركب على الاسم */
+.chips-row>*{flex:none}
+.chips-row img{flex:none;max-width:none}
 .chips-row button[aria-checked=true] img{filter:invert(1);opacity:1}
 .chips-row--sm button{height:36px;font-size:.84rem;padding:0 13px}
 .filters__row{display:flex;align-items:center;justify-content:space-between;gap:14px}
