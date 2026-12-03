@@ -155,7 +155,7 @@ window.NUDJ_ADVISOR = (function () {
         if (ak === "mix" || !f.pick[ak]) {
           const pref = ["lamb", "beef", "veal", "camel", "goat", "buffalo"].filter(k => f.pick[k] && aOn(k));
           const pk = ak === "mix" ? (pref.find(k => used.indexOf(k) < 0) || pref[0]) : pref[0];
-          if (ak !== "mix") notes.push(L(f.n + " من " + aName(ak) + " ما تتوفر عندنا، اخترت لك " + aName(pk) + ".", f.n + " isn't available in " + lc(aName(ak)) + " — I picked " + lc(aName(pk)) + " instead."));
+          if (ak !== "mix") notes.push(L(f.n + " من " + aName(ak) + " ما تتوفر عندنا، اخترت لك " + aName(pk) + ".", f.n + " isn't available in " + lc(aName(ak)) + ", I picked " + lc(aName(pk)) + " instead."));
           ak = pk;
         }
         used.push(ak);
@@ -167,7 +167,7 @@ window.NUDJ_ADVISOR = (function () {
         if (a.skewer === "yes" && D.PREPS[prep].skew) o.skewer = true;
         lines.push({ id, kg, opts: o, why: f.n + " · " + Math.round(kg * 1000 / a.people) + " " + G + L(" للشخص", " per person") + (bi ? L(" بالعظم", " bone-in") : "") });
       });
-      if (a.marinade !== "none" && lines.some(l => l.opts.prep === "steaks")) notes.push(L("الستيك تركته بدون تتبيلة، يكفيه ملح خشن على الجمر.", "I left the steak unmarinated — coarse salt over the coals is all it needs."));
+      if (a.marinade !== "none" && lines.some(l => l.opts.prep === "steaks")) notes.push(L("الستيك تركته بدون تتبيلة، يكفيه ملح خشن على الجمر.", "I left the steak unmarinated, coarse salt over the coals is all it needs."));
       const kg = meatKg(lines), skewKg = r2(lines.filter(l => D.PREPS[l.opts.prep].skew).reduce((t, l) => t + l.kg, 0));
       (a.tools || []).forEach(t => {
         if (t === "charcoal") lines.push(tool("charcoal", Math.ceil(kg / AD.charcoalKgPerBag), perBag(AD.charcoalKgPerBag)));
@@ -184,7 +184,7 @@ window.NUDJ_ADVISOR = (function () {
       } else {
         let pick, g;
         if (d.k === "marag") { pick = AD.dishPick.marag[a.fAnimal]; g = AD.grams.stew; }
-        else if (d.k === "oven") { pick = AD.dishPick.oven[a.fAnimal]; g = AD.grams.oven; notes.push(L("الفخذ الواحد 2–2.5 كجم تقريباً، نقسّم الوزن على أفخاذ كاملة قدر الإمكان.", "A single leg is roughly 2–2.5 kg — we'll split the weight into whole legs where we can.")); }
+        else if (d.k === "oven") { pick = AD.dishPick.oven[a.fAnimal]; g = AD.grams.oven; notes.push(L("الفخذ الواحد 2 إلى 2.5 كجم تقريباً، نقسّم الوزن على أفخاذ كاملة قدر الإمكان.", "A single leg is roughly 2 to 2.5 kg, we'll split the weight into whole legs where we can.")); }
         else if (a.bone === "boneless") { pick = AD.boneless[d.k][a.fAnimal]; g = AD.grams.kabsaBoneless; }
         else { pick = AD.dishPick[d.k][a.fAnimal]; g = AD.grams.kabsa; }
         const kg = up(g * a.people / 1000);
@@ -313,7 +313,7 @@ window.NUDJ_ADVISOR = (function () {
       said();
       const s = compute();
       if (s.notes.length) out.push(bot(s.notes.map(esc).join("<br>")));
-      out.push(bot(`<p>${L("هذي خطتك، عدّل أي وزن بـ − و + قبل ما تطلب:", "Here's your plan — adjust any weight with − and + before you order:")}</p>${sectionReceipt(s, true)}`, "is-result"));
+      out.push(bot(`<p>${L("هذي خطتك، عدّل أي وزن بـ − و + قبل ما تطلب:", "Here's your plan، adjust any weight with − and + before you order:")}</p>${sectionReceipt(s, true)}`, "is-result"));
       if (st.sections.length) {
         const all = st.sections.concat([s]), t = all.reduce((x, y) => x + total(y.lines), 0);
         out.push(bot(L(`الخطة كاملة: <b>${all.length} مناسبات</b> بقيمة <b class="num">${U.money2(t)} ${CUR}</b>.`, `The full plan: <b>${all.length} occasions</b> totalling <b class="num">${U.money2(t)} ${CUR}</b>.`)));
@@ -335,7 +335,7 @@ window.NUDJ_ADVISOR = (function () {
   }
 
   /* زر المتابعة للاختيار المتعدد: واضح ويعرض العدد */
-  const goLabel = (c, n) => c ? L("التالي", "Next") + ` (${c})` : (n && n.min === 0 ? L("التالي، بدون إضافات", "Next — no extras") : L("اختر واحد على الأقل", "Pick at least one"));
+  const goLabel = (c, n) => c ? L("التالي", "Next") + ` (${c})` : (n && n.min === 0 ? L("التالي، بدون إضافات", "Next, no extras") : L("اختر واحد على الأقل", "Pick at least one"));
   function chipHTML(o, on, multi) {
     const price = o.p ? `<em class="num">${o.abs ? "" : "+"}${U.money(o.p)}${o.per || ""}</em>` : o.p === 0 ? `<em>${L("مجاناً", "Free")}</em>` : "";
     return `<button type="button" class="qr${on ? " on" : ""}${o.act ? " qr--act" : ""}" data-v="${esc(o.k)}"${multi ? ` aria-pressed="${on}"` : ""}><b>${esc(o.n)}</b>${o.d ? `<small>${esc(o.d)}</small>` : ""}${price}</button>`;
@@ -482,7 +482,7 @@ window.NUDJ_ADVISOR = (function () {
     let n = 0, miss = 0;
     all.forEach(sec => sec.lines.forEach(l => { const o = { opts: l.opts, src: "advisor" }; if (l.kg != null) o.kg = l.kg; else o.qty = l.qty; if (S.cart.add(l.id, o)) n++; else miss++; }));
     st.added = n; TRK("cart", st.a.occ); save("new");
-    const A = window.NUDJ_APP; if (A) { A.bump(); A.toast(L("أُضيفت الخطة للسلة (" + n + " أسطر)", "Plan added to cart (" + n + " lines)") + (miss ? L("، " + miss + " نفدت كميته", " — " + miss + " sold out") : ""), { icon: "cart", action: { label: L("السلة", "Cart"), href: "cart.html" } }); }
+    const A = window.NUDJ_APP; if (A) { A.bump(); A.toast(L("أُضيفت الخطة للسلة (" + n + " أسطر)", "Plan added to cart (" + n + " lines)") + (miss ? L("، " + miss + " نفدت كميته", ", " + miss + " sold out") : ""), { icon: "cart", action: { label: L("السلة", "Cart"), href: "cart.html" } }); }
   }
   function savePlan() {
     const s = compute(), all = st.sections.concat([s]);
@@ -537,7 +537,7 @@ window.NUDJ_ADVISOR = (function () {
         const m = q.closest("[data-multi]");
         if (m) {
           const n = NODES[m.dataset.multi], on = !q.classList.contains("on");
-          if (on && n.max && $$(".qr.on", m).length >= n.max) { hint(v, L("حدّك " + n.max + "، شيل واحد أول", "Max " + n.max + " — remove one first")); return; }
+          if (on && n.max && $$(".qr.on", m).length >= n.max) { hint(v, L("حدّك " + n.max + "، شيل واحد أول", "Max " + n.max + ", remove one first")); return; }
           q.classList.toggle("on", on); q.setAttribute("aria-pressed", on);
           const gl = $("[data-go-l]", v.root); if (gl) gl.textContent = goLabel($$(".qr.on", m).length, n);
           return;
@@ -654,7 +654,7 @@ window.NUDJ_ADVISOR = (function () {
   }
   function compareReply(list) {
     const K3 = L(["الطراوة", "الدهن", "النكهة"], ["tenderness", "fat", "flavour"]);
-    return L("الفرق باختصار:", "The difference in short:") + "<br>" + list.slice(0, 3).map(p => `• ${priceLine(p)}${p.spec ? " — " + p.spec.map((v, i) => K3[i] + " " + v + "/5").join(L("، ", ", ")) : ""}${p.short ? " — " + esc(p.short) : ""}`).join("<br>");
+    return L("الفرق باختصار:", "The difference in short:") + "<br>" + list.slice(0, 3).map(p => `• ${priceLine(p)}${p.spec ? " · " + p.spec.map((v, i) => K3[i] + " " + v + "/5").join(L("، ", ", ")) : ""}${p.short ? " · " + esc(p.short) : ""}`).join("<br>");
   }
   /* ما التقطناه من الجملة (لتأكيده للعميل) */
   function ackList(r) {
@@ -673,7 +673,7 @@ window.NUDJ_ADVISOR = (function () {
     if (n.type === "people") return L("اكتب العدد بالأرقام أو بالكلام (مثل: عشرة، خمسة وعشرين)، أو اختر من الأرقام تحت.", "Type the number in digits or words (like “ten”), or pick one below.");
     if (n.type === "occ") return "";
     const ex = opts(k).filter(o => !o.act).slice(0, 3).map(o => "«" + esc(o.n) + "»").join(L(" أو ", " or "));
-    return ex ? L(`تقدر تختار من تحت، أو تكتبها بطريقتك، مثل ${ex}.`, `Pick one below, or say it your way — like ${ex}.`) : "";
+    return ex ? L(`تقدر تختار من تحت، أو تكتبها بطريقتك، مثل ${ex}.`, `Pick one below, or say it your way, like ${ex}.`) : "";
   }
 
   function understand(txt) {
@@ -705,7 +705,7 @@ window.NUDJ_ADVISOR = (function () {
       else if (!notes.length) {
         const got = ackList(r);
         notes.push(got.length ? L(`تمام، سجّلت ${got.join("، ")}. بقي تختار المناسبة عشان أحسبها لك صح:`, `Got it: ${got.join(", ")}. Now pick the occasion so I can work it out properly:`)
-          : L("حيّاك! عشان أحسبها لك صح، اختر أقرب مناسبة لطلبك، أو اكتبها بكلامك مثل «مشاوي لـ 8» أو «كبسة حاشي لعشرين».", "Welcome! To get it right, pick the closest occasion — or say it your way, like “BBQ for 8” or “camel kabsa for twenty”."));
+          : L("حيّاك! عشان أحسبها لك صح، اختر أقرب مناسبة لطلبك، أو اكتبها بكلامك مثل «مشاوي لـ 8» أو «كبسة حاشي لعشرين».", "Welcome! To get it right, pick the closest occasion, or say it your way, like “BBQ for 8” or “camel kabsa for twenty”."));
       } else if (!sideOnly) notes.push(L("وش المناسبة؟ اختر من تحت وأكمل معك.", "What's the occasion? Pick below and I'll take it from there."));
     } else if (cur0) {
       const node = NODES[cur0];
@@ -719,7 +719,7 @@ window.NUDJ_ADVISOR = (function () {
         if (current() === cur0) {
           const got = ackList(r);
           if (got.length) notes.push(L("تمام، سجّلت: ", "Noted: ") + got.join(L("، ", ", ")) + ".");
-          else if (!notes.length) notes.push(helpFor(cur0) || L("خلني أساعدك، اختر من الخيارات تحت.", "Let me help — pick from the options below."));
+          else if (!notes.length) notes.push(helpFor(cur0) || L("خلني أساعدك، اختر من الخيارات تحت.", "Let me help, pick from the options below."));
           /* مناسبة جديدة مكتوبة وسط الأسئلة ← نبدأها */
           if (r.occ && r.occ !== st.a.occ && !got.length && (r.found["occ:" + r.occ] || 0) >= 1.4) { st.a = { occ: r.occ }; autoFill(); notes.length = 0; }
         }
@@ -730,7 +730,7 @@ window.NUDJ_ADVISOR = (function () {
       else if (I.cart) { st.said = ""; st.note = notes.join("<br>"); addToCart(); return; }
       else if (I.save) { savePlan(); notes.push(L("حفظتها لك في حسابك.", "Saved to your account.")); }
       else if (r.occ && has("occ", r.occ)) { if (!st.added) st.sections.push(compute()); else st.sections = []; st.a = { occ: r.occ }; st.adj = {}; st.added = 0; autoFill(); notes.push(L("تمام، نضيفها على الخطة:", "Sure, adding it to the plan:")); }
-      else if (!notes.length) notes.push(L("خطتك جاهزة، تقدر تضيفها للسلة، أو تكتب عدداً جديداً وأعيد الحساب، أو تضيف مناسبة ثانية.", "Your plan is ready — add it to the cart, type a new headcount and I'll recalculate, or add another occasion."));
+      else if (!notes.length) notes.push(L("خطتك جاهزة، تقدر تضيفها للسلة، أو تكتب عدداً جديداً وأعيد الحساب، أو تضيف مناسبة ثانية.", "Your plan is ready, add it to the cart, type a new headcount and I'll recalculate, or add another occasion."));
     }
     st.note = notes.join("<br>"); st.adj = st.adj || {}; if (current() !== cur0) st.added = 0;
     if (cur0 === "occ" && st.a.occ) TRK("start", st.a.occ);
@@ -756,11 +756,11 @@ window.NUDJ_ADVISOR = (function () {
   function cartTips(lines) {
     const tips = [], ids = lines.map(l => l.id);
     const grillKg = r2(lines.filter(l => { const p = D.byId(l.id); return p.sold === "kg" && ["cubes", "kebab", "slices", "chops", "rack"].indexOf(l.opts.prep) > -1 || (l.opts.prep === "steaks" && p.uses.indexOf("grill") > -1); }).reduce((t, l) => t + (l.kg || 0), 0));
-    if (grillKg && ids.indexOf("charcoal") < 0) tips.push({ t: L("عندك " + U.kgTxt(grillKg) + " للشوي، تحتاج فحم؟", "You have " + U.kgTxt(grillKg) + " for grilling — need charcoal?"), id: "charcoal", qty: Math.ceil(grillKg / AD.charcoalKgPerBag) });
+    if (grillKg && ids.indexOf("charcoal") < 0) tips.push({ t: L("عندك " + U.kgTxt(grillKg) + " للشوي، تحتاج فحم؟", "You have " + U.kgTxt(grillKg) + " for grilling, need charcoal?"), id: "charcoal", qty: Math.ceil(grillKg / AD.charcoalKgPerBag) });
     const skewKg = r2(lines.filter(l => ["cubes", "kebab", "slices"].indexOf(l.opts.prep) > -1 && !l.opts.skewer).reduce((t, l) => t + (l.kg || 0), 0));
-    if (skewKg && ids.indexOf("skewers") < 0) tips.push({ t: L(U.kgTxt(skewKg) + " أوصال وكباب بدون تسييخ، عندك أسياخ؟", U.kgTxt(skewKg) + " of cubes and kebab without skewers — got skewers?"), id: "skewers", qty: Math.ceil(skewKg / AD.skewerKgPerSet) });
+    if (skewKg && ids.indexOf("skewers") < 0) tips.push({ t: L(U.kgTxt(skewKg) + " أوصال وكباب بدون تسييخ، عندك أسياخ؟", U.kgTxt(skewKg) + " of cubes and kebab without skewers, got skewers?"), id: "skewers", qty: Math.ceil(skewKg / AD.skewerKgPerSet) });
     const kabsaKg = r2(lines.filter(l => ["kabsa", "mandi"].indexOf(l.opts.prep) > -1 || D.byId(l.id).sold === "carcass").reduce((t, l) => { const p = D.byId(l.id); return t + (p.sold === "carcass" ? S.sizeOf(p, l.opts.size).kg * (l.qty || 1) : l.kg); }, 0));
-    if (kabsaKg && ids.indexOf("spice-kabsa") < 0 && ids.indexOf("spice-mandi") < 0) tips.push({ t: L("لحم كبسة ومندي " + U.kgTxt(kabsaKg) + "، نضيف البهارات؟", U.kgTxt(kabsaKg) + " of kabsa and mandi meat — shall we add spices?"), id: lines.some(l => l.opts.prep === "mandi" || l.opts.style === "mandi") ? "spice-mandi" : "spice-kabsa", qty: Math.ceil(kabsaKg / AD.spiceKgPerPack) });
+    if (kabsaKg && ids.indexOf("spice-kabsa") < 0 && ids.indexOf("spice-mandi") < 0) tips.push({ t: L("لحم كبسة ومندي " + U.kgTxt(kabsaKg) + "، نضيف البهارات؟", U.kgTxt(kabsaKg) + " of kabsa and mandi meat, shall we add spices?"), id: lines.some(l => l.opts.prep === "mandi" || l.opts.style === "mandi") ? "spice-mandi" : "spice-kabsa", qty: Math.ceil(kabsaKg / AD.spiceKgPerPack) });
     const plain = lines.filter(l => ["cubes", "kebab", "slices", "chops"].indexOf(l.opts.prep) > -1 && !l.opts.marinade);
     if (plain.length) tips.push({ t: L("تبغى نتبّل " + D.byId(plain[0].id).name + "؟ تتبيلة المشاوي الحارة +" + D.marinade("hot").p + " ر.س/كجم", "Marinate the " + lc(D.byId(plain[0].id).name) + "? " + D.marinade("hot").n + " marinade +" + D.marinade("hot").p + " " + CUR + "/kg"), key: plain[0].key, marinade: "hot" });
     return tips.slice(0, 3);

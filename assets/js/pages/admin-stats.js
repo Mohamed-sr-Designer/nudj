@@ -215,7 +215,7 @@ window.NUDJ_STATS = (function () {
     list.forEach(o => {
       const pk = (o.payment && o.payment.k) || "other";
       pay[pk] = pay[pk] || { n: 0, v: 0 }; pay[pk].n++; pay[pk].v += o.totals.total;
-      const ck = (o.address && o.address.city) || "—"; city[ck] = city[ck] || { n: 0, v: 0 }; city[ck].n++; city[ck].v += o.totals.total;
+      const ck = (o.address && o.address.city) || "-"; city[ck] = city[ck] || { n: 0, v: 0 }; city[ck].n++; city[ck].v += o.totals.total;
       if (o.slot && o.slot.h != null) inc(slot, o.slot.h);
       const dt = new Date(o.date); week[dt.getDay()] += o.totals.total; hours[dt.getHours()] += o.totals.total;
       const cp = o.totals.coupon || o.coupon; if (cp) { disc[cp] = disc[cp] || { n: 0, d: 0, v: 0 }; disc[cp].n++; disc[cp].d += o.totals.discount || 0; disc[cp].v += o.totals.total; }
@@ -255,7 +255,7 @@ window.NUDJ_STATS = (function () {
     { k: "loyal", n: "مخلصون", d: "4 طلبات فأكثر وآخر طلب خلال 60 يوماً", c: "#1F8A70" },
     { k: "returning", n: "عائدون", d: "طلبان أو أكثر وآخر طلب خلال 60 يوماً", c: "#3E6FD8" },
     { k: "new", n: "جدد", d: "طلب واحد خلال آخر 30 يوماً", c: "#E7A33E" },
-    { k: "risk", n: "معرّضون للفقد", d: "آخر طلب قبل 60–120 يوماً", c: "#D24C7B" },
+    { k: "risk", n: "معرّضون للفقد", d: "آخر طلب قبل 60 إلى 120 يوماً", c: "#D24C7B" },
     { k: "lost", n: "غير نشطين", d: "لم يطلبوا منذ أكثر من 120 يوماً", c: "#9AA3AB" },
     { k: "one", n: "طلب واحد قديم", d: "طلب واحد قبل أكثر من 30 يوماً", c: "#C9C9C9" }
   ];

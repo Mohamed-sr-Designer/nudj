@@ -118,7 +118,7 @@
     ticker: "الشريط المتحرك أعلى الموقع", nav: "القائمة والبحث", footer: "الفوتر", home: "الصفحة الرئيسية", hero: "البطل (أول الصفحة)", herd: "القطيع", occasions: "المناسبات",
     how: "كيف تشتغل", uses: "وش بتطبخ؟", services: "خدمات بالطلب", cutband: "قسم السكين (التقطيع مجاني)", carcass: "الذبائح", faq: "الأسئلة", shop: "المتجر", animal: "صفحة الماشية",
     product: "صفحة المنتج", advisorPage: "صفحة المستشار", help: "المساعدة", about: "من نحن", contact: "تواصل معنا", terms: "الشروط والأحكام", privacy: "سياسة الخصوصية",
-    title: "العنوان", em: "السطر الملوّن", sub: "النص", kicker: "العنوان الصغير", link: "نص الرابط", cta: "نص الزر", cta1: "الزر الأساسي", cta2: "الزر الثاني", eyebrow: "الشارة",
+    bubble: "فقاعة المستشار", title: "العنوان", em: "السطر الملوّن", sub: "النص", kicker: "العنوان الصغير", link: "نص الرابط", cta: "نص الزر", cta1: "الزر الأساسي", cta2: "الزر الثاني", eyebrow: "الشارة",
     s1: "وصف الرقم 1", s2: "وصف الرقم 2", s3: "وصف الرقم 3", go: "نص «ابدأ»", steps: "الخطوات", t: "العنوان", d: "الوصف", freeT: "عنوان السطر المجاني", freeD: "وصف السطر المجاني",
     again: "زر الإعادة", forms: "أشكال التقطيع في الشرائح", btn1: "الزر الأول", btn2: "الزر الثاني", count: "عدد الأسئلة المعروضة", seoTitle: "عنوان الصفحة في جوجل", seoDesc: "وصف الصفحة في جوجل",
     body: "المحتوى (HTML)", updated: "آخر تحديث", formTitle: "عنوان النموذج", ask: "زر اسأل المستشار", empty: "رسالة لا توجد نتائج", carcassSub: "نص الذبائح", free: "شارة التقطيع المجاني",
@@ -154,7 +154,7 @@
   const cur = v => `${U.money(rnd(v))} <small>ر.س</small>`;
   const sar = v => U.money(rnd(v)) + " ر.س";
   const intF = v => Math.round(v || 0).toLocaleString("en-US");
-  const pctV = v => v == null ? "—" : (Math.round(v * 10) / 10) + "٪";
+  const pctV = v => v == null ? "-" : (Math.round(v * 10) / 10) + "٪";
   /* الكمية بوحدتها: كجم أو ذبيحة أو كيس/علبة… */
   const qtyTxt = (id, t) => { const p = D.byId(id) || {}; return t.kg ? U.kgTxt(Math.round(t.kg * 10) / 10) : t.qty + " " + (p.sold === "carcass" ? "ذبيحة" : p.unitName || "حبة"); };
   const oid = id => `<bdi class="num">#${esc(id)}</bdi>`;
@@ -182,9 +182,9 @@
   const payBadge = o => o.status === "cancelled" ? badge("ملغي", "mute") : o.payment && o.payment.k === "cod" && o.status !== "done" ? badge("الدفع عند الاستلام", "warn") : badge("مدفوع", "mute-ok");
   const NEXT = { placed: ["cutting", "ابدأ التقطيع", "knife"], cutting: ["onway", "سلّم للمندوب", "truck"], onway: ["done", "تأكيد التسليم", "check"] };
   const custName = o => o.user ? (o.user.name || S.fmtPhone(o.user.phone)) : "ضيف";
-  const payName = o => (o.payment && ((draft.CONFIG.payments || []).find(x => x.k === o.payment.k) || {}).n) || (o.payment && o.payment.n) || "—";
+  const payName = o => (o.payment && ((draft.CONFIG.payments || []).find(x => x.k === o.payment.k) || {}).n) || (o.payment && o.payment.n) || "-";
   const payK = k => ((draft.CONFIG.payments || []).find(x => x.k === k) || {}).n || k;
-  const cityL = c => (S.cityLabel ? S.cityLabel(c) : c) || "—";
+  const cityL = c => (S.cityLabel ? S.cityLabel(c) : c) || "-";
   const SRC = { direct: "مباشر", search: "محركات البحث", instagram: "انستقرام", snapchat: "سناب شات", tiktok: "تيك توك", whatsapp: "واتساب", x: "إكس (تويتر)", facebook: "فيسبوك", youtube: "يوتيوب", other: "مواقع أخرى" };
   const DEV = { mobile: "جوال", desktop: "كمبيوتر", tablet: "تابلت" };
   const OCC = () => { const m = {}; (draft.ADVISOR.occasions || []).forEach(o => { m[o.k] = o.n; }); return m; };
@@ -213,12 +213,12 @@
     return `<div class="tbl-wrap"><table class="tbl"><thead><tr>${o.select ? `<th style="width:34px"><input type="checkbox" data-osel-all aria-label="تحديد الكل"${list.length && list.every(x => oSel.has(x.id)) ? " checked" : ""}></th>` : ""}<th>الطلب</th><th>التاريخ</th><th>العميل</th><th>الإجمالي</th><th>الدفع</th><th>الحالة</th><th>المنتجات</th></tr></thead><tbody>
       ${list.map(x => `<tr data-href="#orders/${encodeURIComponent(x.id)}">${o.select ? `<td><input type="checkbox" data-osel="${esc(x.id)}"${oSel.has(x.id) ? " checked" : ""} aria-label="تحديد"></td>` : ""}<td><b>${oid(x.id)}</b>${x.demo ? " " + badge("تجريبي", "demo") : ""}</td><td>${whenF(x.date)}</td><td>${esc(custName(x))}</td><td class="num">${sar(x.totals.total)}</td><td>${payBadge(x)}</td><td>${stBadge(x.status)}</td><td>${(x.items || []).length} ${(x.items || []).length === 1 ? "منتج" : "منتجات"}</td></tr>`).join("")}</tbody></table></div>`;
   };
-  const tableHTML = (cols, rows) => `<div class="tbl-wrap"><table class="tbl"><thead><tr>${cols.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>${rows.length ? rows.map(r => `<tr>${r.map(c => `<td>${c == null ? "—" : c}</td>`).join("")}</tr>`).join("") : `<tr><td colspan="${cols.length}" class="muted">لا بيانات في هذه الفترة.</td></tr>`}</tbody></table></div>`;
+  const tableHTML = (cols, rows) => `<div class="tbl-wrap"><table class="tbl"><thead><tr>${cols.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>${rows.length ? rows.map(r => `<tr>${r.map(c => `<td>${c == null ? "-" : c}</td>`).join("")}</tr>`).join("") : `<tr><td colspan="${cols.length}" class="muted">لا بيانات في هذه الفترة.</td></tr>`}</tbody></table></div>`;
 
   /* ---------------- الرئيسية: اليوم ومهامك ---------------- */
   function vHome() {
     const p = PR(), h = new Date().getHours();
-    const head = pageHead(h < 12 ? "صباح الخير" : "مساء الخير", "ملخص متجر نُضْج — " + dayF(Date.now(), { weekday: "long", day: "numeric", month: "long" }), rangeSeg());
+    const head = pageHead(h < 12 ? "صباح الخير" : "مساء الخير", "ملخص متجر نُضْج · " + dayF(Date.now(), { weekday: "long", day: "numeric", month: "long" }), rangeSeg());
     const quick = card("اختصارات", `<div class="qlinks"><a href="#products">${icon("tag")}المنتجات والأسعار</a><a href="#inventory">${icon("box")}المخزون</a><a href="#sections">${icon("grid")}أقسام الرئيسية</a><a href="#copy">${icon("doc")}نصوص الصفحات</a><a href="#advisor">${icon("chat")}المستشار</a><a href="#publish">${icon("share")}النشر</a></div>`);
     if (!anyData()) return head + noData() + quick;
     const k = ST.kpis(p), c = k.cur, s = ST.series(p, "sales", true), ses = ST.series(p, "sessions"), oc = ST.series(p, "orders"), cv = ST.series(p, "conv"), sc = ST.statusCounts();
@@ -227,7 +227,7 @@
     const task = (n, ic, t, s2, href, tone) => n ? `<a class="task${tone ? " task--" + tone : ""}" href="${href}">${icon(ic)}<span><b>${t}</b><small>${s2}</small></span>${icon("chevL", "task__go")}</a>` : "";
     const tasks = [
       task(sc.placed, "receipt", `${sc.placed} ${sc.placed === 1 ? "طلب بانتظار" : "طلبات بانتظار"} التجهيز`, "ابدأ التقطيع وحدّث المرحلة", "#orders", "warn"),
-      task(k.t.abandoned, "cart", `${intF(k.t.abandoned)} سلة متروكة`, `بقيمة ${sar(k.t.abandonedVal)} — ${p.label}`, "#reports/abandoned"),
+      task(k.t.abandoned, "cart", `${intF(k.t.abandoned)} سلة متروكة`, `بقيمة ${sar(k.t.abandonedVal)} · ${p.label}`, "#reports/abandoned"),
       task(invBad, "box", `${invBad} ${invBad === 1 ? "منتج نفد أو قارب" : "منتجات نفدت أو قاربت"}`, "راجع المخزون", "#inventory", "danger"),
       task(zero, "search", `${zero} ${zero === 1 ? "عبارة بحث" : "عبارات بحث"} بلا نتائج`, "طلب على منتجات غير موجودة", "#reports/search"),
       task(!isPublishedSame(), "edit", "تعديلات غير منشورة", "عاينها ثم انشرها", "#publish")
@@ -250,7 +250,7 @@
     if (!anyData()) return head + noData();
     const k = ST.kpis(p), c = k.cur, t = k.t, b = ST.breakdown(p), bd = ST.salesBreakdown(p);
     const s = ST.series(p, "sales", true), ses = ST.series(p, "sessions", true), cv = ST.series(p, "conv", true), aov = ST.series(p, "aov"), oc = ST.series(p, "orders"), nw = ST.series(p, "new"), rt = ST.series(p, "returning"), pr = ST.series(p, "profit");
-    const kp = `<div class="kpis kpis--8">${kpi("إجمالي المبيعات", cur(c.gross), k.d.gross, s.values, { href: "#reports/sales-time" })}${kpi("الطلبات", intF(c.orders), k.d.orders, oc.values, { color: "#8C6FD1", href: "#reports/orders-time" })}${kpi("متوسط قيمة الطلب", cur(c.aov), k.d.aov, aov.values, { color: "#E7A33E", href: "#reports/aov-time" })}${kpi("صافي الربح التقديري", c.profit == null ? "—" : cur(c.profit), k.d.profit, c.profit == null ? null : pr.values, { color: "#1F8A70", sub: c.profit == null ? '<a href="#settings" class="link">حدّد التكلفة</a>' : "هامش " + pctV(c.margin), href: "#reports/profit-time" })}
+    const kp = `<div class="kpis kpis--8">${kpi("إجمالي المبيعات", cur(c.gross), k.d.gross, s.values, { href: "#reports/sales-time" })}${kpi("الطلبات", intF(c.orders), k.d.orders, oc.values, { color: "#8C6FD1", href: "#reports/orders-time" })}${kpi("متوسط قيمة الطلب", cur(c.aov), k.d.aov, aov.values, { color: "#E7A33E", href: "#reports/aov-time" })}${kpi("صافي الربح التقديري", c.profit == null ? "-" : cur(c.profit), k.d.profit, c.profit == null ? null : pr.values, { color: "#1F8A70", sub: c.profit == null ? '<a href="#settings" class="link">حدّد التكلفة</a>' : "هامش " + pctV(c.margin), href: "#reports/profit-time" })}
       ${kpi("الجلسات", intF(t.sessions), k.d.sessions, ses.values, { color: "#3E6FD8", href: "#reports/sessions-time" })}${kpi("الزوار", intF(t.visitors), k.d.visitors, null, { tip: "أجهزة مختلفة زارت المتجر" })}${kpi("معدل التحويل", pctV(t.conv), k.d.conv, cv.values, { color: "#1F8A70", href: "#reports/funnel", tip: "نسبة الجلسات التي انتهت بطلب" })}${kpi("نسبة العملاء العائدين", pctV(c.returningRate), k.d.returningRate, null, { color: "#8C6FD1", href: "#reports/customers-new-ret", sub: c.returning + " من " + c.customers + " عميل" })}</div>`;
     const salesCard = card(`المبيعات عبر الوقت <a class="link" href="#reports/sales-time">التقرير</a>`, `<div class="ch-head"><b class="ch-head__v">${cur(c.gross)}</b>${deltaPill(k.d.gross)}<span class="ch-legend"><span><i></i>${p.label}</span><span><i class="is-p"></i>الفترة السابقة</span></span></div>` + areaSlot(p, s));
     const bdRow = (l, v, cls, neg) => `<div class="pf__r${cls ? " " + cls : ""}"><span>${l}</span><b>${neg && v ? "− " : ""}${cur(Math.abs(v))}</b></div>`;
@@ -271,8 +271,8 @@
     const abCard = card(`السلات المتروكة <a class="link" href="#reports/abandoned">التقرير</a>`, `<div class="big-n"><b class="num">${intF(t.abandoned)}</b><span>وصلوا لإتمام الطلب ولم يكملوا</span></div><div class="pf"><div class="pf__r"><span>قيمة السلات المتروكة</span><b>${cur(t.abandonedVal)}</b></div><div class="pf__r"><span>نسبة الترك عند الدفع</span><b>${pctV(t.checkout ? t.abandoned / t.checkout * 100 : 0)}</b></div><div class="pf__r"><span>نسبة الإضافة للسلة</span><b>${pctV(t.sessions ? t.carted / t.sessions * 100 : 0)}</b></div></div>`);
     const vatPct = Math.round((D.CONFIG.vat || .15) * 100);
     const profit = card(`ملخص الأرباح <small>${c.profit == null ? "حدّد نسبة التكلفة لحساب الربح" : "تقديري · " + (ST.costs().assumed ? "تكلفة " + ST.costs().pct + "٪ (افتراض للعرض)" : "تكلفة " + ST.costs().pct + "٪")}</small><a class="link" href="#settings">التكلفة</a>`,
-      `<div class="pf-wrap"><div class="pf"><div class="pf__r"><span>إجمالي المبيعات</span><b>${cur(c.gross)}</b></div><div class="pf__r is-neg"><span>الضريبة المشمولة (${vatPct}٪)</span><b>− ${cur(c.vat)}</b></div><div class="pf__r is-neg"><span>التوصيل (يُدفع للمندوب)</span><b>− ${cur(c.delivery / (1 + (D.CONFIG.vat || 0)))}</b></div><div class="pf__r is-neg"><span>تكلفة البضاعة والخدمات</span><b>${c.cogs == null ? "—" : "− " + cur(c.cogs)}</b></div><div class="pf__r is-total"><span>صافي الربح التقديري</span><b>${c.profit == null ? "—" : cur(c.profit)}</b></div></div>
-        <div class="mring">${CH.slot("donut", { parts: c.profit == null ? [] : [{ label: "الربح", value: Math.max(0, c.profit), color: "#1F8A70" }, { label: "الباقي", value: Math.max(0, c.net - c.profit), color: "#EBEBEB" }], center: c.margin == null ? "—" : Math.round(c.margin) + "٪", sub: "هامش الربح", size: 140 })}</div></div>`);
+      `<div class="pf-wrap"><div class="pf"><div class="pf__r"><span>إجمالي المبيعات</span><b>${cur(c.gross)}</b></div><div class="pf__r is-neg"><span>الضريبة المشمولة (${vatPct}٪)</span><b>− ${cur(c.vat)}</b></div><div class="pf__r is-neg"><span>التوصيل (يُدفع للمندوب)</span><b>− ${cur(c.delivery / (1 + (D.CONFIG.vat || 0)))}</b></div><div class="pf__r is-neg"><span>تكلفة البضاعة والخدمات</span><b>${c.cogs == null ? "-" : "− " + cur(c.cogs)}</b></div><div class="pf__r is-total"><span>صافي الربح التقديري</span><b>${c.profit == null ? "-" : cur(c.profit)}</b></div></div>
+        <div class="mring">${CH.slot("donut", { parts: c.profit == null ? [] : [{ label: "الربح", value: Math.max(0, c.profit), color: "#1F8A70" }, { label: "الباقي", value: Math.max(0, c.net - c.profit), color: "#EBEBEB" }], center: c.margin == null ? "-" : Math.round(c.margin) + "٪", sub: "هامش الربح", size: 140 })}</div></div>`);
     const srcRev = card("مصادر الإيراد", donutBox([{ label: "اللحم", value: c.meat, fmt: sar(c.meat), color: "#FF5A36" }, { label: "الخدمات (تتبيل، تسييخ، تغليف)", value: c.services, fmt: sar(c.services), color: "#E7A33E" }, { label: "عدّة الشواء والبهارات", value: c.extras, fmt: sar(c.extras), color: "#3E6FD8" }, { label: "التوصيل", value: c.delivery, fmt: sar(c.delivery), color: "#9AA3AB" }], CH.short(c.gross), "ر.س"));
     const maxTop = Math.max.apply(null, b.top.slice(0, 5).map(x => x.v).concat([1]));
     const top = card(`الأكثر مبيعاً <a class="link" href="#reports/sales-product">التقرير</a>`, b.top.length ? `<div class="tp">${b.top.slice(0, 5).map(x => `<a href="#products" data-find-product="${esc(x.id)}">${thumb(x.id)}<span class="tp__b"><b>${esc(pname(x.id))}</b><small>${qtyTxt(x.id, x)}</small><span class="tp__bar"><i style="--w:${(x.v / maxTop * 100).toFixed(1)}%"></i></span></span><span class="tp__v num">${sar(x.v)}</span></a>`).join("")}</div>` : `<p class="muted small">لا بيانات.</p>`);
@@ -326,7 +326,7 @@
   let lastReport = null;
   function buildReport(id, p) {
     const k = () => ST.kpis(p), bk = () => ST.breakdown(p), tr = () => ST.traffic(p);
-    const series = (metric, fmt, color) => { const s = ST.series(p, metric, true); return { chart: areaSlot(p, s, { fmt, color, h: 280 }), cols: ["الفترة", "الحالية", "السابقة", "التغيّر"], rows: s.labels.map((l, i) => [tipFmt(p)(l), fmt(s.values[i]), fmt(s.prev[i] || 0), s.prev[i] ? pctV((s.values[i] - s.prev[i]) / s.prev[i] * 100) : "—"]).reverse() }; };
+    const series = (metric, fmt, color) => { const s = ST.series(p, metric, true); return { chart: areaSlot(p, s, { fmt, color, h: 280 }), cols: ["الفترة", "الحالية", "السابقة", "التغيّر"], rows: s.labels.map((l, i) => [tipFmt(p)(l), fmt(s.values[i]), fmt(s.prev[i] || 0), s.prev[i] ? pctV((s.values[i] - s.prev[i]) / s.prev[i] * 100) : "-"]).reverse() }; };
     const mapRep = (m, lab, cols, row, color, fmt) => { const ks = Object.keys(m).sort((a, b2) => (m[b2].v != null ? m[b2].v : m[b2]) - (m[a].v != null ? m[a].v : m[a])); return { chart: hbars(ks.slice(0, 10).map(x => ({ l: lab(x), v: m[x].v != null ? m[x].v : m[x] })), fmt, color), cols, rows: ks.map(x => row(x, m[x])) }; };
     switch (id) {
       case "sales-time": return series("sales", sar);
@@ -336,8 +336,8 @@
       case "conv-time": return series("conv", pctV, "#1F8A70");
       case "profit-time": return ST.costs().pct == null ? { note: 'حدّد نسبة التكلفة من <a class="link" href="#settings">الإعدادات</a> لعرض الربح.', cols: [], rows: [] } : series("profit", sar, "#1F8A70");
       case "sales-breakdown": { const b = ST.salesBreakdown(p), pv = ST.salesBreakdown(p.prev); const L2 = [["gross", "إجمالي المبيعات"], ["discounts", "الخصومات"], ["returns", "المرتجعات (الملغاة)"], ["net", "صافي المبيعات"], ["shipping", "رسوم التوصيل"], ["taxes", "الضرائب"], ["total", "المبيعات"]];
-        return { chart: hbars(L2.map(x => ({ l: x[1], v: b[x[0]] })), sar, "#FF5A36"), cols: ["البند", "الحالية", "السابقة", "التغيّر"], rows: L2.map(x => [x[1], sar(b[x[0]]), sar(pv[x[0]]), pv[x[0]] ? pctV((b[x[0]] - pv[x[0]]) / pv[x[0]] * 100) : "—"]) }; }
-      case "sales-product": { const b = bk(); return { chart: hbars(b.top.slice(0, 10).map(x => ({ l: pname(x.id), v: x.v })), sar), cols: ["المنتج", "الماشية", "الكمية", "الطلبات", "المبيعات", "الربح التقديري"], rows: b.top.map(x => [esc(pname(x.id)), esc(animalName((D.byId(x.id) || {}).animal)), qtyTxt(x.id, x), intF(x.orders), sar(x.v), x.profit == null ? "—" : sar(x.profit)]) }; }
+        return { chart: hbars(L2.map(x => ({ l: x[1], v: b[x[0]] })), sar, "#FF5A36"), cols: ["البند", "الحالية", "السابقة", "التغيّر"], rows: L2.map(x => [x[1], sar(b[x[0]]), sar(pv[x[0]]), pv[x[0]] ? pctV((b[x[0]] - pv[x[0]]) / pv[x[0]] * 100) : "-"]) }; }
+      case "sales-product": { const b = bk(); return { chart: hbars(b.top.slice(0, 10).map(x => ({ l: pname(x.id), v: x.v })), sar), cols: ["المنتج", "الماشية", "الكمية", "الطلبات", "المبيعات", "الربح التقديري"], rows: b.top.map(x => [esc(pname(x.id)), esc(animalName((D.byId(x.id) || {}).animal)), qtyTxt(x.id, x), intF(x.orders), sar(x.v), x.profit == null ? "-" : sar(x.profit)]) }; }
       case "sales-animal": { const b = bk(), tot = Object.values(b.animal).reduce((a, c2) => a + c2, 0) || 1; return mapRep(b.animal, animalName, ["الماشية", "المبيعات", "الحصة"], (x, v) => [esc(animalName(x)), sar(v), pctV(v / tot * 100)], "#FF5A36", sar); }
       case "sales-city": return mapRep(bk().city, cityL, ["المدينة", "الطلبات", "المبيعات", "متوسط الطلب"], (x, v) => [esc(cityL(x)), intF(v.n), sar(v.v), sar(v.v / v.n)], "#1F8A70", sar);
       case "sales-payment": return mapRep(bk().pay, payK, ["طريقة الدفع", "الطلبات", "المبيعات", "متوسط الطلب"], (x, v) => [esc(payK(x)), intF(v.n), sar(v.v), sar(v.v / v.n)], "#3E6FD8", sar);
@@ -351,17 +351,17 @@
       case "sessions-city": { const t = tr(); return mapRep(t.city, cityL, ["المدينة", "الجلسات", "الحصة"], (x, v) => [esc(cityL(x)), intF(v), pctV(v / (t.sessions || 1) * 100)], "#1F8A70", v => intF(v)); }
       case "landing": { const t = tr(); return mapRep(t.land, pageL, ["صفحة الهبوط", "الجلسات", "الحصة"], (x, v) => [esc(pageL(x)), intF(v), pctV(v / (t.sessions || 1) * 100)], "#3E6FD8", v => intF(v)); }
       case "funnel": { const t = tr(), st2 = [["الجلسات", t.sessions], ["شاهدوا منتجاً", t.viewed], ["أضافوا للسلة", t.carted], ["وصلوا لإتمام الطلب", t.checkout], ["أتمّوا الطلب", t.bought]];
-        return { chart: funnel(st2.map(x => ({ l: x[0], v: x[1] }))), cols: ["المرحلة", "الجلسات", "من السابقة", "من كل الجلسات"], rows: st2.map((x, i) => [x[0], intF(x[1]), i ? pctV(st2[i - 1][1] ? x[1] / st2[i - 1][1] * 100 : 0) : "—", pctV(x[1] / (t.sessions || 1) * 100)]) }; }
+        return { chart: funnel(st2.map(x => ({ l: x[0], v: x[1] }))), cols: ["المرحلة", "الجلسات", "من السابقة", "من كل الجلسات"], rows: st2.map((x, i) => [x[0], intF(x[1]), i ? pctV(st2[i - 1][1] ? x[1] / st2[i - 1][1] * 100 : 0) : "-", pctV(x[1] / (t.sessions || 1) * 100)]) }; }
       case "product-funnel": { const ps = ST.productStats(p); return { chart: hbars(ps.filter(x => x.views).sort((a, b2) => b2.views - a.views).slice(0, 10).map(x => ({ l: pname(x.id), v: x.views })), v => intF(v) + " مشاهدة", "#3E6FD8"), cols: ["المنتج", "المشاهدات", "أُضيف للسلة", "الطلبات", "من المشاهدة للسلة", "المبيعات"], rows: ps.map(x => [esc(pname(x.id)), intF(x.views), intF(x.carts), intF(x.orders), pctV(x.viewToCart), sar(x.v)]) }; }
       case "search": { const t = tr(), ks = Object.keys(t.searches).sort((a, b2) => t.searches[b2] - t.searches[a]); return { chart: hbars(ks.slice(0, 10).map(q => ({ l: q, v: t.searches[q], c: t.zero[q] ? "#D24C7B" : "#3E6FD8" })), v => intF(v)), cols: ["عبارة البحث", "مرات البحث", "النتائج"], rows: ks.map(q => [esc(q), intF(t.searches[q]), t.zero[q] ? badge("بلا نتائج", "warn") : badge("وجد نتائج", "ok")]), note: "العبارات بلا نتائج تعني طلباً على منتجات غير موجودة في المتجر." }; }
       case "abandoned": { const t = tr(); return { chart: `<div class="big-n"><b class="num">${intF(t.abandoned)}</b><span>سلة متروكة بقيمة ${sar(t.abandonedVal)}</span></div>` + funnel([{ l: "أضافوا للسلة", v: t.carted }, { l: "وصلوا لإتمام الطلب", v: t.checkout }, { l: "أتمّوا الطلب", v: t.bought }]), cols: ["المؤشر", "القيمة"], rows: [["سلات متروكة عند الدفع", intF(t.abandoned)], ["قيمتها", sar(t.abandonedVal)], ["نسبة الترك عند الدفع", pctV(t.checkout ? t.abandoned / t.checkout * 100 : 0)], ["متوسط السلة المتروكة", sar(t.abandoned ? t.abandonedVal / t.abandoned : 0)]], note: "لاسترجاعها عند الإطلاق: رسالة واتساب أو SMS بالسلة لمن سجّل رقمه." }; }
       case "customers-new-ret": { const nw = ST.series(p, "new"), rt = ST.series(p, "returning"); return { chart: CH.slot("area", { values: rt.values, prev: nw.values, labels: rt.labels, h: 260, color: "#8C6FD1", fmt: v => intF(v) + " طلب", fmtX: xFmt(p), fmtTip: tipFmt(p), names: ["عائدون", "جدد"] }), cols: ["الفترة", "طلبات عملاء جدد", "طلبات عملاء عائدين"], rows: rt.labels.map((l, i) => [tipFmt(p)(l), intF(nw.values[i]), intF(rt.values[i])]).reverse() }; }
-      case "segments": { const sg = ST.segments(); return { chart: donutBox(sg.map(x => ({ label: x.n, value: x.cnt, fmt: intF(x.cnt), color: x.c })), intF(sg.reduce((a, x) => a + x.cnt, 0)), "عميل"), cols: ["الشريحة", "التعريف", "العملاء", "إنفاقهم", "متوسط إنفاق العميل"], rows: sg.map(x => [`<b>${esc(x.n)}</b>`, esc(x.d), intF(x.cnt), sar(x.v), x.cnt ? sar(x.v / x.cnt) : "—"]) }; }
+      case "segments": { const sg = ST.segments(); return { chart: donutBox(sg.map(x => ({ label: x.n, value: x.cnt, fmt: intF(x.cnt), color: x.c })), intF(sg.reduce((a, x) => a + x.cnt, 0)), "عميل"), cols: ["الشريحة", "التعريف", "العملاء", "إنفاقهم", "متوسط إنفاق العميل"], rows: sg.map(x => [`<b>${esc(x.n)}</b>`, esc(x.d), intF(x.cnt), sar(x.v), x.cnt ? sar(x.v / x.cnt) : "-"]) }; }
       case "services": { const b = bk(), n = b.count || 1, MN = k2 => (draft.MARINADES.find(m2 => m2.k === k2) || {}).n || k2, sv = [["التتبيل", b.svc.marinade], ["التسييخ", b.svc.skewer], ["التغليف المفرّغ", b.svc.vacuum]], mk = Object.keys(b.mar).sort((a, b2) => b.mar[b2] - b.mar[a]);
         return { chart: hbars(sv.map(r => ({ l: r[0], v: Math.round(r[1] / n * 1000) / 10 })), v => v + "٪", "#E7A33E") + `<h4 class="h4s">التتبيلات الأكثر طلباً</h4>` + hbars(mk.map(k2 => ({ l: MN(k2), v: Math.round(b.mar[k2] * 10) / 10 })), v => U.kgTxt(v), "#E7A33E"),
-          cols: ["الخدمة", "الطلبات", "من كل الطلبات"], rows: sv.map(r => [r[0], intF(r[1]), pctV(r[1] / n * 100)]).concat(mk.map(k2 => ["تتبيلة " + esc(MN(k2)), U.kgTxt(Math.round(b.mar[k2] * 10) / 10), "—"])) }; }
-      case "cohorts": { const co = ST.cohorts(); const cell = v => v == null ? "—" : `<span class="coh" style="--a:${Math.min(1, v / 60).toFixed(2)}">${pctV(v)}</span>`; return { cols: ["شهر أول طلب", "العملاء", "بعد شهر", "بعد شهرين", "بعد 3 أشهر", "بعد 4 أشهر"], rows: co.map(r => [dayF(r.label, { month: "long", year: "numeric" }), intF(r.size)].concat(r.pct.map(cell))), note: "النسبة = من عاد وطلب مرة ثانية في الشهر المحدد بعد أول طلب." }; }
-      case "top-customers": { const cs = ST.customers().sort((a, b2) => b2.spent - a.spent).slice(0, 25); return { chart: hbars(cs.slice(0, 10).map(x => ({ l: x.name || S.fmtPhone(x.phone), v: x.spent })), sar, "#8C6FD1"), cols: ["العميل", "الجوال", "الطلبات", "متوسط الطلب", "إجمالي الإنفاق", "الشريحة"], rows: cs.map(x => [esc(x.name || "—"), `<span class="num" dir="ltr">${S.fmtPhone(x.phone)}</span>`, intF(x.orders), sar(x.aov), sar(x.spent), esc((ST.SEG.find(s2 => s2.k === ST.segOf(x)) || {}).n || "")]) }; }
+          cols: ["الخدمة", "الطلبات", "من كل الطلبات"], rows: sv.map(r => [r[0], intF(r[1]), pctV(r[1] / n * 100)]).concat(mk.map(k2 => ["تتبيلة " + esc(MN(k2)), U.kgTxt(Math.round(b.mar[k2] * 10) / 10), "-"])) }; }
+      case "cohorts": { const co = ST.cohorts(); const cell = v => v == null ? "-" : `<span class="coh" style="--a:${Math.min(1, v / 60).toFixed(2)}">${pctV(v)}</span>`; return { cols: ["شهر أول طلب", "العملاء", "بعد شهر", "بعد شهرين", "بعد 3 أشهر", "بعد 4 أشهر"], rows: co.map(r => [dayF(r.label, { month: "long", year: "numeric" }), intF(r.size)].concat(r.pct.map(cell))), note: "النسبة = من عاد وطلب مرة ثانية في الشهر المحدد بعد أول طلب." }; }
+      case "top-customers": { const cs = ST.customers().sort((a, b2) => b2.spent - a.spent).slice(0, 25); return { chart: hbars(cs.slice(0, 10).map(x => ({ l: x.name || S.fmtPhone(x.phone), v: x.spent })), sar, "#8C6FD1"), cols: ["العميل", "الجوال", "الطلبات", "متوسط الطلب", "إجمالي الإنفاق", "الشريحة"], rows: cs.map(x => [esc(x.name || "-"), `<span class="num" dir="ltr">${S.fmtPhone(x.phone)}</span>`, intF(x.orders), sar(x.aov), sar(x.spent), esc((ST.SEG.find(s2 => s2.k === ST.segOf(x)) || {}).n || "")]) }; }
       case "profit-product": { if (ST.costs().pct == null) return { note: 'حدّد نسبة التكلفة من <a class="link" href="#settings">الإعدادات</a> لعرض الربح.', cols: [], rows: [] }; const b = bk(); const rows = b.top.filter(x => x.profit != null).sort((a, b2) => b2.profit - a.profit); return { chart: hbars(rows.slice(0, 10).map(x => ({ l: pname(x.id), v: x.profit })), sar, "#1F8A70"), cols: ["المنتج", "المبيعات", "الربح التقديري", "الهامش", "تكلفة ٪"], rows: rows.map(x => [esc(pname(x.id)), sar(x.v), sar(x.profit), pctV(x.v ? x.profit / (x.v / (1 + (D.CONFIG.vat || 0))) * 100 : 0), pctV(ST.pctOf(x.id))]) }; }
       case "advisor": { const t = tr(), b = bk(), OC = OCC(); return { chart: funnel([{ l: "بدأوا محادثة", v: t.adv.start }, { l: "وصلوا لخطة", v: t.adv.plan }, { l: "أضافوا الخطة للسلة", v: t.adv.cart }]) + `<h4 class="h4s">المناسبات</h4>` + mapBars(t.occ, x => OC[x] || x, v => intF(v), "#FF5A36", 8),
         cols: ["المؤشر", "القيمة"], rows: [["محادثات بدأت", intF(t.adv.start)], ["خطط اكتملت", intF(t.adv.plan)], ["خطط أُضيفت للسلة", intF(t.adv.cart)], ["من المحادثة للخطة", pctV(t.adv.start ? t.adv.plan / t.adv.start * 100 : 0)], ["من الخطة للسلة", pctV(t.adv.plan ? t.adv.cart / t.adv.plan * 100 : 0)], ["مبيعات من المستشار", sar(b.advisorSales)], ["حصتها من المبيعات", pctV(b.advisorShare)], ["نسبة الجلسات التي استخدمت المستشار", pctV(t.sessions ? t.adv.start / t.sessions * 100 : 0)]] }; }
@@ -442,7 +442,7 @@
     return head + demoBar() + kp + segs +
       `<section class="adm-card adm-card--flush"><div class="tbl-bar"><input class="input" type="search" placeholder="ابحث بالاسم أو الجوال" data-cq value="${esc(cQ)}">${cSeg !== "all" ? `<button type="button" class="btn btn--ghost btn--sm" data-cseg="all">كل الشرائح</button>` : ""}</div>
       <div class="tbl-wrap"><table class="tbl"><thead><tr><th>العميل</th><th>الجوال</th><th>المدينة</th><th>الطلبات</th><th>إجمالي الإنفاق</th><th>الشريحة</th><th>آخر طلب</th></tr></thead><tbody>
-      ${list.slice(0, 200).map(c => `<tr data-href="#orders?q=${encodeURIComponent(c.phone || c.name)}"><td><span class="cust"><span class="cust__av">${esc((c.name || "؟").trim().slice(0, 1))}</span><b>${esc(c.name || "بدون اسم")}</b>${c.demo ? " " + badge("تجريبي", "demo") : ""}</span></td><td class="num" dir="ltr" style="text-align:end">${c.phone ? S.fmtPhone(c.phone) : "—"}</td><td>${esc(cityL(c.city))}</td><td class="num">${c.orders}</td><td class="num">${sar(c.spent)}</td><td>${badge((ST.SEG.find(s2 => s2.k === ST.segOf(c)) || {}).n || "", "mute")}</td><td>${dayF(c.last)}</td></tr>`).join("")}</tbody></table></div>
+      ${list.slice(0, 200).map(c => `<tr data-href="#orders?q=${encodeURIComponent(c.phone || c.name)}"><td><span class="cust"><span class="cust__av">${esc((c.name || "؟").trim().slice(0, 1))}</span><b>${esc(c.name || "بدون اسم")}</b>${c.demo ? " " + badge("تجريبي", "demo") : ""}</span></td><td class="num" dir="ltr" style="text-align:end">${c.phone ? S.fmtPhone(c.phone) : "-"}</td><td>${esc(cityL(c.city))}</td><td class="num">${c.orders}</td><td class="num">${sar(c.spent)}</td><td>${badge((ST.SEG.find(s2 => s2.k === ST.segOf(c)) || {}).n || "", "mute")}</td><td>${dayF(c.last)}</td></tr>`).join("")}</tbody></table></div>
       <div class="tbl-foot">${list.length} عميل${list.length > 200 ? " · يعرض أول 200" : ""}</div></section>`;
   }
 
@@ -473,8 +473,8 @@
         <td>${esc(animalName(p.animal))}</td>
         <td>${p.sold === "carcass" ? `<span class="num">${(p.sizes || []).map(z => U.money(z.p)).join(" / ")}</span>` : `<span class="pin-price"><input class="input input--sm num" type="number" step="any" data-p="PRODUCTS.${i}.price" data-t="num" value="${p.price}"><small>${p.sold === "kg" ? "ر.س/كجم" : "ر.س"}</small></span>`}</td>
         <td>${stock == null ? `<span class="muted small">غير متتبّع</span>` : stock <= 0 ? badge("نفد", "danger") : `<span class="num">${stock}</span> <small class="muted">${p.sold === "kg" ? "كجم" : p.sold === "carcass" ? "ذبيحة" : esc(p.unitName || "حبة")}</small>`}</td>
-        <td class="num">${s.views ? intF(s.views) : "—"}</td><td class="num">${s.views ? pctV(Math.min(100, (s.orders || 0) / s.views * 100)) : "—"}</td>
-        <td class="num">${s.v ? sar(s.v) + `<br><small class="muted">${qtyTxt(p.id, s)}</small>` : "—"}</td>
+        <td class="num">${s.views ? intF(s.views) : "-"}</td><td class="num">${s.views ? pctV(Math.min(100, (s.orders || 0) / s.views * 100)) : "-"}</td>
+        <td class="num">${s.v ? sar(s.v) + `<br><small class="muted">${qtyTxt(p.id, s)}</small>` : "-"}</td>
         <td><button type="button" class="btn btn--line btn--sm" data-edit-product="${i}">${icon("edit")}تعديل</button></td></tr>`; }).join("") || `<tr><td colspan="10" class="muted">لا نتائج.</td></tr>`}</tbody></table></div>
       <div class="tbl-foot">${rows.length} منتج</div></section>`;
   }
@@ -494,10 +494,10 @@
       `<section class="adm-card adm-card--flush"><div class="tbl-tabs">${[["all", "الكل"], ["out", "نفد"], ["low", "منخفض"], ["ok", "متوفر"], ["untracked", "غير متتبّع"]].map(t => `<button type="button" data-itab="${t[0]}" aria-pressed="${iTab === t[0]}">${t[1]}<small class="num">${cnt[t[0]]}</small></button>`).join("")}</div>
       <div class="tbl-wrap"><table class="tbl"><thead><tr><th style="width:52px"></th><th>المنتج</th><th>الحالة</th><th>المتوفر</th><th>تنبيه عند</th><th>مبيع 30 يوماً</th><th>يومياً</th><th>يكفي لـ</th></tr></thead><tbody>
       ${rows.map(x => `<tr><td>${x.p.img ? `<img class="pth" src="${esc(x.p.img)}" alt="" loading="lazy">` : `<span class="pth"></span>`}</td><td><b>${esc(x.p.name)}</b><br><small class="muted num">${esc(x.p.code || "")}</small></td><td>${SB[x.status]}</td>
-        <td><span class="pin-price"><input class="input input--sm num" type="number" min="0" step="${x.p.sold === "kg" ? "0.5" : "1"}" data-p="PRODUCTS.${x.i}.stock" data-t="num" value="${x.stock == null ? "" : x.stock}" placeholder="—"><small>${esc(unit(x.p))}</small></span></td>
-        <td><input class="input input--sm num" type="number" min="0" data-p="PRODUCTS.${x.i}.lowAt" data-t="num" value="${x.p.lowAt == null ? "" : x.p.lowAt}" placeholder="—" style="width:70px"></td>
-        <td class="num">${x.units ? x.units + " " + esc(unit(x.p)) : "—"}</td><td class="num">${x.perDay || "—"}</td>
-        <td>${x.cover == null ? "—" : x.cover === Infinity ? "بلا مبيعات" : `<b class="num">${x.cover}</b> يوم`}</td></tr>`).join("") || `<tr><td colspan="8" class="muted">لا منتجات هنا.</td></tr>`}</tbody></table></div></section>`;
+        <td><span class="pin-price"><input class="input input--sm num" type="number" min="0" step="${x.p.sold === "kg" ? "0.5" : "1"}" data-p="PRODUCTS.${x.i}.stock" data-t="num" value="${x.stock == null ? "" : x.stock}" placeholder="-"><small>${esc(unit(x.p))}</small></span></td>
+        <td><input class="input input--sm num" type="number" min="0" data-p="PRODUCTS.${x.i}.lowAt" data-t="num" value="${x.p.lowAt == null ? "" : x.p.lowAt}" placeholder="-" style="width:70px"></td>
+        <td class="num">${x.units ? x.units + " " + esc(unit(x.p)) : "-"}</td><td class="num">${x.perDay || "-"}</td>
+        <td>${x.cover == null ? "-" : x.cover === Infinity ? "بلا مبيعات" : `<b class="num">${x.cover}</b> يوم`}</td></tr>`).join("") || `<tr><td colspan="8" class="muted">لا منتجات هنا.</td></tr>`}</tbody></table></div></section>`;
   }
 
   function productForm(i) {
@@ -514,7 +514,7 @@
         : grid2(F.num(b + ".price", p.sold === "kg" ? "السعر للكيلو" : "السعر", { suf: "ر.س" }), p.sold === "piece" ? F.text(b + ".unitName", "الوحدة", { ph: "كيس، علبة، طقم" }) : F.select(b + ".zone", "مكانها على الرسم", [["", "بدون موقع"]].concat(zones.map(z => [z, draft.ZONES[z] || z])))) }
       ${p.sold === "kg" ? F.checks(b + ".preps", "أشكال التقطيع المتاحة (مجانية)", Object.keys(draft.PREPS).map(k => [k, draft.PREPS[k].n])) + F.select(b + ".prepDef", "التقطيع الافتراضي", (p.preps || []).map(k => [k, (draft.PREPS[k] || {}).n || k])) : ""}
       ${p.animal !== "extra" ? F.checks(b + ".uses", "تنفع لـ", Object.keys(draft.USES).map(k => [k, draft.USES[k].n])) : ""}
-      ${p.animal !== "extra" ? grid2(F.num(b + ".spec.0", "الطراوة (0–5)", { step: 1, min: 0 }), F.num(b + ".spec.1", "الدهن (0–5)", { step: 1, min: 0 }), F.num(b + ".spec.2", "النكهة (0–5)", { step: 1, min: 0 })) + F.bool(b + ".bone", "بالعظم") : ""}
+      ${p.animal !== "extra" ? grid2(F.num(b + ".spec.0", "الطراوة (0 إلى 5)", { step: 1, min: 0 }), F.num(b + ".spec.1", "الدهن (0 إلى 5)", { step: 1, min: 0 }), F.num(b + ".spec.2", "النكهة (0 إلى 5)", { step: 1, min: 0 })) + F.bool(b + ".bone", "بالعظم") : ""}
       ${F.num(b + ".market", "سعر السوق المرجعي", { suf: "ر.س", hint: "اختياري، للكيلو أو للقطعة. فارغ = النسبة العامة من الإعدادات" })}
       ${F.bool(b + ".hidden", "مخفي من الموقع", { hint: "يبقى في السلات والطلبات السابقة" })}
       <label class="af af--num"><span class="af__l">تكلفة المنتج<small>٪ من صافي سعر البيع · فارغ = النسبة العامة (${ST.costs().pct == null ? "غير محددة" : ST.costs().pct + "٪"}) · لا تُنشر</small></span><span class="af__num"><input class="input num" type="number" min="0" max="100" step="1" data-cost-id="${esc(p.id)}" value="${ST.costs().byId[p.id] == null ? "" : ST.costs().byId[p.id]}"><em>٪</em></span></label>
@@ -571,6 +571,31 @@
       card("نصوص أسئلة المستشار", `<p class="muted small">اتركها فارغة لاستخدام النص الافتراضي.</p>` + Object.keys(QDEF).map(k => F.text(`ADVISOR.q.${k}`, QDEF[k], { ph: "النص الافتراضي" })).join(""));
   }
 
+  /* ---------------- الملحمة والشخصيات: جولة المتجر + الشخصية العائمة ---------------- */
+  const SLINES = [
+    ["hello", "الترحيب أول ما تظهر الجولة"], ["jokes", "نكت وقفشات وقت السكوت"], ["sugg", "اقتراح قطعة وقت السكوت", "{name} {short} {price} {use}"],
+    ["hover", "لما يمرّ العميل على قطعة", "{name} {short} {uses}"], ["animal", "لما يغيّر الماشية", "{n}"], ["open", "لما تنفتح الثلاجة"],
+    ["pickChef", "لما يختار قطعة"], ["butcherHi", "الشيف يستلم القطعة", "{name}"], ["prep", "اختيار التقطيع", "{prep} {d}"], ["kg", "تغيير الوزن", "{kg} {n}"],
+    ["mar", "اختيار تتبيلة", "{n}"], ["marNone", "بدون تتبيل"], ["skew", "التسييخ"], ["size", "حجم الذبيحة", "{l} {kg}"], ["style", "أسلوب تقطيع الذبيحة", "{n} {d}"],
+    ["butcherIdle", "سكوت عند خشبة التقطيع"], ["chopping", "أثناء التقطيع"], ["done", "بعد الإضافة للسلة"], ["back", "الرجوع للثلاجة"]
+  ];
+  function vScene() {
+    const S0 = "SCENE", C0 = "COMPANION";
+    if (!draft.SCENE.lines) draft.SCENE.lines = {};
+    return card("جولة الملحمة <small>في صفحة المتجر: الثلاجة وخشبة التقطيع</small>",
+        grid2(F.bool(S0 + ".on", "إظهار الجولة", { hint: "لو أطفأتها تبقى قائمة المنتجات فقط" }), F.bool(S0 + ".autoOpen", "الثلاجة تنفتح لحالها", { hint: "أول ما يوصل العميل للجولة" }),
+          F.bool(S0 + ".typing", "الكلام ينكتب حرف حرف", { hint: "أطفئها ليظهر الكلام مرة وحدة" }), F.bool(S0 + ".idle", "يتكلمون لو العميل سكت", { hint: "نكتة أو اقتراح قطعة" })) +
+        grid2(F.num(S0 + ".idleFirst", "أول كلام بعد", { suf: "ثانية", step: 1, min: 3 }), F.num(S0 + ".idleLater", "بعد ما يكثر الكلام كل", { suf: "ثانية", step: 1, min: 5 }),
+          F.num(S0 + ".advisorAt", "زر «خلّ المستشار يحسبها لي» بعد", { suf: "مرة سكوت", step: 1, min: 0, hint: "0 = لا يظهر" })) +
+        grid2(F.text(S0 + ".kicker", "العنوان الصغير"), F.text(S0 + ".title", "العنوان"), F.text(S0 + ".browse", "رابط «تصفّح القائمة»", { hint: "فارغ = يختفي الرابط" }))) +
+      card("كلام الجزار والشيف في الجولة", `<p class="adm-tip">${icon("info")}كل مجموعة يُختار منها جملة عشوائية. الرموز بين {} تُستبدل تلقائياً (اسم القطعة، السعر…)، اتركها كما هي.</p>` +
+        SLINES.map(([k, n, tok]) => `<details class="adm-sub"><summary>${n} <small class="muted num">${(get(S0 + ".lines." + k) || []).length}</small></summary><div class="adm-sub__b">${tok ? `<p class="muted small">الرموز: <code dir="ltr">${tok}</code></p>` : ""}${list(S0 + ".lines." + k, n, p => F.text(p, "الجملة"), "", { tr: true })}</div></details>`).join("")) +
+      card("الشخصية العائمة <small>الجزار والشيف في ركن الشاشة، يفتحون المستشار</small>",
+        grid2(F.bool(C0 + ".on", "إظهار الشخصية", { hint: "تختفي تلقائياً في السلة والدفع ولوحة التحكم" }), F.bool(C0 + ".nudge", "تلويحة لو العميل سكت"),
+          F.num(C0 + ".nudgeAfter", "التلويحة بعد", { suf: "ثانية", step: 1, min: 5 }), F.bool(C0 + ".openOnMobile", "تبقى مفتوحة على الجوال بين الصفحات", { hint: "الافتراضي: تنقفل على الجوال عشان ما تغطي الصفحة" })) +
+        grid2(F.text(C0 + ".butcher.t", "فقاعة الجزار: العنوان"), F.text(C0 + ".butcher.s", "فقاعة الجزار: النص"), F.text(C0 + ".chef.t", "فقاعة الشيف: العنوان"), F.text(C0 + ".chef.s", "فقاعة الشيف: النص")));
+  }
+
   function vSections() {
     return card("أقسام الصفحة الرئيسية", `<p class="muted small">رتّب الأقسام، أخفِ أو أظهر أي قسم، واختر خلفيته: داكنة أو فاتحة (ورق) لكسر الأسود. نصوص كل قسم في «نصوص الصفحات».</p>` +
       list("HOME", "الترتيب", p => `<div class="sec-row">${F.bool(p + ".on", esc(get(p + ".n")))}${F.select(p + ".tone", "الخلفية", [["dark", "داكنة"], ["light", "فاتحة (ورق الجزّار)"]])}</div>`, null, { id: "homeList" }).replace(/<button type="button" class="btn btn--ghost btn--sm" data-add="HOME"[^>]*>[\s\S]*?<\/button>/, "").replace(/<button type="button" class="icon-btn is-del" data-del="HOME"[^>]*>[\s\S]*?<\/button>/g, ""));
@@ -620,12 +645,12 @@
         <p class="muted small">بديل النشر اليدوي: نزّل الملف وضعه مكان <code>assets/js/content.js</code> في المشروع ثم شغّل <code>node build.js</code> ليُطبع داخل الصفحات.</p>`) +
       card("التراجع", `<div class="row-btns"><button type="button" class="btn btn--ghost" data-act="discard">تجاهل المسودة (الرجوع للمنشور)</button><button type="button" class="btn btn--ghost btn--danger-t" data-act="original">الرجوع لمحتوى الموقع الأصلي</button></div>`);
   }
-  const VIEWFN = { home: vHome, orders: vOrders, customers: vCustomers, analytics: vAnalytics, reports: vReports, discounts: vDiscounts, products: vProducts, inventory: vInventory, sections: vSections, herd: vHerd, services: vServices, advisor: vAdvisor, copy: vCopy, faq: vFaq, images: vImages, settings: vSettings, theme: vTheme, publish: vPublish };
+  const VIEWFN = { home: vHome, orders: vOrders, customers: vCustomers, analytics: vAnalytics, reports: vReports, discounts: vDiscounts, products: vProducts, inventory: vInventory, sections: vSections, herd: vHerd, services: vServices, advisor: vAdvisor, scene: vScene, copy: vCopy, faq: vFaq, images: vImages, settings: vSettings, theme: vTheme, publish: vPublish };
   /* القائمة الجانبية (بأسلوب Shopify): التجارة ثم المتجر الإلكتروني ثم الإعدادات */
   const NAV = [
     ["home", "الرئيسية", "home"], ["orders", "الطلبات", "receipt"], ["products", "المنتجات", "tag"], ["inventory", "المخزون", "box", 1], ["customers", "العملاء", "people"], ["analytics", "التحليلات", "chart"], ["reports", "التقارير", "doc", 1], ["discounts", "الخصومات", "percent"],
     ["-", "المتجر الإلكتروني", "store"],
-    ["sections", "أقسام الرئيسية", "grid"], ["copy", "نصوص الصفحات", "doc"], ["herd", "القطيع والمواشي", "map"], ["services", "التقطيع والخدمات", "knife"], ["advisor", "المستشار", "chat"], ["faq", "الأسئلة والمساعدة", "help"], ["images", "الصور", "image"], ["theme", "الهوية والألوان", "spark"],
+    ["sections", "أقسام الرئيسية", "grid"], ["copy", "نصوص الصفحات", "doc"], ["herd", "القطيع والمواشي", "map"], ["services", "التقطيع والخدمات", "knife"], ["advisor", "المستشار", "chat"], ["scene", "الملحمة والشخصيات", "user"], ["faq", "الأسئلة والمساعدة", "help"], ["images", "الصور", "image"], ["theme", "الهوية والألوان", "spark"],
     ["-", "", ""],
     ["settings", "الإعدادات", "gear"], ["publish", "النشر والنسخ", "share"]
   ];

@@ -11,7 +11,7 @@ module.exports = function (ctx) {
   const uses = Object.keys(D.USES);
   pages.push({
     name: "shop", file: "shop.html", tab: "shop", nav: "shop", mode: "root", appTitle: T.shop.title, scripts: ["shop", "scene"], trail: ["search"],
-    title: L("المتجر، قطعيات نعيمي وماعز وحاشي وعجل وبقر وجاموس · نُضْج", "Shop — lamb, goat, camel, veal, beef and buffalo cuts · NUDJ"),
+    title: L("المتجر، قطعيات نعيمي وماعز وحاشي وعجل وبقر وجاموس · نُضْج", "Shop · lamb, goat, camel, veal, beef and buffalo cuts · NUDJ"),
     desc: L("كل قطعيات نُضْج بالكيلو مع التقطيع المجاني، والذبائح الكاملة، وعدّة الشواء والبهارات.", "Every NUDJ cut by the kilo with free cutting, plus whole carcasses, BBQ kit and spices."),
     main: `<div class="wrap">
   ${h.crumbs([[T.shop.title]])}
@@ -33,7 +33,7 @@ module.exports = function (ctx) {
   /* ================= خريطة القطيع ================= */
   pages.push({
     name: "herd", file: "cuts.html", tab: "shop", nav: "herd", mode: "push", back: ["shop.html", T.shop.title], appTitle: T.herd.title,
-    title: L("القطيع، خريطة قطعيات النعيمي والماعز والحاشي والعجل والبقر والجاموس · نُضْج", "The Herd — cuts map for lamb, goat, camel, veal, beef and buffalo · NUDJ"),
+    title: L("القطيع، خريطة قطعيات النعيمي والماعز والحاشي والعجل والبقر والجاموس · نُضْج", "The Herd · cuts map for lamb, goat, camel, veal, beef and buffalo · NUDJ"),
     desc: L("خريطة القطعيات لكل ماشية: اضغط على أي رقم لتشوف القطعة وسعرها والتقطيع المتاح.", "A cuts map for every animal: tap any number to see the cut, its price and the cutting styles available."),
     main: `<div class="wrap">
   ${h.crumbs([[T.herd.title]])}
@@ -51,7 +51,7 @@ module.exports = function (ctx) {
     const from = kg.length ? Math.min.apply(null, kg.map(p => p.price)) : 0;
     pages.push({
       name: "animal", file: a.k + ".html", tab: "shop", nav: "herd", mode: "push", back: ["cuts.html", T.herd.title], appTitle: a.n, scripts: ["animal"], trail: ["share"],
-      title: L(`${a.n}، قطعيات ${a.n} وأسعارها بالكيلو · نُضْج`, `${a.n} — ${a.n.toLowerCase()} cuts and prices per kilo · NUDJ`),
+      title: L(`${a.n}، قطعيات ${a.n} وأسعارها بالكيلو · نُضْج`, `${a.n} · ${a.n.toLowerCase()} cuts and prices per kilo · NUDJ`),
       desc: L(`${a.note} ${kg.length} قطعيات ${a.n} من ${from} ر.س للكيلو، والتقطيع مجاني.`, `${a.note} ${kg.length} ${a.n.toLowerCase()} cuts from ${from} SAR per kilo, with free cutting.`),
       ogImage: kg[0] && kg[0].img,
       main: `<div class="wrap">

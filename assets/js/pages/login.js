@@ -17,7 +17,7 @@
   /* زر الرجوع يسمّي الشاشة التي جئت منها، مثل iOS */
   const TITLES = { "checkout.html": L("إتمام الطلب", "Checkout"), "advisor.html": L("المستشار", "Advisor"), "account.html": L("حسابي", "My account"), "cart.html": L("السلة", "Cart") };
   const back = $(".ab-back");
-  if (back) { const f = next.split("?")[0]; back.setAttribute("href", next); const sp = $("span", back); if (sp) sp.textContent = TITLES[f] || L("رجوع", "Back"); }
+  if (back) { const f = next.split("?")[0]; back.setAttribute("href", next); const sp = $("span", back); const tt = TITLES[f] || L("رجوع", "Back"); if (sp) sp.textContent = tt; back.setAttribute("aria-label", L("رجوع إلى ", "Back to ") + tt); }
 
   function stepPhone() {
     root.innerHTML = `<h1>${L("تسجيل الدخول", "Sign in")}</h1><p class="lead">${L("أدخل رقم جوالك ونرسل لك رمز تحقق. لا تحتاج كلمة مرور.", "Enter your mobile number and we'll send you a verification code. No password needed.")}</p>

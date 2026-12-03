@@ -509,7 +509,7 @@
   }
   const ADDRL = { "المنزل": "Home", "العمل": "Work", "أخرى": "Other" };
   const addrLabel = l => L(l, ADDRL[l] || l);
-  const addrLine = a => a ? L(`${a.district}، ${a.street}، مبنى ${a.building} — ${S.cityLabel(a.city)}`, `${a.district}, ${a.street}, Building ${a.building} — ${S.cityLabel(a.city)}`) : "";
+  const addrLine = a => a ? L(`${a.district}، ${a.street}، مبنى ${a.building}، ${S.cityLabel(a.city)}`, `${a.district}, ${a.street}, Building ${a.building}, ${S.cityLabel(a.city)}`) : "";
 
   /* زر يعرض حالة المعالجة ثم ينفّذ */
   function busy(btn, ms) {
@@ -524,7 +524,7 @@
     /* شريط «أنت تشاهد المسودة» للمدير فقط */
     if (window.NUDJ_CMS && window.NUDJ_CMS.preview && document.body.dataset.file !== "admin.html") {
       const b = document.createElement("div"); b.className = "preview-bar";
-      b.innerHTML = `<span>${U.icon("edit")}${L("تشاهد مسودة لوحة التحكم، غير منشورة", "You're viewing the dashboard draft — not published")}</span><a href="${D.R || ""}admin.html">${L("لوحة التحكم", "Dashboard")}</a><button type="button" data-stop-preview>${L("إيقاف المعاينة", "Stop preview")}</button>`;
+      b.innerHTML = `<span>${U.icon("edit")}${L("تشاهد مسودة لوحة التحكم، غير منشورة", "You're viewing the dashboard draft, not published")}</span><a href="${D.R || ""}admin.html">${L("لوحة التحكم", "Dashboard")}</a><button type="button" data-stop-preview>${L("إيقاف المعاينة", "Stop preview")}</button>`;
       document.body.appendChild(b);
       b.querySelector("[data-stop-preview]").addEventListener("click", () => { try { localStorage.removeItem("nudj_cms_preview"); } catch (e) { } location.reload(); });
     }

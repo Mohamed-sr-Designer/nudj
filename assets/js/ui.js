@@ -311,7 +311,7 @@
     return `<form class="buy-form" data-product="${p.id}" novalidate>
   ${parts.join("")}
   <div class="buy-sum" data-sum></div>
-  ${D.soldOut && D.soldOut(p) ? `<p class="buy-out">${icon("info")}${L("نفدت الكمية حالياً، تتوفر قريباً.", "Sold out for now — back soon.")}</p>` : ""}<div class="buy-row">${stepper}<button class="btn btn--ember btn--lg buy-submit" type="submit"${D.soldOut && D.soldOut(p) ? " disabled" : ""}>${icon("cart")}<span>${D.soldOut && D.soldOut(p) ? L("نفدت الكمية", "Sold out") : L("أضف للسلة", "Add to cart")}</span><b class="num" data-total></b></button></div>
+  ${D.soldOut && D.soldOut(p) ? `<p class="buy-out">${icon("info")}${L("نفدت الكمية حالياً، تتوفر قريباً.", "Sold out for now, back soon.")}</p>` : ""}<div class="buy-row">${stepper}<button class="btn btn--ember btn--lg buy-submit" type="submit"${D.soldOut && D.soldOut(p) ? " disabled" : ""}>${icon("cart")}<span>${D.soldOut && D.soldOut(p) ? L("نفدت الكمية", "Sold out") : L("أضف للسلة", "Add to cart")}</span><b class="num" data-total></b></button></div>
 </form>`;
   }
 
@@ -335,7 +335,7 @@
       fee: C.delivery.fee, freeOver: C.delivery.freeOver, cities: C.cities.join(L("، ", ", ")), windows: C.windows.map(w => w.l).join(L("، ", ", ")),
       phone: K.phone, whatsapp: K.whatsapp, email: K.email, cr: K.cr, vatNo: K.vatNo, city: K.city, hours: K.hours, address: K.address,
       skewer: D.SERVICES.skewer.p, vacuumKg: D.SERVICES.vacuum.p, vacuumCarcass: D.SERVICES.vacuum.carcass,
-      marinades: D.MARINADES.filter(m => m.p).map(m => `<b>${L("تتبيلة " + m.n, m.n + " marinade")}:</b> ${m.d} — ${m.p} ${C.currency}/${KG}`).join("<br>"),
+      marinades: D.MARINADES.filter(m => m.p).map(m => `<b>${L("تتبيلة " + m.n, m.n + " marinade")}:</b> ${m.d} · ${m.p} ${C.currency}/${KG}`).join("<br>"),
       styles: D.STYLES.map(x => `<b>${x.n}:</b> ${x.d}`).join("<br>"),
       cutsCount: D.live().filter(p => p.sold === "kg").length, carcassCount: D.carcasses().length
     };

@@ -90,7 +90,7 @@ module.exports = function (ctx) {
     features: n => {
       const F = T.features, it = F.items || [], R = D.R;
       const media = [
-        `<span class="feat__mark">${U.mark()}</span><span class="feat__bub"><i class="live"></i>${L("كم شخص عندك؟", "How many guests?")}</span>`,
+        `<span class="feat__mark">${U.mark()}</span><span class="feat__bub"><i class="live"></i>${esc(F.bubble || "")}</span>`,
         `<img class="feat__ch" src="${R}assets/img/site/butcher-pose.webp" alt="" decoding="async" loading="lazy"><img class="feat__ch" src="${R}assets/img/site/chef-pose.webp" alt="" decoding="async" loading="lazy">`,
         `<img class="feat__herd" src="${R}assets/img/herd/lamb.png" alt="" decoding="async" loading="lazy"><span class="feat__pin" style="--x:30%;--y:38%">1</span><span class="feat__pin" style="--x:56%;--y:30%">2</span><span class="feat__pin" style="--x:72%;--y:52%">3</span>`,
         `<span class="feat__cuts">${["kabsa", "cubes", "slices", "steaks", "mince", "kebab"].filter(k => D.PREPS[k]).map((k, j) => `<i style="--j:${j}">${esc(D.PREPS[k].n)}</i>`).join("")}</span><span class="feat__free">${L("0 ر.س", "SAR 0")}</span>`
@@ -149,7 +149,7 @@ module.exports = function (ctx) {
   <div class="carcass-cta__media">${U.slot("occ-carcass", "carcass-cta__img", "")}</div>
   <div class="carcass-cta__b">
     <div class="sec-head">${U.kicker(num(n), esc(T.carcass.kicker))}<h2 id="carH">${esc(T.carcass.title)}</h2><p>${tpl(T.carcass.sub)}</p></div>
-    <div class="sizes">${D.carcasses().filter(p => /whole|half/.test(p.id)).map(p => `<a class="size" href="${U.url.product(p.id)}"><span>${esc(p.name)}</span><b class="num"><bdi dir="ltr">${U.money(p.sizes[0].p)}–${U.money(p.sizes[p.sizes.length - 1].p)}</bdi></b><small><bdi dir="ltr">${p.sizes[0].kg}–${p.sizes[p.sizes.length - 1].kg}</bdi> ${KG}</small></a>`).join("")}</div>
+    <div class="sizes">${D.carcasses().filter(p => /whole|half/.test(p.id)).map(p => `<a class="size" href="${U.url.product(p.id)}"><span>${esc(p.name)}</span><b class="num"><bdi dir="ltr">${U.money(p.sizes[0].p)} - ${U.money(p.sizes[p.sizes.length - 1].p)}</bdi></b><small><bdi dir="ltr">${p.sizes[0].kg} - ${p.sizes[p.sizes.length - 1].kg}</bdi> ${KG}</small></a>`).join("")}</div>
     <div class="row-btns"><button type="button" class="btn btn--ember" data-advisor="carcass">${esc(T.carcass.btn1)}</button><a class="btn btn--line" href="shop.html?a=carcass">${esc(T.carcass.btn2)}</a></div>
   </div>
 </section>`,

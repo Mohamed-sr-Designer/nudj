@@ -15,13 +15,16 @@ window.NUDJ_CMP = (function () {
 
   const img = (p, talk) => R + "assets/img/site/" + p + "-pose" + (talk ? "-talk" : "") + ".webp";
   const ch = p => `<figure class="cmp__ch cmp__ch--${p}${p === who ? " is-on" : ""}" data-ch="${p}" aria-hidden="true"><img src="${img(p)}" alt="" decoding="async"><img class="o" src="${img(p, 1)}" alt="" decoding="async"></figure>`;
+  /* النصوص والتوقيت من لوحة التحكم ← «الملحمة والشخصيات» (D.COMPANION) */
+  const CF = D.COMPANION || {};
   const HINT = {
-    butcher: [L("محتار وش تطلب؟", "Not sure what to order?"), L("قل لي المناسبة وكم شخص، وأحسبها لك بالجرام.", "Tell me the occasion and headcount. I'll work it out to the gram.")],
-    chef: [L("نكمّل التقطيع والإضافات؟", "Shall we finish the cutting and extras?"), L("الشيف بانتظارك.", "The chef is waiting for you.")]
+    butcher: [(CF.butcher || {}).t || "", (CF.butcher || {}).s || ""],
+    chef: [(CF.chef || {}).t || "", (CF.chef || {}).s || ""]
   };
 
   function ok() { return !!el; }
-  function save() { try { sessionStorage.setItem(KEY, state); } catch (e) { } }
+  /* صفحة المستشار تفتحه إجبارياً: لا نحفظ هالحالة عشان ما يطلع مفتوح فوق الصفحات الثانية */
+  function save() { if (document.body.classList.contains("page-advisor")) return; try { sessionStorage.setItem(KEY, state); } catch (e) { } }
   function set(s) {
     state = s; el.dataset.state = s; save();
     document.documentElement.classList.toggle("cmp-open", s === "open");
@@ -31,7 +34,7 @@ window.NUDJ_CMP = (function () {
   function hint() {
     const h = el.querySelector(".cmp__hint"); if (!h) return;
     const t = HINT[who];
-    h.innerHTML = `<b>${t[0]}</b><small>${t[1]}</small>`;
+    h.innerHTML = `<b>${U.esc(t[0])}</b>${t[1] ? `<small>${U.esc(t[1])}</small>` : ""}`; h.hidden = !t[0] && !t[1];
   }
   function mountAdvisor() {
     if (view || !window.NUDJ_ADVISOR) return;
@@ -55,12 +58,13 @@ window.NUDJ_CMP = (function () {
   /* لو العميل وقف عن التفاعل: تلويحة صغيرة مرة واحدة */
   function idle() {
     clearTimeout(idleT);
-    idleT = setTimeout(() => { if (state !== "mini") el.classList.add("is-nudge"); setTimeout(() => el && el.classList.remove("is-nudge"), 1800); }, 20000);
+    if (CF.nudge === false) return;
+    idleT = setTimeout(() => { if (state !== "mini") el.classList.add("is-nudge"); setTimeout(() => el && el.classList.remove("is-nudge"), 1800); }, (+CF.nudgeAfter > 0 ? +CF.nudgeAfter : 20) * 1000);
   }
 
   function init() {
     const page = (location.pathname.split("/").pop() || "index.html");
-    if (el || OFF[file] || OFF[page] || /cart|checkout/.test(document.body.className) || document.querySelector("[data-no-fab]")) return;
+    if (el || CF.on === false || OFF[file] || OFF[page] || /cart|checkout/.test(document.body.className) || document.querySelector("[data-no-fab]")) return;
     el = document.createElement("div");
     el.className = "cmp"; el.dataset.who = who;
     el.innerHTML = `<div class="cmp__panel" role="dialog" aria-label="${L("مستشار نُضْج: الجزار والشيف", "NUDJ advisor: the butcher and the chef")}"></div>
@@ -70,7 +74,7 @@ window.NUDJ_CMP = (function () {
     document.body.appendChild(el);
     let s0 = "peek"; try { s0 = sessionStorage.getItem(KEY) || "peek"; } catch (e) { }
     if (document.body.classList.contains("page-advisor")) s0 = "open";
-    if (s0 === "open" && !document.body.classList.contains("page-advisor") && window.innerWidth < 760) s0 = "peek";
+    if (s0 === "open" && !document.body.classList.contains("page-advisor") && window.innerWidth < 760 && !CF.openOnMobile) s0 = "peek";
     el.dataset.state = "enter";
     setTimeout(() => set(s0), 450);
     el.addEventListener("click", e => {

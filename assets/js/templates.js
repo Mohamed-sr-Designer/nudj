@@ -256,7 +256,7 @@ module.exports = function (ctx) {
     features: n => {
       const F = T.features, it = F.items || [], R = D.R;
       const media = [
-        `<span class="feat__mark">${U.mark()}</span><span class="feat__bub"><i class="live"></i>${L("كم شخص عندك؟", "How many guests?")}</span>`,
+        `<span class="feat__mark">${U.mark()}</span><span class="feat__bub"><i class="live"></i>${esc(F.bubble || "")}</span>`,
         `<img class="feat__ch" src="${R}assets/img/site/butcher-pose.webp" alt="" decoding="async" loading="lazy"><img class="feat__ch" src="${R}assets/img/site/chef-pose.webp" alt="" decoding="async" loading="lazy">`,
         `<img class="feat__herd" src="${R}assets/img/herd/lamb.png" alt="" decoding="async" loading="lazy"><span class="feat__pin" style="--x:30%;--y:38%">1</span><span class="feat__pin" style="--x:56%;--y:30%">2</span><span class="feat__pin" style="--x:72%;--y:52%">3</span>`,
         `<span class="feat__cuts">${["kabsa", "cubes", "slices", "steaks", "mince", "kebab"].filter(k => D.PREPS[k]).map((k, j) => `<i style="--j:${j}">${esc(D.PREPS[k].n)}</i>`).join("")}</span><span class="feat__free">${L("0 ر.س", "SAR 0")}</span>`
@@ -315,7 +315,7 @@ module.exports = function (ctx) {
   <div class="carcass-cta__media">${U.slot("occ-carcass", "carcass-cta__img", "")}</div>
   <div class="carcass-cta__b">
     <div class="sec-head">${U.kicker(num(n), esc(T.carcass.kicker))}<h2 id="carH">${esc(T.carcass.title)}</h2><p>${tpl(T.carcass.sub)}</p></div>
-    <div class="sizes">${D.carcasses().filter(p => /whole|half/.test(p.id)).map(p => `<a class="size" href="${U.url.product(p.id)}"><span>${esc(p.name)}</span><b class="num"><bdi dir="ltr">${U.money(p.sizes[0].p)}–${U.money(p.sizes[p.sizes.length - 1].p)}</bdi></b><small><bdi dir="ltr">${p.sizes[0].kg}–${p.sizes[p.sizes.length - 1].kg}</bdi> ${KG}</small></a>`).join("")}</div>
+    <div class="sizes">${D.carcasses().filter(p => /whole|half/.test(p.id)).map(p => `<a class="size" href="${U.url.product(p.id)}"><span>${esc(p.name)}</span><b class="num"><bdi dir="ltr">${U.money(p.sizes[0].p)} - ${U.money(p.sizes[p.sizes.length - 1].p)}</bdi></b><small><bdi dir="ltr">${p.sizes[0].kg} - ${p.sizes[p.sizes.length - 1].kg}</bdi> ${KG}</small></a>`).join("")}</div>
     <div class="row-btns"><button type="button" class="btn btn--ember" data-advisor="carcass">${esc(T.carcass.btn1)}</button><a class="btn btn--line" href="shop.html?a=carcass">${esc(T.carcass.btn2)}</a></div>
   </div>
 </section>`,
@@ -357,7 +357,7 @@ module.exports = function (ctx) {
   const uses = Object.keys(D.USES);
   pages.push({
     name: "shop", file: "shop.html", tab: "shop", nav: "shop", mode: "root", appTitle: T.shop.title, scripts: ["shop", "scene"], trail: ["search"],
-    title: L("المتجر، قطعيات نعيمي وماعز وحاشي وعجل وبقر وجاموس · نُضْج", "Shop — lamb, goat, camel, veal, beef and buffalo cuts · NUDJ"),
+    title: L("المتجر، قطعيات نعيمي وماعز وحاشي وعجل وبقر وجاموس · نُضْج", "Shop · lamb, goat, camel, veal, beef and buffalo cuts · NUDJ"),
     desc: L("كل قطعيات نُضْج بالكيلو مع التقطيع المجاني، والذبائح الكاملة، وعدّة الشواء والبهارات.", "Every NUDJ cut by the kilo with free cutting, plus whole carcasses, BBQ kit and spices."),
     main: `<div class="wrap">
   ${h.crumbs([[T.shop.title]])}
@@ -379,7 +379,7 @@ module.exports = function (ctx) {
   /* ================= خريطة القطيع ================= */
   pages.push({
     name: "herd", file: "cuts.html", tab: "shop", nav: "herd", mode: "push", back: ["shop.html", T.shop.title], appTitle: T.herd.title,
-    title: L("القطيع، خريطة قطعيات النعيمي والماعز والحاشي والعجل والبقر والجاموس · نُضْج", "The Herd — cuts map for lamb, goat, camel, veal, beef and buffalo · NUDJ"),
+    title: L("القطيع، خريطة قطعيات النعيمي والماعز والحاشي والعجل والبقر والجاموس · نُضْج", "The Herd · cuts map for lamb, goat, camel, veal, beef and buffalo · NUDJ"),
     desc: L("خريطة القطعيات لكل ماشية: اضغط على أي رقم لتشوف القطعة وسعرها والتقطيع المتاح.", "A cuts map for every animal: tap any number to see the cut, its price and the cutting styles available."),
     main: `<div class="wrap">
   ${h.crumbs([[T.herd.title]])}
@@ -397,7 +397,7 @@ module.exports = function (ctx) {
     const from = kg.length ? Math.min.apply(null, kg.map(p => p.price)) : 0;
     pages.push({
       name: "animal", file: a.k + ".html", tab: "shop", nav: "herd", mode: "push", back: ["cuts.html", T.herd.title], appTitle: a.n, scripts: ["animal"], trail: ["share"],
-      title: L(`${a.n}، قطعيات ${a.n} وأسعارها بالكيلو · نُضْج`, `${a.n} — ${a.n.toLowerCase()} cuts and prices per kilo · NUDJ`),
+      title: L(`${a.n}، قطعيات ${a.n} وأسعارها بالكيلو · نُضْج`, `${a.n} · ${a.n.toLowerCase()} cuts and prices per kilo · NUDJ`),
       desc: L(`${a.note} ${kg.length} قطعيات ${a.n} من ${from} ر.س للكيلو، والتقطيع مجاني.`, `${a.note} ${kg.length} ${a.n.toLowerCase()} cuts from ${from} SAR per kilo, with free cutting.`),
       ogImage: kg[0] && kg[0].img,
       main: `<div class="wrap">
@@ -458,9 +458,9 @@ module.exports = function (ctx) {
       name: "product", file: p.id + ".html", tab: "shop", nav: isExtra ? "extras" : p.sold === "carcass" ? "carcass" : "herd", mode: "push", back, appTitle: p.name,
       scripts: ["product"], trail: ["wish:" + p.id, "share"], data: { product: p.id },
       ogImage: p.img, ogType: "product",
-      title: `${p.name} — ${p.sold === "carcass" ? L("من ", "from ") + U.money(price) + " " + CUR : U.money(price) + " " + CUR + " " + unit}${L(" · نُضْج", " · NUDJ")}`,
+      title: `${p.name} · ${p.sold === "carcass" ? L("من ", "from ") + U.money(price) + " " + CUR : U.money(price) + " " + CUR + " " + unit}${L(" · نُضْج", " · NUDJ")}`,
       desc: `${p.name}: ${p.short}. ${p.info}`.slice(0, 300),
-      actionbar: `<div class="action-bar__p"><small>${p.sold === "kg" ? `<span id="abKg">1</span> ${KG}` : L("الإجمالي", "Total")}</small><b id="abTotal" class="num">—</b></div><button class="btn btn--ember" type="button" id="abAdd">${icon("cart")}${L("أضف للسلة", "Add to cart")}</button>`,
+      actionbar: `<div class="action-bar__p"><small>${p.sold === "kg" ? `<span id="abKg">1</span> ${KG}` : L("الإجمالي", "Total")}</small><b id="abTotal" class="num"></b></div><button class="btn btn--ember" type="button" id="abAdd">${icon("cart")}${L("أضف للسلة", "Add to cart")}</button>`,
       jsonld: [{ "@context": "https://schema.org", "@type": "Product", name: p.name, sku: p.code, description: p.info, image: imgs.map(i => C.base + String(i).replace(/^(\.\.\/)+/, "")), brand: { "@type": "Brand", name: L("نُضْج", "NUDJ") }, offers: offer }],
       main: `<div class="wrap">
   ${h.crumbs(isExtra ? [[D.COPY.shop.title, "shop.html"], [D.COPY.nav.extras, "shop.html?a=extra"], [p.name]] : [[D.COPY.herd.title, "cuts.html"], [a.n, a.k + ".html"], [p.name]])}
@@ -499,7 +499,7 @@ module.exports = function (ctx) {
   const { D, U, C } = ctx;
   const { icon, esc, tpl, h, L } = U;
   const T = D.COPY.advisorPage;
-  const SITE = L(" · نُضْج", " · NUDJ"), KG = L("كجم", "kg"), GP = L("جم للشخص — ", "g per person — ");
+  const SITE = L(" · نُضْج", " · NUDJ"), KG = L("كجم", "kg"), GP = L("جم للشخص، ", "g per person, ");
   const loading = `<div class="loading" aria-hidden="true"><i></i><i></i><i></i></div>`;
   const noscript = `<noscript><p class="card" style="margin:20px 0">${L("هذه الصفحة تحتاج تفعيل JavaScript في المتصفح.", "This page needs JavaScript enabled in your browser.")}</p></noscript>`;
   const G = D.ADVISOR.grams;
@@ -507,8 +507,8 @@ module.exports = function (ctx) {
   return [
     {
       name: "advisor", file: "advisor.html", tab: "advisor", nav: "advisor", mode: "root", appTitle: L("مستشار نُضْج", "NUDJ Advisor"), scripts: ["advisor-page"], footer: false,
-      title: L("مستشار نُضْج، احسب لحم مناسبتك بالجرام", "NUDJ Advisor — work out the meat for your occasion, to the gram"),
-      desc: L("مستشار تفاعلي يسألك عن مناسبتك وعددكم ويحسب لك القطعيات بالجرام، التقطيع، التتبيلة، الفحم والبهارات، ثم تطلب الخطة كاملة.", "An interactive advisor that asks about your occasion and headcount, then works out the cuts to the gram, plus cutting, marinade, charcoal and spices — and you order the whole plan."),
+      title: L("مستشار نُضْج، احسب لحم مناسبتك بالجرام", "NUDJ Advisor · work out the meat for your occasion, to the gram"),
+      desc: L("مستشار تفاعلي يسألك عن مناسبتك وعددكم ويحسب لك القطعيات بالجرام، التقطيع، التتبيلة، الفحم والبهارات، ثم تطلب الخطة كاملة.", "An interactive advisor that asks about your occasion and headcount, then works out the cuts to the gram, plus cutting, marinade, charcoal and spices, and you order the whole plan."),
       main: `<div class="adv-page">
   <aside class="adv-side">
     <div class="adv-side__b">
@@ -527,12 +527,12 @@ module.exports = function (ctx) {
       <div id="advPlans"></div>
     </div>
   </aside>
-  <div class="adv-main adv-main--cmp"><p class="adv-main__note">${L("الجزار والشيف معك في ركن الشاشة 👇، اختر مناسبتك أو اكتبها بكلامك.", "The butcher and the chef are with you in the corner of the screen 👇 — pick your occasion or type it in your own words.")}</p></div>
+  <div class="adv-main adv-main--cmp"><p class="adv-main__note">${L("الجزار والشيف معك في ركن الشاشة 👇، اختر مناسبتك أو اكتبها بكلامك.", "The butcher and the chef are with you in the corner of the screen 👇, pick your occasion or type it in your own words.")}</p></div>
 </div>${noscript}`
     },
     {
       name: "cart", file: "cart.html", tab: "cart", mode: "root", appTitle: L("السلة", "Cart"), scripts: ["cart"], noindex: true,
-      actionbar: `<div class="action-bar__p"><small>${L("الإجمالي", "Total")}</small><b id="abTotal" class="num">—</b></div><a class="btn btn--ember" href="checkout.html" id="abGo">${L("إتمام الطلب", "Checkout")}</a>`,
+      actionbar: `<div class="action-bar__p"><small>${L("الإجمالي", "Total")}</small><b id="abTotal" class="num"></b></div><a class="btn btn--ember" href="checkout.html" id="abGo">${L("إتمام الطلب", "Checkout")}</a>`,
       title: L("السلة", "Cart") + SITE, desc: L("سلة مشترياتك في نُضْج.", "Your NUDJ shopping cart."),
       main: `<div class="wrap">
   ${h.crumbs([[L("السلة", "Cart")]])}
@@ -542,7 +542,7 @@ module.exports = function (ctx) {
     },
     {
       name: "checkout", file: "checkout.html", tab: "cart", mode: "push", back: ["cart.html", L("السلة", "Cart")], appTitle: L("إتمام الطلب", "Checkout"), tabbar: false, scripts: ["checkout"], noindex: true,
-      actionbar: `<div class="action-bar__p"><small>${L("الإجمالي", "Total")}</small><b id="abTotal" class="num">—</b></div><button class="btn btn--ember" type="button" id="abPlace">${L("تأكيد الطلب", "Place order")}</button>`,
+      actionbar: `<div class="action-bar__p"><small>${L("الإجمالي", "Total")}</small><b id="abTotal" class="num"></b></div><button class="btn btn--ember" type="button" id="abPlace">${L("تأكيد الطلب", "Place order")}</button>`,
       title: L("إتمام الطلب", "Checkout") + SITE, desc: L("أكمل طلبك: عنوان التوصيل، الموعد، وطريقة الدفع.", "Complete your order: delivery address, time and payment method."),
       main: `<div class="wrap">
   ${h.crumbs([[L("السلة", "Cart"), "cart.html"], [L("إتمام الطلب", "Checkout")]])}
@@ -604,7 +604,7 @@ module.exports = function (ctx) {
   const { D, U, C } = ctx;
   const { icon, esc, tpl, h, L } = U;
   const T = D.COPY, K = C.contact;
-  const draft = C.demo ? `<p class="demo-banner">${icon("info")}${L("نموذج مبدئي، راجع النص مع مستشار قانوني وعدّل ما بين [الأقواس] قبل الإطلاق.", "Draft template — review this text with a legal adviser and replace everything in [brackets] before launch.")}</p>` : "";
+  const draft = C.demo ? `<p class="demo-banner">${icon("info")}${L("نموذج مبدئي، راجع النص مع مستشار قانوني وعدّل ما بين [الأقواس] قبل الإطلاق.", "Draft template، review this text with a legal adviser and replace everything in [brackets] before launch.")}</p>` : "";
   const push = (name, file, title, appTitle, desc, main, extra) => Object.assign({
     name, file, tab: "account", mode: "push", back: ["account.html", L("حسابي", "My account")], appTitle, title: title + L(" · نُضْج", " · NUDJ"), desc, main, tone: "light"
   }, extra || {});

@@ -8,7 +8,7 @@
   "use strict";
   const D = root.NUDJ; if (!D) return;
   const ARR = ["ANIMALS", "MARINADES", "STYLES", "PRODUCTS", "FAQ", "FAQ_en", "HOME", "HELP", "ORDER_STEPS"];
-  const OBJ = ["CONFIG", "IMAGES", "PREPS", "SERVICES", "USES", "ADVISOR", "COPY", "THEME", "ZONES"];
+  const OBJ = ["CONFIG", "IMAGES", "PREPS", "SERVICES", "USES", "ADVISOR", "COPY", "THEME", "ZONES", "SCENE", "COMPANION"];
   const KEYS = ARR.concat(OBJ);
   const clone = o => JSON.parse(JSON.stringify(o));
   /* الاستبدال داخل نفس المرجع: دوال data.js (byId، animal…) تحتفظ بمرجع المصفوفات الأصلية */

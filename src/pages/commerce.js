@@ -3,7 +3,7 @@ module.exports = function (ctx) {
   const { D, U, C } = ctx;
   const { icon, esc, tpl, h, L } = U;
   const T = D.COPY.advisorPage;
-  const SITE = L(" · نُضْج", " · NUDJ"), KG = L("كجم", "kg"), GP = L("جم للشخص — ", "g per person — ");
+  const SITE = L(" · نُضْج", " · NUDJ"), KG = L("كجم", "kg"), GP = L("جم للشخص، ", "g per person, ");
   const loading = `<div class="loading" aria-hidden="true"><i></i><i></i><i></i></div>`;
   const noscript = `<noscript><p class="card" style="margin:20px 0">${L("هذه الصفحة تحتاج تفعيل JavaScript في المتصفح.", "This page needs JavaScript enabled in your browser.")}</p></noscript>`;
   const G = D.ADVISOR.grams;
@@ -11,8 +11,8 @@ module.exports = function (ctx) {
   return [
     {
       name: "advisor", file: "advisor.html", tab: "advisor", nav: "advisor", mode: "root", appTitle: L("مستشار نُضْج", "NUDJ Advisor"), scripts: ["advisor-page"], footer: false,
-      title: L("مستشار نُضْج، احسب لحم مناسبتك بالجرام", "NUDJ Advisor — work out the meat for your occasion, to the gram"),
-      desc: L("مستشار تفاعلي يسألك عن مناسبتك وعددكم ويحسب لك القطعيات بالجرام، التقطيع، التتبيلة، الفحم والبهارات، ثم تطلب الخطة كاملة.", "An interactive advisor that asks about your occasion and headcount, then works out the cuts to the gram, plus cutting, marinade, charcoal and spices — and you order the whole plan."),
+      title: L("مستشار نُضْج، احسب لحم مناسبتك بالجرام", "NUDJ Advisor · work out the meat for your occasion, to the gram"),
+      desc: L("مستشار تفاعلي يسألك عن مناسبتك وعددكم ويحسب لك القطعيات بالجرام، التقطيع، التتبيلة، الفحم والبهارات، ثم تطلب الخطة كاملة.", "An interactive advisor that asks about your occasion and headcount, then works out the cuts to the gram, plus cutting, marinade, charcoal and spices, and you order the whole plan."),
       main: `<div class="adv-page">
   <aside class="adv-side">
     <div class="adv-side__b">
@@ -31,12 +31,12 @@ module.exports = function (ctx) {
       <div id="advPlans"></div>
     </div>
   </aside>
-  <div class="adv-main adv-main--cmp"><p class="adv-main__note">${L("الجزار والشيف معك في ركن الشاشة 👇، اختر مناسبتك أو اكتبها بكلامك.", "The butcher and the chef are with you in the corner of the screen 👇 — pick your occasion or type it in your own words.")}</p></div>
+  <div class="adv-main adv-main--cmp"><p class="adv-main__note">${L("الجزار والشيف معك في ركن الشاشة 👇، اختر مناسبتك أو اكتبها بكلامك.", "The butcher and the chef are with you in the corner of the screen 👇, pick your occasion or type it in your own words.")}</p></div>
 </div>${noscript}`
     },
     {
       name: "cart", file: "cart.html", tab: "cart", mode: "root", appTitle: L("السلة", "Cart"), scripts: ["cart"], noindex: true,
-      actionbar: `<div class="action-bar__p"><small>${L("الإجمالي", "Total")}</small><b id="abTotal" class="num">—</b></div><a class="btn btn--ember" href="checkout.html" id="abGo">${L("إتمام الطلب", "Checkout")}</a>`,
+      actionbar: `<div class="action-bar__p"><small>${L("الإجمالي", "Total")}</small><b id="abTotal" class="num"></b></div><a class="btn btn--ember" href="checkout.html" id="abGo">${L("إتمام الطلب", "Checkout")}</a>`,
       title: L("السلة", "Cart") + SITE, desc: L("سلة مشترياتك في نُضْج.", "Your NUDJ shopping cart."),
       main: `<div class="wrap">
   ${h.crumbs([[L("السلة", "Cart")]])}
@@ -46,7 +46,7 @@ module.exports = function (ctx) {
     },
     {
       name: "checkout", file: "checkout.html", tab: "cart", mode: "push", back: ["cart.html", L("السلة", "Cart")], appTitle: L("إتمام الطلب", "Checkout"), tabbar: false, scripts: ["checkout"], noindex: true,
-      actionbar: `<div class="action-bar__p"><small>${L("الإجمالي", "Total")}</small><b id="abTotal" class="num">—</b></div><button class="btn btn--ember" type="button" id="abPlace">${L("تأكيد الطلب", "Place order")}</button>`,
+      actionbar: `<div class="action-bar__p"><small>${L("الإجمالي", "Total")}</small><b id="abTotal" class="num"></b></div><button class="btn btn--ember" type="button" id="abPlace">${L("تأكيد الطلب", "Place order")}</button>`,
       title: L("إتمام الطلب", "Checkout") + SITE, desc: L("أكمل طلبك: عنوان التوصيل، الموعد، وطريقة الدفع.", "Complete your order: delivery address, time and payment method."),
       main: `<div class="wrap">
   ${h.crumbs([[L("السلة", "Cart"), "cart.html"], [L("إتمام الطلب", "Checkout")]])}

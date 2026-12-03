@@ -17,7 +17,7 @@
     /* الاسم من الإعدادات بلغة الصفحة، والمحفوظ مع الطلب احتياط */
     const payName = typeof o.payment === "string" ? o.payment : (o.payment && ((C.payments || []).find(x => x.k === o.payment.k) || {}).n) || (o.payment && o.payment.n) || "";
     const win = o.slot ? (C.windows || []).find(w => w.h === o.slot.h) : null;
-    const slotTxt = o.slot ? (o.slot.date ? U.fmtDate(o.slot.date, { weekday: "long", day: "numeric", month: "long", year: undefined }) : o.slot.dateLabel) + " · " + (win ? win.l : o.slot.time) : "—";
+    const slotTxt = o.slot ? (o.slot.date ? U.fmtDate(o.slot.date, { weekday: "long", day: "numeric", month: "long", year: undefined }) : o.slot.dateLabel) + " · " + (win ? win.l : o.slot.time) : L("غير محدد", "Not set");
     const lines = o.items.map(it => U.lineForReceipt(Object.assign({}, it, { base: it.base, adds: it.adds }))).filter(Boolean);
     const rc = U.receipt({
       cls: "receipt--order" + (isNew ? " is-printing" : "") + (cancelled ? " is-void" : ""),
@@ -37,7 +37,7 @@
       save: cancelled ? "" : U.saveNote(o.items),
       code: o.id,
       stamp: cancelled ? L("ملغي", "Void") : cod ? L("الدفع عند الاستلام", "Cash on delivery") : L("مدفوع", "Paid"),
-      foot: L("شكراً لك، نقطّعها لك على طبختك.", "Thank you — we cut it for your dish.")
+      foot: L("شكراً لك، نقطّعها لك على طبختك.", "Thank you, we cut it for your dish.")
     });
     const cur = cancelled ? -1 : Math.max(0, STEPS.findIndex(s => s.k === o.status));
     const when = k => { const e = (o.log || []).filter(x => x.s === k).pop(); return e ? U.fmtTime(e.t) : k === "placed" ? U.fmtTime(o.date) : ""; };

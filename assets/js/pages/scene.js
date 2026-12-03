@@ -1,7 +1,7 @@
 /* =========================================================
    نُضْج: جولة في الملحمة (صفحة المتجر)
    غرفتان على مسار واحد:
-   1) الحيطة والثلاجة: القطع معلّقة على خطّافات وفي ثلاجة العرض، والشيف واقف
+   1) الثلاجة: القطع معلّقة على خطّافات وفي ثلاجة العرض، والشيف واقف
       يعلّق على ما تمرّ عليه، ولو تأخرت يرمي نكتة أو اقتراح.
    2) خشبة التقطيع: الجزار يستلم القطعة، تختار التقطيع والوزن والتتبيل،
       يقطّعها ويلفّها بورق الجزّار وتنزل في السلة.
@@ -11,81 +11,21 @@
   const host = document.getElementById("scene");
   const D = window.NUDJ, U = window.NUDJ_UI, S = window.NUDJ_STORE, A = window.NUDJ_APP;
   if (!host || !D || !U || !S) return;
+  if (D.SCENE && D.SCENE.on === false) { host.hidden = true; host.innerHTML = ""; return; }
   const L = D.L || (a => a), R = D.R || "", esc = U.esc;
   const EN = D.lang === "en";
   const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const rnd = a => a[Math.floor(Math.random() * a.length)];
+  const rnd = a => a && a.length ? a[Math.floor(Math.random() * a.length)] : "";
   const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k] != null ? o[k] : "");
 
   const animals = D.activeAnimals().filter(a => D.cutsOf(a.k).some(p => p.sold !== "piece"));
   if (!animals.length) return;
   const st = { a: animals[0].k, room: "wall", p: null, o: {}, busy: false, idleN: 0 };
 
-  /* ---------------- الكلام ---------------- */
-  const LINES = {
-    hello: [
-      L("حيّاك! خذ راحتك وتفرّج، وأي قطعة تشدّك أشرح لك عنها.", "Welcome in! Take your time, and I'll tell you about anything that catches your eye."),
-      L("هلا والله. اللي على الحيطة بالعظم، واللي في الثلاجة جاهز للتقطيع.", "Hey there. Bone-in on the wall, the rest is chilling in the case.")
-    ],
-    jokes: [
-      L("خذ راحتك، اللحم ما راح يطير. بس الريش عليها طلب اليوم.", "No rush, the meat isn't going anywhere. The rack is popular today though."),
-      L("محتار بين قطعتين؟ خذ الثنتين. أمزح… يمكن.", "Torn between two cuts? Take both. Kidding… mostly."),
-      L("الشيف يقول إنه جاهز، وأنا أقول لا تستعجل. الطبخة الزينة تبدأ من اختيار زين.", "The chef says he's ready. I say take your time, a good meal starts with a good pick."),
-      L("افتح الثلاجة وقلّب براحتك، اسحب يمين ويسار. محد يحاسبك على الفرجة.", "Open the case and browse, swipe left and right. Looking is free."),
-      L("اللي يطبخ الموزة على عجل، يأكلها على مهل.", "Rush a shank and you'll be chewing all night."),
-      L("الستيك يرتاح خمس دقايق قبل التقطيع. مثلك الحين وأنت تختار.", "A steak rests five minutes before slicing. Just like you, browsing right now."),
-      L("السؤال اللي يحيّر الكل: كم كيلو للشخص؟ تقريباً ثلث كيلو في المشاوي، والباقي على حسب الشهية.", "The big question: how much per person? About a third of a kilo for a BBQ. The rest depends on appetite."),
-      L("التندرلوين أطرى قطعة في الذبيحة… وأغلاها. الطراوة لها ثمن.", "Tenderloin: the most tender cut… and the priciest. Tenderness has a price."),
-      L("الرقبة أرخص قطعة وأغنى مرق. سرّ يعرفه أهل الطبخ، لا تعلّم أحد.", "Neck is the cheapest cut and makes the richest broth. Kitchen secret, keep it between us.")
-    ],
-    sugg: [
-      L("جرّب {name}: {short}.", "Try the {name}: {short}."),
-      L("لو ناوي على {use}، {name} اختيار ما يخيّب.", "Cooking {use}? The {name} won't let you down."),
-      L("شايف {name}؟ {short}. وسعرها {price}.", "See the {name}? {short}. {price}.")
-    ],
-    hover: [
-      L("{name}: {short}.", "{name}: {short}."),
-      L("{name}… {short}. تنفع لـ {uses}.", "{name}… {short}. Good for {uses}.")
-    ],
-    pickChef: [
-      L("كفو! الشيف يكمّل معك التقطيع والتتبيل.", "Great pick! The chef will sort out the cut and marinade with you."),
-      L("ذوقك حلو! تعال للشيف، يجهّزها لك على كيف طبختك.", "Good taste! Head to the chef, he'll prep it for your dish.")
-    ],
-    butcherHi: [
-      L("{name}؟ اختيار موفّق. كيف تبي أجهّزها لك؟", "{name}? Great choice. How should I prep it?"),
-      L("وريني… {name}! علّمني وش التقطيع والوزن، وأبشر.", "Let me see… {name}! Tell me the cut and weight and it's done.")
-    ],
-    prep: [
-      L("{prep}، تمام. {d}.", "{prep}, got it. {d}."),
-      L("أبشر، {prep}. {d}.", "Sure thing, {prep}. {d}.")
-    ],
-    kg: [
-      L("{kg} تكفي تقريباً {n}.", "{kg} feeds about {n}."),
-      L("{kg}؟ زين، هذي تكفي {n} تقريباً.", "{kg}? Nice, that's roughly {n}.")
-    ],
-    mar: [
-      L("تتبيلة {n}؟ ذوقك عالي.", "{n} marinade? You know what you're doing."),
-      L("{n}… هذي التتبيلة اللي أحبها شخصياً.", "{n}… my personal favourite.")
-    ],
-    marNone: [L("بدون تتبيل؟ تبي تتبّلها على كيفك. أحترم ذوقك.", "Plain? You like to be in control. Respect.")],
-    skew: [L("أسيّخها لك وتجيك جاهزة على الجمر.", "I'll skewer it so it goes straight on the coals.")],
-    size: [L("{l}، حوالي {kg} كجم بعد التجهيز.", "{l}, about {kg} kg after prep.")],
-    style: [L("{n}: {d}.", "{n}: {d}.")],
-    butcherIdle: [
-      L("السكين جاهزة، وأنا جاهز… باقي أنت.", "The knife's ready, I'm ready… just waiting on you."),
-      L("لا تشيل هم التقطيع، مجاني على أي شكل تبيه.", "Don't worry about the cutting, it's free, any style."),
-      L("خذ وقتك، بس ترى القطعة تبي تروح البيت.", "Take your time, but this cut wants to go home.")
-    ],
-    chopping: [L("دقيقة… طق، طق، طق.", "One sec… chop, chop, chop.")],
-    done: [
-      L("جاهزة وملفوفة بورق الجزّار، ونزلت في سلتك.", "Done, wrapped in butcher paper and in your cart."),
-      L("تفضّل! صارت في السلة. تبي قطعة ثانية؟", "Here you go! It's in your cart. Fancy another cut?")
-    ],
-    back: [
-      L("هلا بك مرة ثانية. وش نختار هالمرة؟", "Back again? The wall's waiting. What's next?"),
-      L("زين، نكمّل؟ عندي لك اقتراح لو تبي.", "Nice. Shall we keep going? I've got ideas.")
-    ]
-  };
+  /* ---------------- الكلام: من لوحة التحكم ← «الملحمة والشخصيات» (D.SCENE) ---------------- */
+  const SC = D.SCENE || {};
+  const LINES = SC.lines || {};
+  const secs = (v, d) => (v = +v) > 0 ? v * 1000 : d;
 
   /* ---------------- المنتجات ---------------- */
   const pool = () => D.live(D.cutsOf(st.a)).filter(p => p.sold === "kg" || p.sold === "carcass");
@@ -106,22 +46,22 @@
 
   host.innerHTML = `
   <div class="sc-head">
-    <div><span class="kicker"><b>●</b> ${L("جولة في الملحمة", "Inside the butcher shop")}</span>
-      <h2>${L("اختر من الثلاجة، والشيف يجهّزها لك", "Pick from the case, the chef preps it for you")}</h2></div>
+    <div><span class="kicker"><b>●</b> ${esc(SC.kicker || "")}</span>
+      <h2>${esc(SC.title || "")}</h2></div>
     <div class="sc-head__r">
       <div class="chips-row chips-row--sm sc-animals" role="radiogroup" aria-label="${L("الماشية", "Animal")}">${animals.map((a, i) => `<button type="button" role="radio" aria-checked="${i === 0}" data-sc-a="${a.k}">${esc(a.n)}</button>`).join("")}</div>
-      <a class="seeall" href="#grid">${L("أو تصفّح القائمة", "Or browse the list")}</a>
+      ${SC.browse ? `<a class="seeall" href="#grid">${esc(SC.browse)}</a>` : ""}
     </div>
   </div>
   <div class="sc-stage tone-dark" data-room="wall">
     <div class="sc-track">
-      <section class="sc-room sc-room--wall" aria-label="${L("الحيطة وثلاجة العرض", "The wall and the display case")}">
+      <section class="sc-room sc-room--wall" aria-label="${L("ثلاجة العرض", "The display fridge")}">
         <div class="sc-lights" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="sc-wall"><div class="sc-rail" aria-hidden="true"></div><div class="sc-hooks" data-hooks></div></div>
         <div class="sc-case" data-open="false">
           <div class="sc-case__in">${arrow(-1)}<div class="sc-case__row" data-case></div>${arrow(1)}</div>
-          <button type="button" class="sc-doors" data-fridge aria-label="${L("افتح الثلاجة", "Open the case")}"><i class="sc-glass"><b></b></i></button>
-          <div class="sc-case__base"><span aria-hidden="true">${L("ثلاجة العرض", "Display case")} · 2°C</span><button type="button" class="sc-case__btn" data-fridge data-fridge-lbl>${L("افتح", "Open")}</button></div>
+          <button type="button" class="sc-doors" data-fridge aria-label="${L("افتح الثلاجة", "Open the fridge")}"><i class="sc-glass"><b></b></i></button>
+          <div class="sc-case__base"><span aria-hidden="true">${L("ثلاجة العرض", "Display fridge")} · <bdi dir="ltr">2°C</bdi></span><button type="button" class="sc-case__btn" data-fridge data-fridge-lbl>${L("افتح", "Open")}</button></div>
         </div>
       </section>
       <section class="sc-room sc-room--block" aria-label="${L("خشبة التقطيع", "The cutting block")}" data-block></section>
@@ -135,10 +75,10 @@
   const stage = host.querySelector(".sc-stage");
   const $ = s => host.querySelector(s), $$ = s => Array.from(host.querySelectorAll(s));
 
-  /* ---------------- الحيطة والثلاجة ---------------- */
+  /* ---------------- الثلاجة ---------------- */
   function renderWall() {
     const list = pool(), wall = list.filter(hangs).slice(0, 6);
-    /* لو القطع بالعظم قليلة نكمّل الحيطة من الثلاجة، ونخلّي في الثلاجة 4 على الأقل */
+    /* لو القطع بالعظم قليلة نكمّل الخطّافات من الثلاجة، ونخلّي في الثلاجة 4 على الأقل */
     list.filter(p => !hangs(p)).forEach(p => { if (wall.length < 4 && list.length - wall.length > 4) wall.push(p); });
     const rest = list.filter(p => wall.indexOf(p) < 0);
     $("[data-hooks]").innerHTML = wall.map((p, i) => `<button type="button" class="sc-hang" data-id="${p.id}" style="--i:${i};--sw:${(1.2 + Math.random() * 1.6).toFixed(2)}deg;--dl:${(-Math.random() * 3).toFixed(2)}s" aria-label="${esc(p.name + "، " + price(p))}">
@@ -159,7 +99,7 @@
     c.dataset.open = open ? "true" : "false";
     if (open) { c.classList.remove("is-shown"); void c.offsetWidth; c.classList.add("is-shown"); }
     const lbl = $("[data-fridge-lbl]"); if (lbl) lbl.textContent = open ? L("اقفل", "Close") : L("افتح", "Open");
-    $(".sc-doors").setAttribute("aria-label", open ? L("اقفل الثلاجة", "Close the case") : L("افتح الثلاجة", "Open the case"));
+    $(".sc-doors").setAttribute("aria-label", open ? L("اقفل الثلاجة", "Close the fridge") : L("افتح الثلاجة", "Open the fridge"));
     $(".sc-doors").tabIndex = open ? -1 : 0;
     setTimeout(flow, 60);
   }
@@ -229,7 +169,7 @@
         <div class="sc-total"><span>${L("الإجمالي", "Total")}</span><b class="num" data-total></b></div>
         <div class="sc-btns">
           <button type="button" class="btn btn--ember" data-chop>${L("قطّعها وأضفها للسلة", "Cut it & add to cart")}</button>
-          <button type="button" class="btn btn--line" data-sc-back>${L("رجوع للحيطة", "Back to the wall")}</button>
+          <button type="button" class="btn btn--line" data-sc-back>${L("رجوع للثلاجة", "Back to the fridge")}</button>
         </div>
       </div>`;
     total(); if (st.room === "block") fit();
@@ -250,14 +190,14 @@
     clearInterval(typeT);
     a.innerHTML = act || "";
     const bub = $(".sc-bub"); bub.classList.remove("pop"); void bub.offsetWidth; bub.classList.add("pop");
-    if (reduce) { p.textContent = text; return; }
+    if (reduce || SC.typing === false) { p.textContent = text; return; }
     let i = 0; p.textContent = "";
     typeT = setInterval(() => { i += 2; p.textContent = text.slice(0, i); if (i >= text.length) clearInterval(typeT); }, 28);
   }
 
   /* ---------------- الخمول: نكتة أو اقتراح ---------------- */
   let idleT = 0, seen = false;
-  function poke() { clearTimeout(idleT); if (!seen || document.hidden || st.busy) return; idleT = setTimeout(idle, st.idleN > 6 ? 20000 : 9000); }
+  function poke() { clearTimeout(idleT); if (!seen || document.hidden || st.busy || SC.idle === false) return; idleT = setTimeout(idle, st.idleN > 6 ? secs(SC.idleLater, 20000) : secs(SC.idleFirst, 9000)); }
   function idle() {
     st.idleN++;
     if (st.room === "block") { say(rnd(LINES.butcherIdle)); poke(); return; }
@@ -274,7 +214,7 @@
       setTimeout(() => b.classList.remove("is-sugg"), 4500);
       say(fill(rnd(LINES.sugg), vars(p)));
     } else {
-      say(rnd(LINES.jokes), st.idleN === 3 ? `<button type="button" class="sc-mini" data-advisor="open">${L("خلّ المستشار يحسبها لي", "Let the advisor plan it")}</button>` : "");
+      say(rnd(LINES.jokes), +SC.advisorAt > 0 && st.idleN === +SC.advisorAt ? `<button type="button" class="sc-mini" data-advisor="open">${L("خلّ المستشار يحسبها لي", "Let the advisor plan it")}</button>` : "");
     }
     poke();
   }
@@ -318,7 +258,7 @@
     setTimeout(() => {
       b.classList.add("is-wrapped");
       const key = S.cart.add(p.id, { kg: l.kg, qty: l.qty, opts: l.opts, src: "scene" });
-      if (!key) { st.busy = false; A && A.toast(L("نفدت كمية ", "Sold out: ") + p.name, { icon: "info" }); return; }
+      if (!key) { st.busy = false; b.classList.remove("is-chopping", "is-wrapped"); A && A.toast(L("نفدت كمية ", "Sold out: ") + p.name, { icon: "info" }); return; }
       A && A.bump && A.bump();
       A && A.toast(L("أُضيف ", "Added ") + p.name + (p.sold === "kg" ? " · " + U.kgTxt(l.kg) : ""), { icon: "cart", action: { label: L("السلة", "Cart"), href: R + "cart.html" } });
       say(rnd(LINES.done), `<button type="button" class="sc-mini" data-sc-back>${L("أختار قطعة ثانية", "Pick another cut")}</button><a class="sc-mini sc-mini--line" href="${R}cart.html">${L("روح للسلة", "Go to cart")}</a>`);
@@ -344,9 +284,9 @@
     if (a) {
       st.a = a.dataset.scA; $$("[data-sc-a]").forEach(x => x.setAttribute("aria-checked", x === a ? "true" : "false"));
       if (st.room !== "wall") back(); restock(renderWall);
-      say(fill(L("هذي قطعيات ال{n}. وش يشدّك؟", "Here's the {n}. What catches your eye?"), { n: EN ? a.textContent.toLowerCase() : a.textContent })); poke(); return;
+      say(fill(rnd(LINES.animal), { n: EN ? a.textContent.toLowerCase() : a.textContent })); poke(); return;
     }
-    if (t.closest("[data-fridge]")) { const o = !isOpen(); fridge(o); if (o) say(L("تفضّل، الثلاجة مفتوحة. اسحب أو استخدم الأسهم.", "There you go, the case is open. Drag or use the arrows.")); st.idleN = 0; poke(); return; }
+    if (t.closest("[data-fridge]")) { const o = !isOpen(); fridge(o); if (o) say(rnd(LINES.open)); st.idleN = 0; poke(); return; }
     const sl = t.closest("[data-slide]"); if (sl) { slide(+sl.dataset.slide); st.idleN = 0; poke(); return; }
     const it = t.closest(".sc-hang, .sc-tray"); if (it) { if (it.classList.contains("sc-tray") && !isOpen()) { fridge(true); return; } pick(it.dataset.id, it); return; }
     if (t.closest("[data-sc-back]")) { back(); return; }
@@ -386,10 +326,10 @@
     new IntersectionObserver(es => es.forEach(en => {
       const on = en.isIntersecting && en.intersectionRatio > .25;
       document.documentElement.classList.toggle("scene-in", on);
-      if (on && !seen) { seen = true; say(rnd(LINES.hello)); setTimeout(() => fridge(true), reduce ? 0 : 900); }
+      if (on && !seen) { seen = true; say(rnd(LINES.hello)); if (SC.autoOpen !== false) setTimeout(() => fridge(true), reduce ? 0 : 900); }
       seen = seen && true; if (on) poke(); else clearTimeout(idleT);
     }), { threshold: [0, .25, .5] }).observe(stage);
-  } else { seen = true; say(rnd(LINES.hello)); fridge(true); poke(); }
+  } else { seen = true; say(rnd(LINES.hello)); if (SC.autoOpen !== false) fridge(true); poke(); }
 
   renderWall();
 })();
