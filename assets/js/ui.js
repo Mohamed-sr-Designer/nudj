@@ -86,7 +86,7 @@
      الشعار: «توّه» داخل دائرة السكين، والمواشي فوقها. طبقتان بقناع (assets/img/brand):
      الإطار والمواشي بلون العلامة الأحمر، والكلمة بلون النص (تتبدل مع الوضع الداكن والفاتح) */
   const logo = cls => `<span class="logo${cls ? " " + cls : ""}" aria-hidden="true"><i class="logo__a"></i><i class="logo__w"></i></span>`;
-  const brand = cls => `<span class="brand${cls ? " " + cls : ""}">${logo()}<span class="brand__en">TAWWAH<small>BUTCHER · ADVISOR</small></span></span>`;
+  const brand = cls => `<span class="brand${cls ? " " + cls : ""}">${logo()}</span>`;
   /* رمز المواشي: أيقونة التطبيق ووجه المستشار */
   const mark = cls => `<span class="mark${cls ? " " + cls : ""}" aria-hidden="true"><i></i></span>`;
 
