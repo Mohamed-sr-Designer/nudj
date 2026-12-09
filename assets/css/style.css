@@ -139,7 +139,7 @@ b,strong{color:var(--bone);font-weight:700}
 @keyframes bump{30%{transform:scale(1.2)}}
 
 /* ================= الهوية ================= */
-.logo{display:inline-block;position:relative;flex:none;height:52px;aspect-ratio:379/360;color:var(--bone)}
+.logo{display:inline-block;position:relative;flex:none;height:52px;aspect-ratio:464/358;color:var(--bone)}
 .logo i{position:absolute;inset:0;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
 .logo__a{--m:url(../img/brand/logo-accent.png);background:var(--accent,#A3282B)}
 .logo__w{--m:url(../img/brand/logo-word.png);background:currentColor}
