@@ -1,6 +1,6 @@
-# NUDJ (نُضْج): Handoff
+# توّه (Tawwah, formerly NUDJ / نُضْج): Store handoff
 
-Read this first to continue the project from another account or session. Last updated: 2026-12-02 (commit `aef1dec`).
+Read this first to continue the project from another account or session. Last updated: 2026-12-12 (commit `35c1f57`).
 
 ## Where things are
 
@@ -47,7 +47,7 @@ Globals: `NUDJ` (data, aliased `D`) and `NUDJ_UI` (helpers, aliased `U`). UI str
 
 ## Current state (all done and pushed)
 
-1. **Logo:** the original NUDJ logo is back (`ui.js` `logo()` / `brand()`). The «توّه» logo was tried and then dropped.
+1. **Brand:** the store is now «توّه» / Tawwah: name, colors (`#A3282B`, `#241614`, `#F4ECDF`), fonts (Baloo Bhaijaan 2, Tajawal) and coupon `TAWWAH10`. Repo and URL keep the old name `nudj`. The round logo is two CSS masks in `assets/img/brand/`: `logo-accent.png` (red parts) and `logo-word.png` (everything else), drawn by `ui.js` `logo()`. No English text sits beside it. `mark.png` is the cleaver W. Since 2026-12-13 the site uses the final logos: Arabic on Arabic pages, the English TAWAH logo on /en (`html[lang=en]` swaps to `logo-*-en.png`), and the footer uses ring-less versions (`logo-*-noring*.png`, 137px wide). All six animals are open for sale; the ticker, SEO text and herd titles name only نعيمي · حاشي · بقر. The advisor meat picker lists every open animal.
 2. **Home page (advisor first, 5 sections):** hero «مو بس ملحمة أونلاين. / مستشارك في اللحم.» → «وش يميّزنا» (4 cards: المستشار، الملحمة التفاعلية، خريطة القطعيات، التقطيع مجاني) → occasions → how it works → 3 FAQs. Sections marquee, herd, uses, cutband, services and carcass are switched **off** in `HOME`, not deleted, and can be turned back on from the admin panel.
 3. **Shop scene (`shop.html#scene`):**
    - The **butcher** comes first, at the wall and the fridge. The **chef** comes second, at the cutting block.
@@ -55,7 +55,7 @@ Globals: `NUDJ` (data, aliased `D`) and `NUDJ_UI` (helpers, aliased `U`). UI str
    - The fridge has a **glass pane that slides up and down** to open and close (not split doors), and a horizontal slider you can drag with the mouse or move with the arrows.
    - When the customer is idle, the characters tell jokes and make suggestions. Suggestions pick **only items already visible**, so the slider never moves on its own (this was a client bug report).
    - The back button uses `data-sc-back` (not `data-back`, which the global back handler catches and sends to the home page).
-   - The scene title doesn't use the word «حيطة». The back button still says «رجوع للحيطة».
+   - The scene title doesn't use the word «حيطة». The back button says «رجوع للثلاجة». Scene and companion texts and timings are editable in the admin (`SCENE`, `COMPANION` in `data.js`).
 4. **Lamb is called «نعيمي»** everywhere on the Arabic side (client request). Search still accepts ضان/ضاني/خروف/غنم.
 5. **Saudi dialect:** all Arabic copy is Saudi (client request: the site is for the Saudi market). Formal and Egyptian phrasing was removed.
 
@@ -73,4 +73,4 @@ Globals: `NUDJ` (data, aliased `D`) and `NUDJ_UI` (helpers, aliased `U`). UI str
 
 - The English side still says "lamb". Nobody has asked for "Naimi" in English.
 - `README.md` text still uses «ضأن» and needs the same rename if it will be shared.
-- «رجوع للحيطة» on the back button: the client only asked to remove «حيطة» from the title. Confirm with the client before changing it.
+- The logo strip will show hashi, but the store still lists it as «قريباً».

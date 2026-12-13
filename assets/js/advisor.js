@@ -210,7 +210,7 @@ window.NUDJ_ADVISOR = (function () {
     } else if (a.occ === "weekly") {
       const days = +a.days, total = a.people * days * AD.grams.dailyDay / 1000;
       const items = a.items.map(k => AD.weekly.find(w => w.k === k)), per = total / items.length;
-      const mixOrder = ["lamb", "beef", "veal", "camel"].filter(aOn);
+      const mixOrder = ["lamb", "beef", "veal", "camel", "goat", "buffalo"].filter(aOn);
       items.forEach((w, i) => {
         let ak = a.wAnimal === "mix" ? mixOrder[i % mixOrder.length] : a.wAnimal;
         if (!w.pick[ak]) ak = Object.keys(w.pick).filter(aOn)[0] || Object.keys(w.pick)[0];
@@ -323,8 +323,8 @@ window.NUDJ_ADVISOR = (function () {
     return out.join("");
   }
   function occGrid() {
-    /* مختصر: اختر اللحم (نعيمي/بقر) ثم المناسبة، والجزار يكمل بدون ما يسأل عن اللحم مرة ثانية */
-    const meat = ["lamb", "beef"].filter(aOn), list = opts("occ"), ask = list.find(o => o.k === "ask");
+    /* مختصر: اختر اللحم (كل المواشي المفتوحة) ثم المناسبة، والجزار يكمل بدون ما يسأل عن اللحم مرة ثانية */
+    const meat = ["lamb", "camel", "beef", "veal", "goat", "buffalo"].filter(aOn), list = opts("occ"), ask = list.find(o => o.k === "ask");
     if (needMeat()) return `<div class="occ-pick"><div class="occ-meat occ-meat--big" role="group" aria-label="${L("اللحم", "Meat")}">${meat.map(k => `<button type="button" class="occ-meat__b" data-meat="${k}">${U.herdArt(k, "occ-meat__art")}<b>${esc(aName(k))}</b></button>`).join("")}</div>
       <button type="button" class="occ-ask" data-meat-skip>${L("مو متأكد؟ اختر المناسبة أول", "Not sure? Pick the occasion first")}</button></div>`;
     const chosen = st.hints.animal ? `<div class="occ-chosen">${U.herdArt(st.hints.animal, "occ-meat__art")}<b>${esc(aName(st.hints.animal))}</b><button type="button" class="link" data-meat-change>${L("غيّر", "Change")}</button></div>` : "";
