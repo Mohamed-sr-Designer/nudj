@@ -37,7 +37,7 @@ window.NUDJ_TRACK = (function () {
   if (s.pages.length < 40) s.pages.push(file);
   const pid = document.body && document.body.dataset.product;
   if (pid && s.views.indexOf(pid) < 0) s.views.push(pid);
-  const persist = () => { data.sessions = data.sessions.slice(-MAX); write(data); };
+  const persist = () => { data.sessions = data.sessions.slice(-MAX); write(data); if (window.NUDJ_CLOUD) window.NUDJ_CLOUD.track(data.vid, s); };
   if (file === "checkout.html" && S) { s.co = 1; try { s.coVal = S.cart.totals().total; } catch (e) { } }
   persist();
 

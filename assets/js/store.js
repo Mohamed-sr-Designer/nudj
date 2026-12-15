@@ -193,7 +193,8 @@ window.NUDJ_STORE = (function () {
      ========================================================= */
   function orderId() {
     const d = new Date(); const p = n => String(n).padStart(2, "0");
-    return "NJ" + String(d.getFullYear()).slice(2) + p(d.getMonth() + 1) + p(d.getDate()) + "-" + Math.floor(1000 + Math.random() * 9000);
+    const r = Array.from({ length: 5 }, () => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[Math.floor(Math.random() * 32)]).join("");
+    return "NJ" + String(d.getFullYear()).slice(2) + p(d.getMonth() + 1) + p(d.getDate()) + "-" + r;
   }
   const orders = {
     list: () => read(K.orders, []),
@@ -209,7 +210,9 @@ window.NUDJ_STORE = (function () {
     cancel(id) { const l = read(K.orders, []); const o = l.find(x => x.id === id); if (!o || o.status !== "placed") return false; o.status = "cancelled"; o.log = (o.log || []).concat([{ s: "cancelled", t: Date.now() }]); write(K.orders, l); emit("orders"); return true; },
     /* من لوحة التحكم: placed → cutting → onway → done (أو cancelled) مع سجل الأوقات */
     setStatus(id, st) { const l = read(K.orders, []); const o = l.find(x => x.id === id); if (!o) return false; o.status = st; o.log = (o.log || []).concat([{ s: st, t: Date.now() }]); write(K.orders, l); emit("orders"); return true; },
-    remove(id) { write(K.orders, read(K.orders, []).filter(x => x.id !== id)); emit("orders"); }
+    remove(id) { write(K.orders, read(K.orders, []).filter(x => x.id !== id)); emit("orders"); },
+    /* حالة الطلب من القاعدة (لما المتجر يحدّثها من لوحة التحكم) */
+    sync(id, status, log) { const l = read(K.orders, []); const o = l.find(x => x.id === id); if (!o || o.status === status) return false; o.status = status; if (Array.isArray(log)) o.log = log; write(K.orders, l); emit("orders"); return true; }
   };
 
   /* =========================================================

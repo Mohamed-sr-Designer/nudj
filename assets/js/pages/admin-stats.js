@@ -14,6 +14,9 @@ window.NUDJ_STATS = (function () {
   const read = (k, fb) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? fb : v; } catch (e) { return fb; } };
   const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
   const r2 = n => Math.round(n * 100) / 100;
+  /* لو القاعدة متصلة والأدمن داخل: الطلبات والزيارات من القاعدة، وإلا من هذا المتصفح */
+  const CL = () => { const c = window.NUDJ_CLOUD; return c && c.on && c.admin.cache.orders ? c.admin.cache : null; };
+  const trackList = () => { const c = CL(); if (c) return c.sessions || []; const tr = read(K.track, null); return tr ? (tr.sessions || []).map(s => Object.assign({ vid: tr.vid }, s)) : []; };
   const HOUR = 36e5, DAY = 864e5;
   const day0 = t => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
   const inc = (m, k, v) => { m[k] = (m[k] || 0) + (v == null ? 1 : v); };
@@ -43,7 +46,8 @@ window.NUDJ_STATS = (function () {
 
   /* ---------------- الطلبات ---------------- */
   function orders() {
-    const real = S.orders.list().map(o => Object.assign({}, o, { demo: false }));
+    const c = CL();
+    const real = (c ? c.orders : S.orders.list()).map(o => Object.assign({}, o, { demo: false }));
     const demo = read(K.demo, []).map(o => Object.assign({}, o, { demo: true }));
     return real.concat(demo).sort((a, b) => b.date - a.date);
   }
@@ -52,11 +56,13 @@ window.NUDJ_STATS = (function () {
   function setStatus(id, st) {
     const l = read(K.demo, []), o = l.find(x => x.id === id);
     if (o) { o.status = st; o.log = (o.log || []).concat([{ s: st, t: Date.now() }]); write(K.demo, l); return true; }
+    if (CL()) return window.NUDJ_CLOUD.admin.setStatus(id, st);
     return S.orders.setStatus(id, st);
   }
   function remove(id) {
     const l = read(K.demo, []);
     if (l.some(x => x.id === id)) { write(K.demo, l.filter(x => x.id !== id)); return; }
+    if (CL()) return; /* طلبات القاعدة ما تنحذف من اللوحة، تتلغى بس */
     S.orders.remove(id);
   }
 
@@ -116,10 +122,9 @@ window.NUDJ_STATS = (function () {
     const T = { sessions: 0, visitors: 0, pv: 0, bounce: 0, viewed: 0, carted: 0, checkout: 0, bought: 0, coVal: 0, abandonedVal: 0,
       dev: {}, src: {}, land: {}, city: {}, adv: { start: 0, plan: 0, cart: 0 }, occ: {}, searches: {}, zero: {}, views: {}, carts: {} };
     const vids = new Set();
-    const tr = read(K.track, null);
-    if (tr) (tr.sessions || []).forEach(s => {
+    trackList().forEach(s => {
       if (!inP(s.t, p)) return;
-      T.sessions++; vids.add(tr.vid); T.pv += s.pv || 0; if ((s.pv || 0) <= 1) T.bounce++;
+      T.sessions++; vids.add(s.vid); T.pv += s.pv || 0; if ((s.pv || 0) <= 1) T.bounce++;
       if ((s.views || []).length) T.viewed++; if (s.cart) T.carted++; if (s.co) T.checkout++; if (s.buy) T.bought++;
       if (s.co && !s.buy) T.abandonedVal += s.coVal || 0;
       inc(T.dev, s.dev || "desktop"); inc(T.src, s.src || "direct"); inc(T.land, s.land || "index.html"); if (s.city) inc(T.city, s.city);
@@ -166,8 +171,7 @@ window.NUDJ_STATS = (function () {
       const b = buckets(q), v = Array(b.n).fill(0), cnt = Array(b.n).fill(0), c = costs();
       if (metric === "sessions" || metric === "conv") {
         const ses = Array(b.n).fill(0), buy = Array(b.n).fill(0);
-        const tr = read(K.track, null);
-        if (tr) (tr.sessions || []).forEach(s => { if (!inP(s.t, q)) return; const i = b.at(s.t); ses[i]++; if (s.buy) buy[i]++; });
+        trackList().forEach(s => { if (!inP(s.t, q)) return; const i = b.at(s.t); ses[i]++; if (s.buy) buy[i]++; });
         read(K.traffic, []).forEach(d => {
           if (d.d + DAY <= q.start || d.d >= q.end) return;
           if (q.gran === "hour") for (let h = 0; h < 24; h++) { const t = d.d + h * HOUR; if (!inP(t, q) || (d.d === day0(Date.now()) && t > Date.now())) continue; const i = b.at(t); ses[i] += d.s * HW[h] / HWS; buy[i] += d.buy * HW[h] / HWS; }
@@ -306,8 +310,7 @@ window.NUDJ_STATS = (function () {
   function activity(n) {
     const ev = [];
     orders().slice(0, 30).forEach(o => ev.push({ t: o.date, k: o.status === "cancelled" ? "cancel" : "order", o }));
-    const tr = read(K.track, null);
-    if (tr) (tr.sessions || []).slice(-40).forEach(s => {
+    trackList().slice(-40).forEach(s => {
       if (s.co && !s.buy) ev.push({ t: s.last, k: "abandon", v: s.coVal });
       (s.search || []).forEach(q => ev.push({ t: s.last, k: q.n ? "search" : "zero", q: q.q }));
       if ((s.adv || {}).plan) ev.push({ t: s.last, k: "advisor", occ: s.adv.occ });

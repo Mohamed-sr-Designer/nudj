@@ -70,4 +70,7 @@
     }
   });
   render();
+  /* لو القاعدة مربوطة: نجيب آخر حالة للطلب (المتجر يحدّثها من لوحة التحكم) */
+  const CLD = window.NUDJ_CLOUD, mine = S.orders.get(q.get("id"));
+  if (CLD && CLD.on && mine) CLD.orderStatus(mine).then(r => { if (r && S.orders.sync(mine.id, r.status, r.log)) render(); }).catch(() => { });
 })();

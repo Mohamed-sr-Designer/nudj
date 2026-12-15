@@ -197,7 +197,7 @@
   const demoBar = () => ST.hasDemo() ? `<div class="adm-demo">${icon("info")}<span>الأرقام تشمل <b>بيانات تجريبية للعرض</b> (طلبات وزيارات «عميل تجريبي»)، ليست مبيعات حقيقية.</span><button type="button" class="btn btn--line btn--sm" data-act="demo-clear">حذف البيانات التجريبية</button></div>` : "";
   const noData = () => card("", empty("chart", "لا توجد بيانات بعد", "طلبات وزيارات نسخة العرض محفوظة في متصفح العميل، لذلك تظهر هنا بيانات هذا الجهاز فقط (وعند ربط خادم تظهر كل البيانات). لتشوف شكل التقارير الآن، ولّد بيانات تجريبية واضحة الوسم، تحذفها بضغطة.",
     `<div class="row-btns" style="justify-content:center"><button type="button" class="btn btn--ember" data-act="demo-seed">${icon("spark")}ولّد بيانات تجريبية للعرض</button><a class="btn btn--line" href="index.html" target="_blank">افتح المتجر وجرّب</a></div>`));
-  const anyData = () => ST.orders().length || ST.hasDemo() || (function () { try { return (JSON.parse(localStorage.getItem("nudj_track")) || { sessions: [] }).sessions.length; } catch (e) { return 0; } })();
+  const anyData = () => ST.orders().length || ST.hasDemo() || ((window.NUDJ_CLOUD || {}).admin && ((window.NUDJ_CLOUD.admin.cache.sessions || []).length)) || (function () { try { return (JSON.parse(localStorage.getItem("nudj_track")) || { sessions: [] }).sessions.length; } catch (e) { return 0; } })();
   /* أعمدة أفقية متحركة */
   const hbars = (items, fmt, color) => { const max = Math.max.apply(null, items.map(i => i.v).concat([1])); return items.length ? `<div class="hb">${items.map((it, i) => `<div class="hb__r"><span class="hb__l" title="${esc(it.l)}">${esc(it.l)}</span><span class="hb__t"><i style="--w:${(it.v / max * 100).toFixed(1)}%;--d:${i * 60}ms${it.c || color ? ";--c:" + (it.c || color) : ""}"></i></span><b class="num">${fmt ? fmt(it.v) : it.v}</b></div>`).join("")}</div>` : `<p class="muted small">لا بيانات في هذه الفترة.</p>`; };
   const donutBox = (parts, center, sub) => { const ps = parts.filter(p => p.value > 0); return ps.length ? `<div class="dn">${CH.slot("donut", { parts: ps, center, sub, size: 160 })}<ul class="dn__lg">${ps.map((p, i) => `<li><i style="background:${p.color || CH.PALETTE[i % CH.PALETTE.length]}"></i><span>${esc(p.label)}</span><b class="num">${p.fmt || p.value}</b></li>`).join("")}</ul></div>` : `<p class="muted small">لا بيانات في هذه الفترة.</p>`; };
@@ -667,7 +667,7 @@
         <span class="adm-top__sp"></span>
         <span class="adm-status"></span><span class="adm-save" aria-hidden="true">${icon("check", "", 2.4)}حُفظ</span>
         <span class="adm-lang" role="group" aria-label="لغة المحتوى"><button type="button" data-cl="ar">عربي</button><button type="button" data-cl="en">English</button></span>
-        <a class="adm-top__btn" href="index.html" target="_blank">${icon("eye")}<span>المتجر</span></a>
+        <a class="adm-top__btn" href="index.html" target="_blank" rel="noopener">${icon("eye")}<span>المتجر</span></a>${window.NUDJ_CLOUD && window.NUDJ_CLOUD.on ? `<button type="button" class="adm-top__btn" data-act="logout" title="${esc(window.NUDJ_CLOUD.admin.email())}">${icon("x")}<span>خروج</span></button>` : ""}
         <button type="button" class="adm-top__btn" data-act="preview-on">${icon("share")}<span>معاينة</span></button>
         <a class="btn btn--ember btn--sm" href="#publish">نشر</a>
       </header>
@@ -893,6 +893,7 @@
       const act = t.closest("[data-act]"); if (!act) return;
       const k = act.dataset.act;
       if (k === "nav") document.documentElement.classList.toggle("nav-open");
+      else if (k === "logout") { window.NUDJ_CLOUD.admin.logout(); location.reload(); }
       else if (k === "new-product") newProduct();
       else if (k === "new-animal") newAnimal();
       else if (k === "demo-seed") { const n = ST.seed(); A.toast(`أُنشئ ${n} طلباً تجريبياً للعرض`, { icon: "spark" }); render(); }
@@ -956,7 +957,39 @@
   }
 
   /* ---------------- الدخول ---------------- */
+  /* الدخول بحساب أدمن من القاعدة (لو مربوطة): الطلبات والزيارات الحقيقية من كل الأجهزة */
+  function cloudGate(CLD) {
+    let timer = 0;
+    const start = () => {
+      bindShell(); route();
+      /* تحديث تلقائي كل دقيقة لما تكون على صفحات الأرقام */
+      clearInterval(timer);
+      timer = setInterval(() => { if (!COMMERCE[view] || $(".sheet") || document.hidden) return; CLD.admin.load().then(() => render()).catch(() => { }); }, 60e3);
+      window.addEventListener("nudj:cloud-error", e => { A.toast("ما انحفظ التغيير: " + e.detail, { icon: "info" }); render(); });
+    };
+    const go = () => CLD.admin.load().then(start).catch(e => {
+      if (e.status === 401 || e.status === 403) { CLD.admin.logout(); form(e.message); }
+      else { A.toast("تعذّر تحميل البيانات: " + e.message, { icon: "info" }); start(); }
+    });
+    function form(msg) {
+      root.innerHTML = `<div class="adm-gate-wrap"><form class="adm-gate" id="gate"><span class="adm-gate__logo">${U.logo()}</span><h1>تسجيل الدخول</h1><p class="muted">لوحة تحكم متجر توّه</p>
+        <label class="af"><span class="af__l">الإيميل</span><input class="input" type="email" autocomplete="username" dir="ltr" name="email" required autofocus></label>
+        <label class="af"><span class="af__l">كلمة المرور</span><input class="input" type="password" autocomplete="current-password" dir="ltr" name="pw" required></label>
+        <button class="btn btn--ember btn--lg btn--block" type="submit">دخول</button>
+        <p class="muted small" data-gate-msg>${msg ? esc(msg) : ""}</p></form></div>`;
+      $("#gate").addEventListener("submit", async e => {
+        e.preventDefault();
+        const f = e.target, b = f.querySelector("button"); b.disabled = true;
+        try { await CLD.admin.login(f.email.value.trim(), f.pw.value); go(); }
+        catch (x) { b.disabled = false; f.pw.classList.add("is-err"); $("[data-gate-msg]").textContent = x.status === 400 ? "الإيميل أو كلمة المرور غلط" : (x.message || "تعذّر الدخول"); }
+      });
+    }
+    if (CLD.admin.signedIn()) go(); else form();
+  }
+
   function gate() {
+    const CLD = window.NUDJ_CLOUD;
+    if (CLD && CLD.on) { cloudGate(CLD); return; }
     const pin = String((draft.CONFIG && draft.CONFIG.adminPin) || D.CONFIG.adminPin || "");
     const start = () => { bindShell(); route(); };
     if (!pin || sessionStorage.getItem(LS.ok) === "1") { start(); return; }
