@@ -2582,3 +2582,94 @@ html[dir=rtl] .feat__bub{border-radius:14px 14px 14px 4px}
   .feat__go{margin-top:4px;padding-top:6px}
 }
 @media (prefers-reduced-motion:reduce){.feat__bub,.feat__pin{animation:none}}
+
+/* ===== هيرو هادي (ديسمبر 15): خلفية كريمي، صورة كارت صغير، كلام أقل ===== */
+.hero.hero--calm{min-height:0;display:block;overflow:visible;background:var(--ink)}
+.hero--calm .hero__in{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-block:64px 56px;margin-top:0;text-align:start}
+.hero--calm .hero__copy{max-width:560px}
+.hero--calm .hero__t{font-size:clamp(2.2rem,4.2vw,3.6rem);color:var(--bone);text-shadow:none;margin:0 0 16px}
+.hero--calm .hero__t em{color:var(--ember);text-shadow:none}
+.hero--calm .hero__s{color:var(--text);text-shadow:none;font-size:1.12rem;max-width:38ch;margin:0}
+.hero--calm .hero__cta{margin-top:28px;justify-content:flex-start}
+.hero--calm .hero__pic{position:relative;border-radius:var(--r-xl);overflow:hidden;aspect-ratio:5/4;box-shadow:var(--sh-2);background:var(--slate)}
+.hero--calm .hero__pic .ph,.hero--calm .hero__pic img{width:100%;height:100%;object-fit:cover;display:block;border-radius:0}
+@media(max-width:899px){
+  .hero--calm .hero__in{grid-template-columns:1fr;gap:22px;padding:26px 16px 30px}
+  .hero--calm .hero__copy{max-width:none}
+  .hero--calm .hero__t{font-size:clamp(1.85rem,8vw,2.3rem);margin-bottom:10px}
+  .hero--calm .hero__s{font-size:1rem}
+  .hero--calm .hero__cta{margin-top:20px}
+  .hero--calm .hero__cta .btn{flex:1;padding-inline:14px}
+  .hero--calm .hero__pic{aspect-ratio:auto;height:170px;border-radius:var(--r-lg)}
+}
+
+/* ===== جولة الملحمة على الجوال، ترتيب أهدى (ديسمبر 15): نفس العناصر، مقاسات أصغر ===== */
+@media (max-width:759px){
+  .sc-head{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:12px}
+  .sc-head h2{font-size:1.25rem;margin-top:4px}
+  .sc-head__r{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;min-width:0;width:100%}
+  .sc-animals{flex-wrap:nowrap;min-width:0;overflow-x:auto;-webkit-mask-image:linear-gradient(270deg,#000 82%,transparent);mask-image:linear-gradient(270deg,#000 82%,transparent)}
+  html[dir=ltr] .sc-animals{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
+  .sc-animals button{flex:none;height:34px;padding:0 13px;font-size:.82rem}
+  .sc-head .seeall{font-size:.8rem}
+  .sc-stage{min-height:0}
+  /* الجزار: شريط أقصر فوق */
+  .sc-host{height:82px}
+  .sc-cast{inset:9px auto auto 10px;width:62px;height:62px}
+  .sc-bub{top:9px;inset-inline-end:84px;padding:8px 11px;font-size:.78rem;line-height:1.5}
+  .sc-bub::after{top:18px}
+  .sc-room--wall{padding:92px 0 14px}
+  .sc-room--block{padding-top:92px}
+  /* المعلّق: أصغر، وجزء من الرابعة باين عشان يبان إنه يتسحب */
+  .sc-hooks{padding:0 14px 12px;gap:12px}
+  .sc-hang{flex:0 0 calc((100% - 36px) / 3.35)}
+  .sc-hook{height:34px;width:14px}
+  .sc-tag{margin-top:8px;padding:4px 5px 5px;font-size:.66rem}
+  .sc-tag i{font-size:.62rem}
+  /* الثلاجة: أقصر، وكرتين ونص باينين */
+  .sc-case{height:178px;margin:6px 10px 0}
+  .sc-case__in{bottom:28px}
+  .sc-case__row{padding:10px 46px 0;gap:10px}
+  .sc-tray{width:104px}
+  .sc-tray__img{width:104px;height:76px}
+  .sc-flag{max-width:104px;font-size:.62rem}
+  .sc-case__base{height:28px}
+}
+
+/* ===== الجوال (ديسمبر 15): «وش يميّزنا» شبكة 2×2، و«مناسبتك أولاً» صور بالسحب ===== */
+.occ-ask{display:none}
+@media (max-width:759px){
+  /* المميزات: الأربعة في شاشة واحدة */
+  .feat__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .feat__i{flex-direction:column;border-radius:var(--r-lg)}
+  .feat__m{width:auto;height:96px;min-height:0;flex:none}
+  .feat__mark{width:50px;height:50px;border-radius:14px}.feat__mark .mark{width:30px;height:30px}
+  .feat__ch{height:92px}.feat__ch+.feat__ch{margin-inline-start:-22px}
+  .feat__herd{width:auto;height:74px}
+  .feat__cuts{gap:4px;padding:0 8px}.feat__cuts i{font-size:.6rem;padding:3px 6px}.feat__cuts i:nth-child(n+5){display:none}
+  .feat__b{padding:10px 11px 11px;gap:3px}
+  .feat__b .num{display:none}
+  .feat__b strong{font-size:.95rem}
+  .feat__b small{font-size:.74rem;line-height:1.5}
+  .feat__go{margin-top:auto;padding-top:6px;border-top:0;font-size:.74rem}
+  /* المناسبات: كروت طويلة تتسحب */
+  .bento{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-16px;padding:2px 16px 6px;scroll-padding-inline:16px}
+  .bento::-webkit-scrollbar{display:none}
+  .bento__i{flex:0 0 64%;height:300px;scroll-snap-align:start;border-radius:var(--r-lg)}
+  .bento__i--plain{display:none}
+  .bento__i::before{background:linear-gradient(0deg,rgba(20,10,8,.9) 0%,rgba(20,10,8,.35) 42%,rgba(20,10,8,0) 62%)}
+  .bento__b{margin:0;padding:14px;min-width:0;max-width:none;width:100%;background:none;border-radius:0;box-shadow:none}
+  .bento__b::before{display:none}
+  .bento__b b,.bento__i--1 .bento__b b{font-size:1.2rem;color:#fff}
+  .bento__b small{font-size:.76rem;color:rgba(255,255,255,.82)}
+  .bento__go{align-self:flex-start;margin-top:10px;padding:5px 12px;border:0;border-radius:var(--pill);background:#fff;color:#A3282B;font-size:.74rem}
+  .bento__i:hover .bento__b{transform:none}
+  .occ-ask{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:12px 14px;border-radius:var(--r-lg);border:1px solid var(--line);background:var(--char);color:inherit;text-align:start;font:inherit;cursor:pointer}
+  .occ-ask__ic{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--ember-tint);color:var(--ember)}
+  .occ-ask__ic .ic{width:22px;height:22px}
+  .occ-ask__b{display:flex;flex-direction:column;gap:1px;min-width:0}
+  .occ-ask__b b{font-family:var(--f-display);font-size:1rem;font-weight:800}
+  .occ-ask__b small{font-size:.76rem;color:var(--muted)}
+  .occ-ask__go{margin-inline-start:auto;display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:.8rem;color:var(--ember);white-space:nowrap}
+  .occ-ask__go .ic{width:15px;height:15px}
+}

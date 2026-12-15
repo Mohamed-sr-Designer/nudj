@@ -50,7 +50,7 @@
       <h2>${esc(SC.title || "")}</h2></div>
     <div class="sc-head__r">
       <div class="chips-row chips-row--sm sc-animals" role="radiogroup" aria-label="${L("الماشية", "Animal")}">${animals.map((a, i) => `<button type="button" role="radio" aria-checked="${i === 0}" data-sc-a="${a.k}">${esc(a.n)}</button>`).join("")}</div>
-      ${SC.browse ? `<a class="seeall" href="#grid">${esc(SC.browse)}</a>` : ""}
+      ${SC.browse ? `<a class="seeall" href="${document.getElementById("grid") ? "#grid" : R + "shop.html#grid"}">${esc(SC.browse)}</a>` : ""}
     </div>
   </div>
   <div class="sc-stage tone-dark" data-room="wall">

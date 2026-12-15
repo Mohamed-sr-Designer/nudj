@@ -277,7 +277,7 @@
       home: {
         seoTitle: "Tawwah · Meat advisor & butcher: meat cut for your occasion, to the gram",
         seoDesc: "Tell the Tawwah advisor the occasion (BBQ, kabsa, a whole carcass, steak) and it works out the quantity to the gram, plus the cut, marinade and charcoal. Lamb, camel and beef, with free cutting.",
-        hero: { eyebrow: "A meat advisor, not just a shop", title: "More than an online butcher.", em: "Your meat advisor.", sub: "Tell us the occasion and headcount. The advisor works out every cut to the gram, with the cutting, marinade and charcoal, and our butcher and chef prepare it for you.", cta1: "Start with the advisor", cta2: "Enter the butcher shop", s1: "animals", s2: "cuts", s3: "SAR for cutting" },
+        hero: { eyebrow: "A meat advisor, not just a shop", title: "More than an online butcher.", em: "Your meat advisor.", sub: "Tell us the occasion and headcount. The advisor works out every cut to the gram.", cta1: "Start with the advisor", cta2: "Enter the butcher shop", s1: "animals", s2: "cuts", s3: "SAR for cutting" },
         features: { bubble: "How many guests?", kicker: "What sets us apart", title: "An advisor first, a shop second.", sub: "Everything you need to order right the first time.", items: [
           { t: "The advisor", d: "Asks about the occasion and headcount, then gives you a plan to the gram you can order in one tap.", go: "Start now" },
           { t: "The butcher shop", d: "Pick from the case with the butcher, and the chef cuts and marinates it for you.", go: "Step inside" },

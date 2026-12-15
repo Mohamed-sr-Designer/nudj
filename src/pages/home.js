@@ -74,16 +74,14 @@ module.exports = function (ctx) {
   const byUse = u => D.live().filter(p => p.sold === "kg" && p.uses[0] === u).slice(0, 8);
   const num = i => String(i).padStart(2, "0");
   const SECTIONS = {
-    hero: () => `<section class="hero hero--center tone-dark" aria-labelledby="heroT">
-  <div class="hero__media">${U.slot("home-hero", "hero__img", "", { eager: true })}</div>
+    hero: () => `<section class="hero hero--calm" aria-labelledby="heroT">
   <div class="wrap hero__in">
     <div class="hero__copy">
-      <span class="eyebrow"><i class="live"></i>${esc(T.hero.eyebrow)}</span>
       <h1 class="hero__t" id="heroT">${esc(T.hero.title)}<em>${esc(T.hero.em)}</em></h1>
       <p class="hero__s">${tpl(T.hero.sub)}</p>
       <div class="hero__cta"><a class="btn btn--ember btn--lg" href="advisor.html" data-advisor="open">${U.mark("btn__mark")}${esc(T.hero.cta1)}</a><a class="btn btn--line btn--lg" href="shop.html#scene">${esc(T.hero.cta2)}</a></div>
-      <dl class="hero__stats"><div><dt class="num">${D.activeAnimals().length}</dt><dd>${esc(T.hero.s1)}</dd></div><div><dt class="num">${cutsCount}</dt><dd>${esc(T.hero.s2)}</dd></div><div><dt class="num">0</dt><dd>${esc(T.hero.s3)}</dd></div></dl>
     </div>
+    <div class="hero__pic">${U.slot("home-hero", "hero__img", "", { eager: true })}</div>
   </div>
 </section>`,
     /* المميزات: المستشار، الملحمة التفاعلية، خريطة القطعيات، التقطيع المجاني */
@@ -108,11 +106,14 @@ module.exports = function (ctx) {
   <div class="sec-head">${U.kicker(num(n), esc(T.herd.kicker))}<h2 id="herdH">${esc(T.herd.title)}</h2><p>${tpl(T.herd.sub)}</p><a class="seeall" href="cuts.html">${esc(T.herd.link)} ${icon("chevL")}</a></div>
   <div class="herd-rail">${D.ANIMALS.map((a, i) => U.herdCard(a, i)).join("")}</div>
 </section>`,
+    /* جولة الملحمة (الثلاجة والجزار)، نفس جولة صفحة المتجر */
+    scene: () => `<div class="section wrap home-scene"><h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">${esc(T.hero.title + " " + T.hero.em)}</h1><section class="scene" id="scene" aria-label="${L("جولة في الملحمة", "Inside the butcher shop")}"></section></div>`,
     occasions: n => `<section class="section wrap" aria-labelledby="occH">
   <div class="sec-head">${U.kicker(num(n), esc(T.occasions.kicker))}<h2 id="occH">${esc(T.occasions.title)}</h2><p>${tpl(T.occasions.sub)}</p></div>
   <div class="bento">${D.ADVISOR.occasions.filter(o => o.on !== false).map((o, i) => `<button type="button" class="bento__i bento__i--${i + 1}${o.img ? "" : " bento__i--plain"}" data-advisor="${o.k}">
     ${o.img ? U.slot(o.img, "bento__img", "") : `<span class="bento__ic">${icon(o.ic, "", 1.4)}</span>`}
     <span class="bento__b"><b>${esc(o.n)}</b><small>${esc(o.s)}</small><span class="bento__go">${esc(T.occasions.go)} ${icon("chevL", "", 2.2)}</span></span></button>`).join("")}</div>
+  ${D.ADVISOR.occasions.filter(o => o.on !== false && !o.img).map(o => `<button type="button" class="occ-ask" data-advisor="${o.k}"><span class="occ-ask__ic">${icon(o.ic, "", 1.6)}</span><span class="occ-ask__b"><b>${esc(o.n)}</b><small>${esc(o.s)}</small></span><span class="occ-ask__go">${esc(T.occasions.go)} ${icon("chevL", "", 2.2)}</span></button>`).join("")}
 </section>`,
     how: n => `<section class="section how" aria-labelledby="howH">
   <div class="wrap how__in">
@@ -168,8 +169,8 @@ module.exports = function (ctx) {
   }).join("\n");
 
   return [{
-    name: "home", file: "index.html", tab: "home", nav: "home", mode: "root", appTitle: "", scripts: ["home"],
-    preload: D.IMAGES["home-hero"] || "",
+    name: "home", file: "index.html", tab: "home", nav: "home", mode: "root", appTitle: "", scripts: ["home", "scene"],
+    preload: D.HOME.some(x => x.k === "hero" && x.on !== false) ? D.IMAGES["home-hero"] || "" : "",
     title: T.seoTitle, desc: T.seoDesc,
     jsonld: [{ "@context": "https://schema.org", "@type": "Store", name: L("توّه", "Tawwah"), url: C.base + (EN ? "en/" : ""), inLanguage: EN ? "en" : "ar", image: C.base + String(D.IMAGES["og-share"] || "").replace(/^(\.\.\/)+/, ""), priceRange: "SAR", currenciesAccepted: "SAR", description: T.seoDesc }],
     main
